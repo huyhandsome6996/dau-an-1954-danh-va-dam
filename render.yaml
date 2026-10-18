@@ -1,0 +1,26 @@
+# SQLite persistence requires a paid web service and attached disk.
+# Plan identifiers checked against Render documentation on 2026-10-18.
+services:
+  - type: web
+    name: dau-an-1954
+    runtime: python
+    region: singapore
+    plan: 0.5c-512mb
+    numInstances: 1
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /healthz
+    autoDeployTrigger: 'off'
+    disk:
+      name: quiz-sqlite
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: DATA_DIR
+        value: /var/data
+      - key: APP_SECRET
+        generateValue: true
+      - key: HOST_PIN
+        sync: false

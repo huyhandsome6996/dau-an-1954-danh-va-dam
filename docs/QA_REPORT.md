@@ -1,0 +1,32 @@
+# Báo cáo kiểm tra gói bàn giao
+
+Ngày kiểm tra: 18/10/2026. Đây là kiểm tra local, không phải báo cáo dịch vụ Render đã triển khai.
+
+## Đã thực hiện
+
+- **12 tests Python/API đều pass.** Bao gồm 6 buzz đồng thời chỉ 1 winner, nộp lặp, nộp muộn đúng deadline, khác quyền, timeout, tự chọn mức, không lộ đáp án, restart giữ điểm, kho8 câu không lặp, xếp hạng khi tất cả0, stale round, auth/QR claim/cấp lại và input không hợp lệ.
+- **Browser smoke pass.** Một host/projector và 6 browser contexts tách cookie. Sáu context mở invitation URL được encode trong QR, nhận đúng tài khoản, cùng bấm buzzer qua UI. Winner chọn mức và nộp đáp án qua UI. Các vòng còn lại chạy với phiên xác thực đến đủ 8 câu, kết thúc đúng 6 hạng. Không có pageerror, không tràn ngang ở khung thử.
+- **144 kiểm tra bố cục đều pass.** 24 câu × 2 trạng thái (mở câu/giải đáp) × 2 khung máy chiếu1920×1080,1366×768 =96; cộng24 câu × 2 khung điện thoại390×844,360×800 =48. Máy chiếu không tràn ngang/dọc; điện thoại không tràn ngang, cho phép cuộn dọc. Kết quả máy đọc ở `layout-check.json`.
+- Đã xem ảnh PNG slide chuyển trò chơi, câu hỏi và màn buzzer; chữ tiếng Việt hiển thị có dấu. Font/ảnh chạy cục bộ; hero runtime có WebP khoảng300KB để giảm tải.
+- Đã parse YAML và kiểm tra các invariant local: plan0.5c-512mb, một instance, disk/var/data, autoDeployTrigger là chuỗi'off'. Đã đối chiếu tài liệu Render hiện hành. **Đã validate bằng JSON Schema chính thức của Render (Draft 2020-12): PASS.** Kết quả ở `blueprint-validation.json`; chưa gọi API tạo dịch vụ/triển khai.
+- Skill dự án đã qua validator frontmatter/name.
+
+## Giới hạn của kiểm tra
+
+- Sáu browser contexts trên một máy không thay thế sáu điện thoại trên mạng lớp. Việc quét camera QR thật và độ trễ Wi-Fi cần thử tại lớp. Browser test mở đúng nội dung URL của QR; API kiểm tra QR SVG được sinh, chưa đo khả năng quét từ máy chiếu ở khoảng cách thực tế.
+- Chưa tạo repo GitHub/Blueprint Render trong gói bàn giao này, chưa kiểm chứng persistent disk trên Render. Việc đó dành cho coding agent nhận PAT và quyền triển khai.
+- Kết quả pytest có một cảnh báo deprecation từ adapter test Starlette/httpx; không gây test fail. Coding agent có thể cập nhật test transport khi nâng dependencies, cần chạy lại tests.
+- Không có cam kết công bằng tuyệt đối theo thời điểm chạm ngoài đời hoặc thời lượng game cứng4–6 phút. Server phân xử theo request hợp lệ đầu tiên được chấp nhận; MC quyết định nhịp chuyển vòng.
+
+## Chạy lại
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+npm install
+npx playwright install chromium
+npm run test:browser
+npm run render:previews
+```
+
+Nếu môi trường có sẵn Chromium riêng, đặt `BROWSER_BIN` trỏ binary đó. Dependencies Node chỉ phục vụ kiểm tra/xuất PNG; triển khai Python không cần Node. Chỉ chạy smoke test trong môi trường local/thử nghiệm, không trỏ vào trận đang chơi.

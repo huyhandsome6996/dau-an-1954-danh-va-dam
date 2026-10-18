@@ -1,0 +1,66 @@
+# Dấu ấn 1954 — Đánh và Đàm
+
+Gói bàn giao cho trò chơi ôn tập Chủ đề 4: từ Điện Biên Phủ đến Hội nghị Giơnevơ, nghệ thuật kết hợp đấu tranh quân sự và ngoại giao của Đảng.
+
+## Bạn cần mở gì trước?
+
+1. Dùng ngay `slides/01_Chuyen_sang_tro_choi_1920x1080.png` để kết thúc bài và chuyển trò chơi.
+2. Gửi **toàn bộ thư mục này** cùng nội dung `00_GUI_CHO_CODING_AGENT.md` cho coding agent.
+3. Xem thiết kế trong `preview/*.png`. Hình xem trước có ghi rõ trạng thái minh họa; mã QR thật chỉ sinh trong ứng dụng đang chạy.
+4. MC đọc `docs/LUAT_VA_LOI_DAN_MC.md`. Kho 24 câu, đáp án và trang nguồn: `questions/QUESTION_BANK.md`.
+
+## Đã có trong gói
+
+- Bản chạy mẫu FastAPI + SQLite + SSE, giao diện HTML/CSS/JS riêng cho màn hình chiếu, MC và điện thoại.
+- Sáu tài khoản có sẵn `nhom1`…`nhom6`; mật khẩu riêng sinh ổn định theo secret ứng dụng. MC xem ở `/host`. Không có mật khẩu thật hay PAT được đóng gói.
+- Sáu QR thật theo địa chỉ chạy. Quét QR nhận đúng tài khoản; mỗi nhóm một thiết bị. MC có thể thu hồi/cấp lại.
+- Kho tác giả 24 câu, 6 câu/mức. Trận mặc định chọn ngẫu nhiên 2 câu/mức, **chỉ 8 câu là kho chính thức của trận**. Khi hết 8 câu thì xếp hạng. Mức “Lục Địa” giữ đúng tên người dùng yêu cầu, không phải câu hỏi địa lý.
+- Slide PNG 1920×1080; tranh nền PNG; huy hiệu 6 nhóm SVG và PNG trong suốt; bộ màu, phông có giấy phép, ảnh giao diện; prompt bổ sung đồ họa.
+- `render.yaml`, CI, bài kiểm tra, rules và skill riêng của dự án.
+
+## Chạy tại máy để tập
+
+Yêu cầu Python 3.12+. Từ thư mục gốc:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export HOST_PIN='ma-mc-ban-tu-chon'
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1 --no-access-log
+```
+
+PowerShell: `.venv\Scripts\Activate.ps1`, rồi `$env:HOST_PIN='ma-mc-ban-tu-chon'` thay cho lệnh `export`.
+
+- MC: `http://localhost:8000/host` → nhập HOST_PIN.
+- Màn chiếu: `http://localhost:8000/screen` trong **cùng trình duyệt đã đăng nhập MC** để hiện QR. Mở cửa sổ riêng, kéo sang máy chiếu.
+- Điện thoại: quét QR. Khi chơi LAN, đặt `PUBLIC_BASE_URL=http://DIA_CHI_IP_LAPTOP:8000` trước khi chạy; điện thoại và laptop cùng Wi-Fi/hotspot. `localhost` trên điện thoại không trỏ về laptop. Cần mở cổng 8000 qua tường lửa của máy.
+- Bấm nút toàn màn hình hoặc dùng F11 trên máy tính. Trình duyệt không cho tự vào fullscreen khi chưa có thao tác người dùng.
+- Không cần CDN, Google Fonts hay tài nguyên internet bên ngoài sau khi đã cài dependencies. Chơi LAN vẫn cần kết nối nội bộ; thiết bị hoàn toàn mất mạng không thể tranh quyền.
+
+## Nhịp chơi mặc định
+
+MC bốc vé và lập kho → công bố vé ưu tiên → mở nút 8 giây → nhóm thắng chọn mức trong 6 giây → câu hiện, có 15 giây chốt A/B/C/D → hiện giải thích → MC chuyển vòng. Đúng cộng 1/2/3/4; sai hoặc hết giờ được 0; không trừ điểm, không cướp đáp án. Ước tính 4–6 phút, chưa tính quét QR và trao quà; không phải cam kết thời lượng cứng.
+
+**Điểm có thể bằng; hạng luôn khác.** Thứ tự: điểm giảm dần → số đúng giảm dần → tổng thời gian trả lời đúng tăng dần → vé ưu tiên 1…6 tăng dần, bốc công khai trước khi chơi. Vé khác nhau bảo đảm thứ tự toàn phần ngay cả khi sáu nhóm đều 0 điểm. Luật không bảo đảm sáu nhóm đều giành được lượt vì đây là cơ chế tranh quyền.
+
+## Render và GitHub
+
+`render.yaml` cấu hình một Python web service ở Singapore, một worker, SQLite trên persistent disk 1 GB. Đây là **cấu hình Render trả phí**, chưa được triển khai từ gói này. Không dùng static hosting/GitHub Pages để thay backend. Coding agent tạo repo mới riêng và triển khai Blueprint theo tài liệu bàn giao. Chi tiết ở `docs/DEPLOY_RENDER.md`.
+
+## Kiểm tra
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+Đã kiểm tra luật lõi, cạnh tranh bấm nút, giới hạn giờ, dữ liệu câu hỏi và API. Đây là bản tham chiếu chạy được, chưa có báo cáo kiểm thử trên Render thực tế; coding agent phải kiểm tra lại sau khi deploy và thử sáu điện thoại thật trước giờ trình bày.
+
+## Xem bản thiết kế tĩnh
+
+```bash
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+Mở `/preview/index.html`, thêm `?view=lobby`, `?view=phone` hoặc `?view=results` để xem các trạng thái. Đây chỉ là bản minh họa. Bản chơi dùng uvicorn như ở trên.

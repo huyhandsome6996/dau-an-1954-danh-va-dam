@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "method": "jsonschema.Draft202012Validator",
+  "schema": "https://render.com/schema/render.yaml.json",
+  "checked_date": "2026-10-18",
+  "deployment_executed": false
+}

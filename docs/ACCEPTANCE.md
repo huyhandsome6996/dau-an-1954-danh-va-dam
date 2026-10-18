@@ -1,0 +1,49 @@
+# Checklist nghiệm thu
+
+Đánh dấu PASS chỉ khi đã làm thật. Gói ban đầu có kiểm tra local; các bước Render và sáu điện thoại thật còn dành cho coding agent/người tổ chức.
+
+## Luật và dữ liệu
+
+- [ ] Có 6 tài khoản, 6 QR, 6 vé ưu tiên khác nhau và công khai trước vòng đầu.
+- [ ] 24 câu = 6/mức, 4 đáp án, một đáp án đúng, giải thích + trang nguồn + mục lời dẫn.
+- [ ] Trận chỉ chọn 8 câu = 2/mức, không lặp, hết kho thì hiện kết quả.
+- [ ] 1/2/3/4 điểm; sai và timeout=0; không steal.
+- [ ] Thứ hạng 1…6 duy nhất kể cả 6 nhóm đều 0 điểm hoặc bằng mọi tiêu chí trước vé.
+
+## Concurrency và thời gian
+
+- [ ] Sáu buzz gần đồng thời chỉ một winner và một event thắng.
+- [ ] Buzz trước mở nút, buzz lặp, yêu cầu round cũ đều không được tính.
+- [ ] Team khác không chọn mức/đáp án thay winner.
+- [ ] Deadline chọn6s, câu15s; request đúng lúc deadline bị từ chối, dù tick chưa chạy.
+- [ ] Chấm một lần, replay request không nhân điểm.
+- [ ] Không ai bấm: mở lại/phân quyền mà chưa tiêu hao câu.
+- [ ] Refresh/restart vẫn giữ phase, winner, câu còn lại, điểm, vé; câu quá hạn được xử lý.
+
+## Auth và câu hỏi
+
+- [ ] Quét QR thật vào đúng nhóm/domain; cùng cookie quét lại được; thiết bị khác bị chặn.
+- [ ] Cấp lại thu hồi phiên cũ và QR cũ; điểm không mất.
+- [ ] Non-host không xem password/QR API riêng và không điều hành trận.
+- [ ] Answer key không nằm ở static hoặc payload trước REVEAL.
+- [ ] Input sai kiểu/phạm vi trả 4xx, không stacktrace500.
+- [ ] Không commit PAT, HOST_PIN, APP_SECRET, DB, cookie hoặc QR invitation token.
+
+## Giao diện
+
+- [ ] 1920×1080, 1366×768, 390×844, 360×800; chữ dài nhất không tràn.
+- [ ] Buzzer đủ lớn, không double tap, không cần zoom điện thoại.
+- [ ] Mất SSE báo nối lại và khóa hành động; nối lại thấy state thật.
+- [ ] Fullscreen sau click, Esc/F11 hoạt động theo trình duyệt; không giả hứa tự bật.
+- [ ] Không phụ thuộc CDN/font ngoài; ảnh nhẹ đủ dùng, text là HTML thật.
+- [ ] Preview minh họa không bị lẫn vào phòng chơi production.
+
+## Render và vận hành
+
+- [ ] Repo GitHub mới riêng, URL bàn giao đúng.
+- [ ] Blueprint được validate bằng công cụ Render/schema hiện hành.
+- [ ] Một instance, một worker, SQLite trong `/var/data`, disk gắn thật.
+- [ ] HEALTH và SSE chạy HTTPS, QR dùng domain Render thật.
+- [ ] Chơi thử 8 câu và restart kiểm tra persistence ngoài giờ thi.
+- [ ] Thử đủ sáu điện thoại trên mạng lớp hoặc chuẩn bị LAN fallback.
+- [ ] Bàn giao mã MC riêng tư, hướng dẫn chạy, link host/screen/play và báo cáo trạng thái rõ.

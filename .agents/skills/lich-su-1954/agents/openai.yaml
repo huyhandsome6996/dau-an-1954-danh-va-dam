@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dấu ấn 1954"
+  short_description: "Giữ đúng nội dung và luật quiz lịch sử 1954"
+  default_prompt: "Hoàn thiện trò chơi Dấu ấn 1954 theo luật và nguồn trong dự án."
