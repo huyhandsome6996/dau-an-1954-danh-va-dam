@@ -1,25 +1,23 @@
-# SQLite persistence requires a paid web service and attached disk.
-# Plan identifiers checked against Render documentation on 2026-10-18.
+# Render Free: SQLite nằm trên filesystem tạm của web service (DATA_DIR=/tmp/dau-an-1954).
+# Quyết định của chủ dự án ngày 18/10/2026: chỉ dùng Free tier cho buổi thuyết trình 19/10/2026.
+# Chấp nhận mất phiên, điểm, tiến độ khi service restart/redeploy/ngủ; trong lúc chạy,
+# refresh trang vẫn đọc đúng SQLite hiện có. Không dùng disk, database ngoài hay cron né ngủ.
 services:
   - type: web
     name: dau-an-1954
     runtime: python
     region: singapore
-    plan: 0.5c-512mb
+    plan: free
     numInstances: 1
     buildCommand: pip install -r requirements.txt
     startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
     healthCheckPath: /healthz
     autoDeployTrigger: 'off'
-    disk:
-      name: quiz-sqlite
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.12
       - key: DATA_DIR
-        value: /var/data
+        value: /tmp/dau-an-1954
       - key: APP_SECRET
         generateValue: true
       - key: HOST_PIN

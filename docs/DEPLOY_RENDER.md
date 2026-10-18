@@ -1,44 +1,53 @@
-# Triển khai GitHub mới + Render Blueprint
+# Triển khai GitHub + Render Free
 
-## Đã chuẩn bị, chưa deploy
+## Quyết định hiện hành (18/10/2026)
 
-Gói đã qua JSON Schema chính thức của Render ngày 18/10/2026, nhưng không chứa một dịch vụ đã triển khai. Nó chứa `render.yaml` và mã tham chiếu. Coding agent nhận gói chịu trách nhiệm tạo repo mới và chạy triển khai thật bằng quyền đã được cấp cho nó. Không có PAT hay Render token trong gói.
+Chủ dự án chốt: buổi thuyết trình ngày 19/10/2026 dùng **Render Free**, không nâng gói, không thêm phương thức thanh toán, không tạo tài nguyên trả phí. Quyết định này thay các yêu cầu dùng persistent disk/gói trả phí trước đó; các tài liệu cũ còn nhắc disk bền vững đã được cập nhật.
 
-## Cấu hình đúng cho SQLite
+- SQLite giữ nguyên, nằm trên filesystem tạm của web service: `DATA_DIR=/tmp/dau-an-1954`.
+- **Đã chấp nhận:** mất phiên đăng nhập, điểm và tiến độ khi service restart, redeploy hoặc ngủ. Trong một tiến trình đang chạy, mở lại/refresh trang vẫn đọc đúng dữ liệu SQLite hiện có.
+- Không chuyển sang PostgreSQL, Supabase, Turso hay dịch vụ ngoài; không tạo cron/bot/dịch vụ ping để né ngủ Free; không nâng workspace để thêm hạn mức.
+- Giữ nguyên giao diện, đồ họa, kho câu hỏi, 6 nhóm, QR và luật tranh quyền.
 
-- Web service Python, Singapore, `plan: 0.5c-512mb` (định danh hiện hành đã kiểm tra ngày 18/10/2026).
-- Một instance, `--workers 1`.
-- Persistent disk 1 GB gắn `/var/data`; `DATA_DIR=/var/data`.
-- Build `pip install -r requirements.txt`.
-- Start `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log`.
-- `/healthz`, APP_SECRET sinh tự động, HOST_PIN nhập qua môi trường Render; không đưa vào git.
-- `autoDeployTrigger: off` tránh push nhầm gây restart lúc đang thi; các đợt deploy sau chủ động thực hiện khi lớp chưa chơi.
+## Cấu hình Free hiện tại trong render.yaml
 
-**Có phí:** Render free web không hỗ trợ persistent disk. Để SQLite giữ điểm qua restart/redeploy, cấu hình này dùng web service trả phí + disk. Xem giá thực tế trong Render trước khi tạo tài nguyên; không ghi giá cố định vào tài liệu. Disk có thể làm deploy có gián đoạn, vì thế không redeploy trong trận.
+- Web service Python, Singapore, `plan: free`, một instance, `--workers 1` (SQLite và broker realtime trong cùng tiến trình).
+- `DATA_DIR=/tmp/dau-an-1954`. Khi DB chưa tồn tại, app tự tạo thư mục, schema, sáu nhóm và phòng chờ sạch — không cần lệnh seed sau mỗi lần service ngủ.
+- `APP_SECRET` dùng `generateValue: true`: Render cấp một lần và giữ ổn định cho service; mật khẩu nhóm và mã mời QR dựa trên secret này, không phụ thuộc file trong thư mục tạm. Không xoay secret giữa trận.
+- `HOST_PIN` để `sync: false`: nhập một lần khi áp Blueprint; không nằm trong git, không in vào log.
+- `autoDeployTrigger: 'off'`: push mới không tự restart giữa giờ chơi; mỗi đợt deploy thủ công.
+- `healthCheckPath: /healthz`.
 
-## Các bước cho coding agent
+## Hệ quả của Free cần hiểu đúng
 
-1. Dùng xác thực GitHub đã có, tạo repo mới private; không ghi đè repo có sẵn. Xóa runtime data khỏi staging. Push mã và assets.
-2. Validate Blueprint bằng Render CLI/API hoặc JSON Schema hiện hành. Không gọi có kết quả validation nếu chỉ parse YAML thành công.
-3. Với quyền Render có sẵn, tạo Blueprint từ repo/branch mới. Nếu phải qua giao diện, “New → Blueprint” rồi chọn repo; cho Render đọc private repo nếu cần. PAT GitHub không đồng nghĩa với phiên Render đã đăng nhập.
-4. Đặt HOST_PIN ở secret input. Không nhập PUBLIC_BASE_URL nếu RENDER_EXTERNAL_URL đã đúng domain; nếu dùng custom domain có thể đặt PUBLIC_BASE_URL riêng.
-5. Đợi deploy; mở healthz, host và screen qua HTTPS. Xác minh QR decode URL domain thật, không localhost hoặc IP demo.
-6. Chơi thử 8 câu với 6 phiên đại diện; thử reconnect; restart ngoài trận để kiểm chứng dữ liệu còn nguyên.
-7. Bàn giao link chính xác và hướng dẫn; phân biệt status đã push/đã validate/đã deploy/đã kiểm thử.
+- Service Free ngủ sau thời gian không có truy cập; lần truy cập kế tiếp phải chờ khởi động (thường dưới một phút, có thể lâu hơn). Không cam kết "không bao giờ gián đoạn".
+- Filesystem tạm mất khi ngủ/restart/redeploy: MC đăng nhập lại, đại diện quét lại QR, điểm trận trước đó không còn. Session cũ không được hứa giữ lại.
+- Vì vậy: làm nóng service trước giờ chơi, chụp xếp hạng ngay khi hiện, không deploy/reset trong trận.
 
-Nếu thiếu xác thực Render: hoàn tất repo, build, tests và validation có thể làm; bàn giao link Blueprint/đường dẫn repo và nêu bước xác thực Render còn thiếu. Không yêu cầu lại PAT GitHub đã cấp và không bịa rằng đã deploy.
+## Các bước áp dụng (cần một lần đăng nhập Render của chủ dự án)
+
+1. Đăng nhập render.com → **New → Blueprint** → chọn repo `dau-an-1954-danh-va-dam` (branch `main`), cho Render đọc repo private → Apply.
+2. Khi Blueprint hỏi, nhập `HOST_PIN` (sync:false). Nếu chưa có sẵn mã, dùng mã ngẫu nhiên đã bàn giao riêng cho người tổ chức.
+3. Đợi deploy xong; mở `https://<tên-service>.onrender.com/healthz`, rồi `/host`, `/screen`, `/play` qua HTTPS. Xác minh QR encode đúng domain Render thật, không phải localhost/IP demo.
+4. Chơi thử 8 câu với sáu phiên đại diện; thử reconnect; sau khi thử xong, đặt lại trận sạch cho buổi chính thức và đọc lại vé ưu tiên.
+5. Nếu trong Dashboard tồn tại service/disk trả phí của chính game này, hạ service về Free và gỡ disk trước khi áp Blueprint. Việc bỏ trường disk trong git không tự xóa disk đang tính phí — phải kiểm tra trong Dashboard. Hiện chưa có service nào của game được tạo trên Render.
+
+## Trạng thái kiểm tra (phân biệt rõ)
+
+- **Đã kiểm tra local:** pytest 12/12; boot với `DATA_DIR` trống hoàn toàn (tự tạo schema, 6 nhóm); host đăng nhập; six QR SVG theo base URL; E2E buzz/pick/answer/REVEAL; refresh trong tiến trình đang chạy giữ đúng điểm; validate Blueprint bằng JSON Schema chính thức của Render (Draft 2020-12).
+- **Chưa kiểm tra trên Render:** deploy thật, `/healthz` qua HTTPS, QR domain Render, độ trễ thực tế và sáu điện thoại trên mạng lớp. Các bước này cần phiên Render của chủ dự án; PAT GitHub không tự cấp quyền Render.
 
 ## Dự phòng khi Wi-Fi yếu
 
 Chạy cùng mã trên laptop với `PUBLIC_BASE_URL=http://IP_LAPTOP:8000`; 6 điện thoại cùng hotspot/LAN. Cho phép cổng 8000 trên mạng riêng. Cách này bỏ phụ thuộc internet Render trong giờ chơi, nhưng cần chuẩn bị trước và thử đủ sáu máy. Database laptop là trận riêng, không tự đồng bộ với Render; chọn một nơi làm máy chủ cho toàn bộ trận.
 
-## Nguồn kỹ thuật kiểm tra ngày 18/10/2026
+## Nguồn kỹ thuật đối chiếu ngày 18/10/2026
 
-- https://render.com/docs/blueprint-spec — schema Blueprint, plan, env, disk.
-- https://render.com/docs/disks — persistent disk và giới hạn triển khai.
-- https://render.com/docs/free — giới hạn free instances.
+- https://render.com/docs/free — Free web service, filesystem tạm, giới hạn instance hours.
+- https://render.com/docs/blueprint-spec — cấu trúc Blueprint, plan, env.
+- https://render.com/schema/render.yaml.json — JSON Schema chính thức.
 - https://fastapi.tiangolo.com/advanced/events/ — lifespan.
 - https://www.sqlite.org/lang_transaction.html — transaction và BEGIN IMMEDIATE.
 - https://www.sqlite.org/wal.html — WAL.
 
-Các cấu hình dịch vụ có thể thay đổi; coding agent cần validate với Render hiện hành tại thời điểm triển khai.
+Cấu hình dịch vụ có thể thay đổi; cần đối chiếu lại với Render hiện hành tại thời điểm triển khai.

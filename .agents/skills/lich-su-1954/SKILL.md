@@ -11,7 +11,7 @@ description: Hoàn thiện hoặc kiểm tra trò chơi Dấu ấn 1954 về Đi
 - Giữ 6 nhóm, 24 câu tác giả, 8 câu/trận (2/mức), nhãn Lục Địa, điểm 1–4 và hạn server15s.
 - Phân biệt đồng điểm với đồng hạng. Xếp bằng tuple có vé ưu tiên công khai duy nhất; không hứa điểm nguyên không bao giờ bằng.
 - Kiểm tra giao dịch SQLite, phase, round, session và deadline trước mọi lệnh. Lưu trước khi phát snapshot. Chặn nộp lặp và không lộ answer key trước REVEAL.
-- Dùng `docs/TECH_SPEC.md` khi sửa realtime/DSA; giữ một worker và disk bền vững. Không tối ưu bằng cấu trúc phức tạp không cần cho 6 nhóm.
+- Dùng `docs/TECH_SPEC.md` khi sửa realtime/DSA; giữ một worker; SQLite trên filesystem tạm của Render Free (`DATA_DIR=/tmp/dau-an-1954`) — chấp nhận mất dữ liệu khi restart/redeploy/ngủ, không thêm disk/database ngoài. Không tối ưu bằng cấu trúc phức tạp không cần cho 6 nhóm.
 - Dùng `docs/DESIGN.md` và ảnh preview khi sửa UI. Giữ be giấy, đỏ trầm, nét vẽ tay; kiểm tra câu dài và màn điện thoại.
 - Chạy `python -m pytest -q`; bổ sung kiểm tra có ý nghĩa cho lỗi đã sửa. Kiểm tra API thật và sáu browser contexts trước khi bàn giao.
 - Theo `docs/DEPLOY_RENDER.md` để tạo repo mới và deploy Blueprint bằng quyền sẵn có. Không hỏi lại PAT, không in token, không tự nhận đã có quyền Render chỉ vì có PAT GitHub.

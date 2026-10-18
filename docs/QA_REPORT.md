@@ -30,3 +30,13 @@ npm run render:previews
 ```
 
 Nếu môi trường có sẵn Chromium riêng, đặt `BROWSER_BIN` trỏ binary đó. Dependencies Node chỉ phục vụ kiểm tra/xuất PNG; triển khai Python không cần Node. Chỉ chạy smoke test trong môi trường local/thử nghiệm, không trỏ vào trận đang chơi.
+
+## Cập nhật 18/10/2026 — chuyển Render Free (kiểm tra lại)
+
+Chủ dự án chốt dùng Render Free cho buổi chơi 19/10/2026, thay cấu hình trả phí + persistent disk ban đầu. Đã kiểm tra lại local:
+
+- `render.yaml` mới: `plan: free`, bỏ toàn bộ disk, `DATA_DIR=/tmp/dau-an-1954`, giữ 1 instance, `--workers 1`, `autoDeployTrigger: 'off'`. **Validate bằng JSON Schema chính thức của Render (Draft 2020-12): PASS** — kết quả ở `blueprint-validation.json`; chưa gọi API tạo dịch vụ.
+- Boot với `DATA_DIR` trống hoàn toàn: app tự tạo thư mục, schema, sáu nhóm và phòng chờ; `/healthz` OK; host đăng nhập được; không cần seed thủ công.
+- E2E lại trên server thật: buzz đồng thời 1 winner, chọn mức, trả lời trong hạn, REVEAL mới lộ đáp án, 6 hạng duy nhất; refresh trình duyệt trong cùng tiến trình không reset điểm.
+- Giới hạn đã chấp nhận: SQLite trên filesystem tạm — mất phiên, điểm, tiến độ khi service restart/redeploy/ngủ; MC đăng nhập lại và đại diện quét lại QR sau lần ngủ. Trong một tiến trình đang chạy, dữ liệu luôn đọc đúng qua SQLite.
+- Chưa kiểm tra trên Render thật (deploy, `/healthz` HTTPS, QR domain Render, sáu điện thoại mạng lớp): cần một lần đăng nhập Render của chủ dự án.

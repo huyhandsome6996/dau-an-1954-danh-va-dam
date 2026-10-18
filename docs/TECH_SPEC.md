@@ -8,7 +8,7 @@ Một phòng cho một lớp: 6 team clients + 1 host + 1 projector. FastAPI, Ja
 flowchart TD
   A[6 điện thoại] -->|POST lệnh có session| S[FastAPI một worker]
   H[MC] -->|POST điều hành| S
-  S -->|transaction| D[(SQLite trên disk)]
+  S -->|transaction| D[(SQLite · filesystem tạm)]
   D --> S
   S -->|SSE snapshot| A
   S -->|SSE snapshot| P[Màn hình chiếu]
@@ -68,6 +68,8 @@ Lệnh thứ hai sau commit thấy phase khác nên bị từ chối. Dùng clie
 - Question bank là dữ liệu tác giả chỉ được đọc ở backend. Không đưa vào static.
 
 State JSON nhỏ được giữ trong một hàng để snapshot và pools cập nhật cùng điểm trong một transaction. Đây là lựa chọn có chủ đích cho phòng nhỏ; không tuyên bố kiến trúc này phục vụ hàng nghìn lớp.
+
+Trên Render Free, toàn bộ SQLite nằm trong `DATA_DIR=/tmp/dau-an-1954` — filesystem tạm của service. Phiên đăng nhập, điểm và tiến độ mất khi service restart, redeploy hoặc ngủ; chủ dự án đã chấp nhận cho buổi chơi 19/10/2026. Trong một tiến trình đang chạy, mọi lệnh đọc/ghi đều qua SQLite nên refresh trang luôn thấy dữ liệu hiện có.
 
 ## Phân hạng
 

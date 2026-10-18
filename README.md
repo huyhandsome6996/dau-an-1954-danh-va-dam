@@ -46,7 +46,15 @@ MC bốc vé và lập kho → công bố vé ưu tiên → mở nút 8 giây �
 
 ## Render và GitHub
 
-`render.yaml` cấu hình một Python web service ở Singapore, một worker, SQLite trên persistent disk 1 GB. Đây là **cấu hình Render trả phí**, chưa được triển khai từ gói này. Không dùng static hosting/GitHub Pages để thay backend. Coding agent tạo repo mới riêng và triển khai Blueprint theo tài liệu bàn giao. Chi tiết ở `docs/DEPLOY_RENDER.md`.
+`render.yaml` cấu hình một Python web service ở Singapore trên **Render Free**, một instance, một worker; SQLite nằm trong `DATA_DIR=/tmp/dau-an-1954` trên filesystem tạm của service. **Điểm, phiên đăng nhập và tiến độ mất khi service restart, redeploy hoặc ngủ** — chủ dự án đã chấp nhận cho buổi thuyết trình 19/10/2026; trong lúc service đang chạy, mở lại/refresh trang vẫn đọc đúng dữ liệu SQLite hiện có. Không dùng static hosting/GitHub Pages để thay backend, không thêm database ngoài hay cron né ngủ. Chi tiết ở `docs/DEPLOY_RENDER.md`.
+
+## Vận hành buổi chơi trên Render Free
+
+- Trước giờ chơi 5–10 phút: mở trang game để service khởi động, đăng nhập MC tại `/host`, mở `/screen`, thử sáu đại diện quét QR.
+- Sau khi thử, bấm "Đặt lại trận" để trận chính thức sạch; đọc lại vé ưu tiên được bốc mới công khai.
+- Trong trận: giữ tab MC và màn chiếu mở; không deploy, không reset thủ công. Mở tab không ngăn được mọi lần restart của nền tảng; nếu service khởi động lại giữa trận, đặt lại trận mới.
+- Khi hiện xếp hạng cuối, MC chụp/lưu kết quả ngay trước khi đóng trang.
+- Không tạo cron, bot hay dịch vụ ping bên ngoài để né cơ chế ngủ Free; không cần thêm hệ thống chống ngủ cho một buổi chơi ngắn.
 
 ## Kiểm tra
 

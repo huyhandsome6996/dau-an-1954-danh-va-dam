@@ -42,8 +42,8 @@
 
 - [ ] Repo GitHub mới riêng, URL bàn giao đúng.
 - [ ] Blueprint được validate bằng công cụ Render/schema hiện hành.
-- [ ] Một instance, một worker, SQLite trong `/var/data`, disk gắn thật.
+- [ ] Một instance, một worker; SQLite trong `DATA_DIR` tạm của Render Free; không còn disk hay tài nguyên trả phí nào của game.
 - [ ] HEALTH và SSE chạy HTTPS, QR dùng domain Render thật.
-- [ ] Chơi thử 8 câu và restart kiểm tra persistence ngoài giờ thi.
+- [ ] Chơi thử 8 câu trên bản triển khai; hiểu rằng restart/redeploy/ngủ sẽ làm mất dữ liệu tạm (Render Free — đã chấp nhận), refresh trong tiến trình đang chạy không mất điểm.
 - [ ] Thử đủ sáu điện thoại trên mạng lớp hoặc chuẩn bị LAN fallback.
 - [ ] Bàn giao mã MC riêng tư, hướng dẫn chạy, link host/screen/play và báo cáo trạng thái rõ.

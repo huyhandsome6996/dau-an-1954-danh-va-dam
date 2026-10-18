@@ -37,7 +37,7 @@ Bạn là coding agent nhận cả thư mục `Dau_An_1954`. Hãy hoàn thiện,
 ## D. Backend, DSA, SQLite
 
 - Giữ FastAPI, SQLite WAL, SSE hoặc thay bằng WebSocket chỉ khi có lý do rõ; không được biến thành frontend giả nhiều người chơi bằng localStorage.
-- SQLite nằm trên disk bền vững `/var/data`. Chạy một instance, một worker. Không bật autoscale, không nhiều workers trên state/broker nội bộ.
+- SQLite nằm trên filesystem tạm của Render Free (`DATA_DIR=/tmp/dau-an-1954`, cập nhật 18/10/2026 theo quyết định chủ dự án): chấp nhận mất phiên, điểm, tiến độ khi service restart/redeploy/ngủ. Chạy một instance, một worker. Không bật autoscale, không nhiều workers trên state/broker nội bộ, không thêm database ngoài hay cron né ngủ.
 - Dùng khóa trong process + `BEGIN IMMEDIATE`; đọc trạng thái, kiểm tra phase/round/deadline, chọn winner, ghi audit và lưu trạng thái trong một giao dịch. Chỉ báo thành công sau commit.
 - State machine rõ ràng; command cần round hiện tại, kiểm tra quyền từ session server. Không lấy team_id do client tự khai để chấm điểm.
 - Lưu điểm, vé, bộ câu đã chọn/thứ tự còn lại, đáp án, deadline và sự kiện để refresh/restart không làm mất trận hoặc mở lại câu đã chấm.
@@ -61,7 +61,7 @@ Bạn là coding agent nhận cả thư mục `Dau_An_1954`. Hãy hoàn thiện,
 3. Chạy server local, mở 1 host + 6 context điện thoại + màn chiếu. Thử quét QR thật, giành quyền đồng thời, hết giờ, vòng cuối, cấp lại thiết bị. Lưu ảnh giao diện không chứa bí mật vào báo cáo riêng.
 4. Thử LAN với PUBLIC_BASE_URL trỏ IP laptop khi có điều kiện. Không tự mở cổng router internet. Tài liệu fallback Wi-Fi/hotspot phải rõ, không tuyên bố có offline độc lập.
 5. Tạo repo mới tên dạng `dau-an-1954-danh-va-dam`; nếu trùng, dùng hậu tố, không ghi đè repo khác. Mặc định repo private vì có answer bank; nếu tích hợp Render cần quyền đọc repo, cấu hình quyền đúng. Commit source và assets cần thiết, không commit data/.env/secrets.
-6. Kiểm tra `render.yaml` bằng schema/CLI/API hiện hành. Plan trong gói `0.5c-512mb`, disk 1 GB, region Singapore, workers 1, `/healthz`, APP_SECRET generateValue, HOST_PIN sync:false, autoDeployTrigger:off. Đây là cấu hình có phí; không âm thầm bỏ disk để dùng free rồi gọi là bền vững.
+6. Kiểm tra `render.yaml` bằng schema/CLI/API hiện hành. Cập nhật 18/10/2026: plan `free`, không disk, `DATA_DIR=/tmp/dau-an-1954`, region Singapore, workers 1, `/healthz`, APP_SECRET generateValue, HOST_PIN sync:false, autoDeployTrigger:off. Mất dữ liệu tạm khi restart/redeploy/ngủ là giới hạn đã được chủ dự án chấp nhận, không phải lỗi cần chữa bằng gói trả phí.
 7. Dùng kết nối Render/API/CLI đã được cấp để tạo Blueprint từ repo mới. PAT GitHub chỉ xác thực GitHub, không mặc nhiên xác thực Render. Không hỏi lại cách triển khai đã chỉ định và không đòi lại PAT. Nếu thiếu quyền Render, hoàn tất repo + validation + link triển khai Blueprint từ repo; báo chính xác bước còn cần đăng nhập Render, không bịa đã deploy.
 8. Đặt HOST_PIN qua secret input hoặc môi trường đã cấp; không đưa mã MC vào README công khai. Base URL mặc định lấy RENDER_EXTERNAL_URL; xác minh QR encode domain HTTPS thật.
 9. Đợi `/healthz` hoạt động, kiểm tra `/host`, `/screen`, `/play` và SSE qua HTTPS; chạy lại trận 8 câu, kiểm tra sqlite còn dữ liệu sau restart (không làm trong trận thật), load 6 clients. Không chỉ dựa build success.

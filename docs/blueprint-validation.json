@@ -3,5 +3,6 @@
   "method": "jsonschema.Draft202012Validator",
   "schema": "https://render.com/schema/render.yaml.json",
   "checked_date": "2026-10-18",
-  "deployment_executed": false
+  "deployment_executed": false,
+  "update": "Re-validated after switching to Render Free per owner decision: plan=free, no disk, DATA_DIR=/tmp/dau-an-1954. No paid resources remain in the blueprint."
 }
