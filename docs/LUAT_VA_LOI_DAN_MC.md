@@ -1,53 +1,56 @@
 # Luật và lời dẫn MC
 
+> Cập nhật 18/10/2026 theo yêu cầu chủ dự án: 5 nhóm (không có Nhóm 4); điện thoại chỉ có nút tranh quyền; MC chọn mức, bấm bắt đầu đồng hồ 15 giây và chốt đáp án thay thí sinh; tranh quyền không có đồng hồ.
+
 ## Chuyển bài sang trò chơi — 15 giây
 
-“Phần trình bày của nhóm em xin khép lại tại đây. Còn kiến thức đã kịp ‘tập kết’ về đâu, xin mời sáu nhóm kiểm chứng qua **Dấu ấn 1954 — Đánh và Đàm**! Mỗi nhóm cử một đại diện quét đúng mã QR của nhóm mình.”
+“Phần trình bày của nhóm em xin khép lại tại đây. Còn kiến thức đã kịp ‘tập kết’ về đâu, xin mời năm nhóm kiểm chứng qua **Dấu ấn 1954 — Đánh và Đàm**! Mỗi nhóm cử một đại diện quét đúng mã QR của nhóm mình.”
 
 ## Phổ biến luật — khoảng 30 giây
 
-“Có 8 câu chính thức. Ai bấm trước khi nút mở thì chưa được tính; ai được máy chủ ghi nhận trước sau khi mở nút sẽ giành quyền chọn mức. Dễ, Bình thường, Khó và Lục Địa lần lượt là 1, 2, 3, 4 điểm. Có 6 giây chọn mức và 15 giây chốt A, B, C hoặc D; cả nhóm được bàn nhanh, đại diện chạm đáp án để nộp. Đúng cộng điểm, sai hoặc hết giờ thì 0, không cướp đáp án. Hết 8 câu, chúng ta trao quà theo thứ hạng.”
+“Có 8 câu chính thức. Điện thoại của đại diện chỉ có một việc: bấm giành quyền khi mình mở nút. Ai được máy chủ ghi nhận trước là thắng — không có đồng hồ, nhanh tay thì được. Sau đó mình chọn mức độ cho nhóm trên máy tính: Dễ, Bình thường, Khó, Lục Địa tương ứng 1, 2, 3, 4 điểm. Câu hỏi hiện lên máy chiếu; khi cả lớp đọc xong, mình bấm ‘Bắt đầu 15 giây’ — từ lúc đó nhóm có 15 giây bàn bạc và trả lời miệng. Mình sẽ chốt đáp án A, B, C, D thay nhóm trên máy tính; chốt là không đổi. Đúng cộng điểm, sai hoặc hết giờ thì 0, không cướp đáp án. Hết 8 câu, chúng ta trao quà theo thứ hạng.”
 
-“Nếu bằng điểm: xét số câu đúng, rồi tổng thời gian trả lời đúng, cuối cùng là vé ưu tiên bốc công khai ngay bây giờ. Vé khác nhau nên chắc chắn có đủ sáu hạng. Nhanh tay có quyền — chắc kiến thức mới có điểm!”
+“Nếu bằng điểm: xét số câu đúng, rồi tổng thời gian trả lời đúng, cuối cùng là vé ưu tiên bốc công khai ngay bây giờ. Vé khác nhau nên chắc chắn có đủ năm hạng. Nhanh tay có quyền — chắc kiến thức mới có điểm!”
 
 ## Bảng luật chốt
 
 | Tình huống | Xử lý |
 |---|---|
-| 6 nhóm tham gia | Mỗi nhóm một tài khoản, một điện thoại đại diện |
+| 5 nhóm tham gia | Nhóm 1, 2, 3, 5, 6 — không có Nhóm 4; mỗi nhóm một tài khoản, một điện thoại đại diện |
 | Kho tác giả | 24 câu; mỗi mức 6 câu, có đáp án và giải thích |
 | Kho của một trận | Chọn 2 câu/mức = 8 câu; hết 8 câu thì kết thúc |
-| Nút tranh quyền | MC mở 8 giây; server chấp nhận đầu tiên thắng |
+| Nút tranh quyền | Không giới hạn thời gian; server chấp nhận yêu cầu hợp lệ đầu tiên thắng |
 | Bấm sớm hoặc spam | Không tạo quyền, không nhân đôi lượt |
-| Chọn mức | 6 giây; hết giờ tự chọn mức thấp nhất còn câu |
-| Câu hiện | Bắt đầu 15 giây; người giữ quyền chọn đáp án |
-| Chốt đáp án | Chạm A/B/C/D là nộp; không đổi được |
+| Chọn mức | MC chọn trên bảng điều khiển; không có đồng hồ chọn mức |
+| Câu hiện | Câu chiếu lên máy chiếu ngay sau khi chọn mức; đồng hồ 15 giây CHỈ chạy khi MC bấm “Bắt đầu” |
+| Trả lời | Thí sinh trả lời miệng; điện thoại không dùng để trả lời |
+| Chốt đáp án | MC bấm A/B/C/D thay nhóm (bấm lần nữa để xác nhận); chốt là không đổi |
 | Trả lời đúng | +1/+2/+3/+4 theo mức đã chọn |
 | Sai / quá giờ | 0; không trừ điểm, không có cướp câu |
-| Không ai bấm | MC mở lại hoặc phân quyền; chưa tiêu hao câu |
+| Không ai bấm | MC chờ hoặc bấm “Phân quyền” cho một nhóm; chưa tiêu hao câu |
 | Mức đã hết | Khóa mức đó; không bốc lặp, không đổi điểm câu |
-| Mất mạng | Điện thoại khóa nút, tự nối lại; đồng hồ server vẫn chạy |
+| Mất mạng | Điện thoại khóa nút, tự nối lại; đồng hồ server vẫn chạy sau khi bắt đầu |
 | Đổi điện thoại | MC “Cấp lại”, làm mất hiệu lực thiết bị/QR cũ, không mất điểm |
 | Đồng điểm | Điểm ↓ → số đúng ↓ → tổng giờ đúng ↑ → vé ưu tiên ↑ |
 
-**Giới hạn thực tế:** tranh quyền tính tại server, độ trễ mạng có ảnh hưởng. Không có cách bảo đảm người chạm sớm nhất ngoài đời luôn đến server trước. Nên cùng Wi-Fi ổn định, không mở VPN và thử nút với đủ 6 đại diện trước giờ chơi. Chỉ quét mã của nhóm mình; đây là trò chơi lớp học có MC giám sát.
+**Giới hạn thực tế:** tranh quyền tính tại server, độ trễ mạng có ảnh hưởng. Không có cách bảo đảm người chạm sớm nhất ngoài đời luôn đến server trước. Nên cùng Wi-Fi ổn định, không mở VPN và thử nút với đủ 5 đại diện trước giờ chơi. Chỉ quét mã của nhóm mình; đây là trò chơi lớp học có MC giám sát.
 
 ## Nhịp điều hành
 
-1. Chuẩn bị trước: mở `/host`, rồi `/screen` cùng trình duyệt; bật máy chiếu, tăng zoom nếu cần, thử nút toàn màn hình. Sáu đại diện quét QR, MC kiểm tra đủ sáu tài khoản đã nhận.
+1. Chuẩn bị trước: mở `/host`, rồi `/screen` cùng trình duyệt; bật máy chiếu, tăng zoom nếu cần, thử nút toàn màn hình. Năm đại diện quét QR, MC kiểm tra đủ năm tài khoản đã nhận.
 2. Bấm “Bốc vé & lập kho”. Đọc vé ưu tiên; thứ tự nhỏ hơn được ưu tiên cuối cùng nếu các tiêu chí trước vẫn bằng.
-3. Bấm “Mở nút”. Nói ngắn: “Vòng một — sẵn sàng!” Không đếm bằng miệng thay server.
-4. Khi có winner: “Nhóm X có quyền. Mời chọn mức!” Không đọc câu trước khi chọn.
-5. Khi câu mở: cả nhóm có thể trao đổi, đại diện tự nộp. MC không tiết lộ đáp án/hint riêng.
+3. Bấm “Mở nút”. Nói ngắn: “Vòng một — sẵn sàng!” Nút mở cho đến khi có nhóm bấm.
+4. Khi có winner: “Nhóm X có quyền!” — MC bấm một mức còn câu trên bảng điều khiển; câu hiện ngay trên máy chiếu.
+5. MC đọc câu cho lớp (chưa có đồng hồ). Đọc xong bấm “▶ Bắt đầu đếm 15 giây”; cả nhóm bàn to, MC nghe và bấm đáp án của nhóm — bấm lần nữa để chốt.
 6. Reveal: đọc tối đa một câu giải thích, rồi chuyển vòng. Câu sai: “Chưa đúng, mình xem lại điểm này nhé.” Tránh trêu người trả lời.
-7. Sau câu thứ tám: bấm “Xem xếp hạng”. Đọc hạng 3 → 2 → 1 để tạo nhịp; các nhóm còn lại nhận lời cảm ơn/phần quà theo quỹ của lớp.
+7. Sau câu thứ tám: bấm “Xem xếp hạng”. Đọc hạng 3 → 2 → 1 để tạo nhịp; các nhóm còn lại nhận lời cảm ơn/phần quà theo quỹ của lớp. **Chụp màn hình xếp hạng ngay trước khi đóng tab.**
 
 ## Lời bình ngắn, vừa vui vừa nghiêm túc
 
 - Giành quyền: “Nút đã nhanh, bây giờ xem kiến thức có theo kịp không nhé!”
 - Chọn Lục Địa: “Bốn điểm đang chờ — bản lĩnh đi cùng đáp án!”
 - Câu về Giơnevơ: “Bàn đàm phán không tự có đáp án; nhóm mình cũng phải chọn cho chắc.”
-- Kết thúc: “Quà có thứ hạng, còn lịch sử là điều cả lớp cùng mang về. Xin cảm ơn sáu nhóm!”
+- Kết thúc: “Quà có thứ hạng, còn lịch sử là điều cả lớp cùng mang về. Xin cảm ơn năm nhóm!”
 
 ## Lịch dự kiến
 

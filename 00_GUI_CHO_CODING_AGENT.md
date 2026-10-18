@@ -1,3 +1,12 @@
+> **CẬP NHẬT 18/10/2026 — LUẬT CHƠI MỚI THEO CHỦ DỰ ÁN (ưu tiên hơn các mục dưới đây):**
+> 1. 5 nhóm: Nhóm 1, 2, 3, 5, 6 — **không có Nhóm 4**. Mọi chỗ nói "6 nhóm/sáu nhóm" được hiểu theo 5 nhóm này.
+> 2. Tranh quyền **không có đồng hồ 8 giây**: nút mở đến khi có nhóm bấm; yêu cầu hợp lệ đầu tiên tại server thắng. Trạng thái NO_BUZZ bỏ.
+> 3. **Điện thoại chỉ hiện nút tranh quyền** — không hiện câu hỏi, không hiện đáp án, không gửi pick/answer.
+> 4. **MC kiêm admin chọn mức** trên bảng điều khiển (không có 6 giây chọn mức, không tự chọn thay).
+> 5. Câu chiếu lên máy chiếu ngay sau khi chọn mức; **đồng hồ 15 giây chỉ chạy khi MC bấm "Bắt đầu"**.
+> 6. **Thí sinh trả lời miệng; MC chốt đáp án A/B/C/D thay nhóm** trên máy tính (bấm lần nữa để xác nhận). Hết giờ sau khi bắt đầu = 0 điểm.
+> Các mục C.3–C.11, D và những chỗ tương tự dưới đây giữ nguyên tinh thần: server là trọng tài, chấm một lần, không lộ đáp án, vé ưu tiên bảo đảm thứ hạng.
+
 # PROMPT BÀN GIAO — đọc và thực hiện trọn gói
 
 Bạn là coding agent nhận cả thư mục `Dau_An_1954`. Hãy hoàn thiện, kiểm tra và triển khai sản phẩm trò chơi lớp học **DẤU ẤN 1954 — ĐÁNH VÀ ĐÀM**, không chỉ trình bày kế hoạch. Tôi đã cấp PAT GitHub cho bạn trong môi trường/cuộc trò chuyện của bạn: dùng thông tin đã cấp, không hỏi lại PAT, không nhét token vào repo, URL remote hiển thị hay log. Tạo **repo GitHub mới riêng** cho dự án; deploy backend thật lên **Render bằng Blueprint**, không dùng GitHub Pages. Tôi muốn dùng thật trong lớp, 6 nhóm cùng tranh nút trên điện thoại, máy chiếu hiển thị câu hỏi, MC điều hành.

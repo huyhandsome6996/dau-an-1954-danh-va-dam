@@ -2,7 +2,7 @@
 
 ## Kiến trúc và phạm vi
 
-Một phòng cho một lớp: 6 team clients + 1 host + 1 projector. FastAPI, JavaScript thuần, CSS tự viết, SQLite WAL. SSE phát snapshot, POST gửi lệnh. Không cần Redis, tài khoản email, chat, bảng quản trị đa lớp hay dịch vụ AI lúc chạy.
+Một phòng cho một lớp: 5 team clients (Nhóm 1, 2, 3, 5, 6 — không có Nhóm 4) + 1 host kiêm admin + 1 projector. Điện thoại chỉ buzz; MC chọn mức, bắt đầu đồng hồ và chốt đáp án thay nhóm. FastAPI, JavaScript thuần, CSS tự viết, SQLite WAL. SSE phát snapshot, POST gửi lệnh. Không cần Redis, tài khoản email, chat, bảng quản trị đa lớp hay dịch vụ AI lúc chạy.
 
 ```mermaid
 flowchart TD
@@ -19,20 +19,19 @@ flowchart TD
 
 | Phase | Lệnh / sự kiện | Phase tiếp |
 |---|---|---|
-| LOBBY | Host start, chọn 8 câu, bốc 6 vé | READY |
-| READY | Host next | BUZZ_OPEN, 8 giây |
-| BUZZ_OPEN | First valid buzz | PICK_LEVEL, 6 giây |
-| BUZZ_OPEN | Hết 8 giây | NO_BUZZ |
-| NO_BUZZ | Host next / assign | BUZZ_OPEN / PICK_LEVEL |
-| PICK_LEVEL | Winner chọn mức còn câu | QUESTION_OPEN, 15 giây |
-| PICK_LEVEL | Hết giờ | Chọn mức thấp nhất còn câu, QUESTION_OPEN |
-| QUESTION_OPEN | Winner nộp trong hạn | REVEAL, chấm một lần |
-| QUESTION_OPEN | Hết giờ | REVEAL, 0 điểm |
+| LOBBY | Host start, chọn 8 câu, bốc 5 vé | READY |
+| READY | Host next | BUZZ_OPEN, không có đồng hồ |
+| BUZZ_OPEN | First valid buzz (điện thoại) | PICK_LEVEL, không có đồng hồ |
+| BUZZ_OPEN | Host assign (phân quyền thủ công) | PICK_LEVEL |
+| PICK_LEVEL | Host pick mức còn câu | QUESTION_OPEN, deadline=null (câu chiếu, đồng hồ chưa chạy) |
+| QUESTION_OPEN | Host begin | deadline = now+15s, begun_at=now |
+| QUESTION_OPEN | Host answer trong hạn | REVEAL, chấm một lần |
+| QUESTION_OPEN | Hết giờ sau khi begin | REVEAL, 0 điểm |
 | REVEAL | Host next, còn câu | BUZZ_OPEN của vòng kế |
 | REVEAL | Host next, không còn câu | FINISHED |
 | Bất kỳ | Host reset với confirm | LOBBY, xóa điểm trận, giữ tài khoản |
 
-Thời gian tính bằng epoch ms tại server để lưu/recover sau restart. Trình duyệt hiển thị deadline dựa trên server_now; chênh lệch do mạng có thể làm đồng hồ hiển thị lệch nhẹ, server là quyết định cuối. Không tin Date.now() của client để chấm điểm. Không tạm dừng trận khi một client rớt mạng.
+Thời gian tính bằng epoch ms tại server để lưu/recover sau restart. Tranh quyền và chọn mức không có deadline; đồng hồ 15 giây chỉ tồn tại sau lệnh `begin` của host. Trình duyệt hiển thị deadline dựa trên server_now; chênh lệch do mạng có thể làm đồng hồ hiển thị lệch nhẹ, server là quyết định cuối. Không tin Date.now() của client để chấm điểm. `correct_ms` tính từ `begun_at` (lúc bấm bắt đầu) thay vì lúc mở câu, nên thời gian MC đọc câu không tính vào tiebreaker. Không tạm dừng trận khi một client rớt mạng.
 
 ## DSA dùng có mục đích
 
@@ -75,7 +74,7 @@ Trên Render Free, toàn bộ SQLite nằm trong `DATA_DIR=/tmp/dau-an-1954` —
 
 `sorted(teams, key=lambda t: (-score, -correct, correct_ms, ticket))`
 
-Vé được bốc một lần trước câu đầu, công khai, UNIQUE 1…6. Thời gian cộng chỉ trên câu trả lời đúng. Nếu không có câu đúng, tổng giờ=0; so sánh này chỉ diễn ra sau điểm và số đúng. Vì vé khác nhau, hai tuples cuối không thể bằng hoàn toàn. Không cộng điểm giả và không đặt ngầm nhóm id nhỏ hơn thắng.
+Vé được bốc một lần trước câu đầu, công khai, UNIQUE 1…5. Thời gian cộng chỉ trên câu trả lời đúng. Nếu không có câu đúng, tổng giờ=0; so sánh này chỉ diễn ra sau điểm và số đúng. Vì vé khác nhau, hai tuples cuối không thể bằng hoàn toàn. Không cộng điểm giả và không đặt ngầm nhóm id nhỏ hơn thắng.
 
 ## Endpoint contract
 
@@ -88,10 +87,10 @@ Vé được bốc một lần trước câu đầu, công khai, UNIQUE 1…6. T
 | POST /api/claim | Invitation token | Nhận thiết bị đại diện qua QR |
 | GET /api/host/invitations | Host | 6 tài khoản, URL QR, trạng thái đã nhận |
 | GET /api/host/qr/{id}.svg | Host | Mã QR thật, không đặt ở public assets |
-| POST /api/host/action | Host | start, next, assign, release, reset |
-| POST /api/team/action | Team session | buzz, pick, answer + round |
+| POST /api/host/action | Host | start, next, assign, release, reset, pick (mức), begin (đồng hồ), answer (thay nhóm) |
+| POST /api/team/action | Team session | chỉ buzz + round; pick/answer bị chặn ở schema (422) |
 
-Team id lấy từ session, không lấy từ payload để quyết định quyền. Answer key chỉ có ở snapshot REVEAL. Không phục vụ docs/OpenAPI mặc định trong bản lớp học. Không nạp dependencies/font từ CDN.
+Team id lấy từ session, không lấy từ payload để quyết định quyền; điện thoại không thể chấm điểm hay chọn mức. Answer key chỉ có ở snapshot REVEAL. Không phục vụ docs/OpenAPI mặc định trong bản lớp học. Không nạp dependencies/font từ CDN.
 
 ## Kết nối và giới hạn
 

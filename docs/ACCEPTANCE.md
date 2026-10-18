@@ -1,21 +1,21 @@
 # Checklist nghiệm thu
 
-Đánh dấu PASS chỉ khi đã làm thật. Gói ban đầu có kiểm tra local; các bước Render và sáu điện thoại thật còn dành cho coding agent/người tổ chức.
+Đánh dấu PASS chỉ khi đã làm thật. Gói ban đầu có kiểm tra local; các bước Render và năm điện thoại thật còn dành cho coding agent/người tổ chức.
 
 ## Luật và dữ liệu
 
-- [ ] Có 6 tài khoản, 6 QR, 6 vé ưu tiên khác nhau và công khai trước vòng đầu.
+- [ ] Có 5 nhóm (1, 2, 3, 5, 6 — không có Nhóm 4), 5 QR, 5 vé ưu tiên khác nhau và công khai trước vòng đầu.
 - [ ] 24 câu = 6/mức, 4 đáp án, một đáp án đúng, giải thích + trang nguồn + mục lời dẫn.
 - [ ] Trận chỉ chọn 8 câu = 2/mức, không lặp, hết kho thì hiện kết quả.
 - [ ] 1/2/3/4 điểm; sai và timeout=0; không steal.
-- [ ] Thứ hạng 1…6 duy nhất kể cả 6 nhóm đều 0 điểm hoặc bằng mọi tiêu chí trước vé.
+- [ ] Thứ hạng 1…5 duy nhất kể cả 5 nhóm đều 0 điểm hoặc bằng mọi tiêu chí trước vé.
 
 ## Concurrency và thời gian
 
-- [ ] Sáu buzz gần đồng thời chỉ một winner và một event thắng.
+- [ ] Năm buzz gần đồng thời chỉ một winner và một event thắng; mở nút không có đồng hồ.
 - [ ] Buzz trước mở nút, buzz lặp, yêu cầu round cũ đều không được tính.
-- [ ] Team khác không chọn mức/đáp án thay winner.
-- [ ] Deadline chọn6s, câu15s; request đúng lúc deadline bị từ chối, dù tick chưa chạy.
+- [ ] Điện thoại không hiển thị câu hỏi/đáp án và không gửi được pick/answer; MC chọn mức và chốt đáp án thay winner.
+- [ ] Không có đồng hồ chọn mức; đồng hồ câu 15s chỉ chạy sau khi MC bấm “Bắt đầu”; request đúng lúc deadline bị từ chối, dù tick chưa chạy.
 - [ ] Chấm một lần, replay request không nhân điểm.
 - [ ] Không ai bấm: mở lại/phân quyền mà chưa tiêu hao câu.
 - [ ] Refresh/restart vẫn giữ phase, winner, câu còn lại, điểm, vé; câu quá hạn được xử lý.
@@ -45,5 +45,5 @@
 - [ ] Một instance, một worker; SQLite trong `DATA_DIR` tạm của Render Free; không còn disk hay tài nguyên trả phí nào của game.
 - [ ] HEALTH và SSE chạy HTTPS, QR dùng domain Render thật.
 - [ ] Chơi thử 8 câu trên bản triển khai; hiểu rằng restart/redeploy/ngủ sẽ làm mất dữ liệu tạm (Render Free — đã chấp nhận), refresh trong tiến trình đang chạy không mất điểm.
-- [ ] Thử đủ sáu điện thoại trên mạng lớp hoặc chuẩn bị LAN fallback.
+- [ ] Thử đủ năm điện thoại trên mạng lớp hoặc chuẩn bị LAN fallback.
 - [ ] Bàn giao mã MC riêng tư, hướng dẫn chạy, link host/screen/play và báo cáo trạng thái rõ.

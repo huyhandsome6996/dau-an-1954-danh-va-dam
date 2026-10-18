@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse, Res
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ValidationError, ConfigDict
 from typing import Literal
-from .engine import Engine, RuleError, ROOT
+from .engine import Engine, RuleError, ROOT, TEAM_IDS
 
 DATA=Path(os.getenv('DATA_DIR',ROOT/'data'));DATA.mkdir(parents=True,exist_ok=True)
 SECRET=os.getenv('APP_SECRET')
@@ -41,15 +41,16 @@ class ClaimPayload(Payload):
     team:int=Field(ge=1,le=6,strict=True)
     code:str=Field(min_length=1,max_length=128)
 class HostPayload(Payload):
-    action:Literal['start','next','assign','reset','release']
+    action:Literal['start','next','assign','reset','release','pick','answer','begin']
     team:int|None=Field(default=None,ge=1,le=6,strict=True)
     confirm:str|None=None
     round:int|None=Field(default=None,ge=0,strict=True)
-class TeamPayload(Payload):
-    action:Literal['buzz','pick','answer']
-    round:int=Field(ge=1,strict=True)
     level:int|None=Field(default=None,ge=1,le=4,strict=True)
     choice:Literal['A','B','C','D']|None=None
+class TeamPayload(Payload):
+    # Điện thoại chỉ tranh quyền; MC thay nhóm chọn mức và chốt đáp án.
+    action:Literal['buzz']
+    round:int=Field(ge=1,strict=True)
 
 async def body_as(request,model):
     try:return model.model_validate(await request.json()).model_dump()
@@ -167,7 +168,7 @@ async def login(request:Request):
         with engine.tx() as c:raw=session(c,'host',None)
     else:
         name=str(body.get('username',''))
-        if name not in [f'nhom{i}' for i in range(1,7)]:raise HTTPException(401,'Tài khoản chưa đúng.')
+        if name not in [f'nhom{n}' for n in TEAM_IDS]:raise HTTPException(401,'Tài khoản chưa đúng.')
         n=int(name[-1])
         if not hmac.compare_digest(str(body.get('password','')),team_password(n)):raise HTTPException(401,'Mật khẩu chưa đúng.')
         with engine.tx() as c:
@@ -181,7 +182,7 @@ async def claim(request:Request):
     check_rate(request);b=await body_as(request,ClaimPayload)
     try:n=int(b.get('team',0))
     except (ValueError,TypeError):raise HTTPException(400,'Nhóm không hợp lệ.')
-    if n not in range(1,7):raise HTTPException(400,'Nhóm không hợp lệ.')
+    if n not in TEAM_IDS:raise HTTPException(400,'Nhóm không hợp lệ.')
     who=identity(request)
     if who['role']=='team' and who['team']!=n:
         raise RuleError('Thiết bị đang đại diện một nhóm khác. Nhờ MC cấp lại nếu cần đổi.')
@@ -209,7 +210,7 @@ def invitation_list(request:Request):require(request,'host');return invitations(
 @app.get('/api/host/qr/{team_id}.svg')
 def qr(team_id:int,request:Request):
     require(request,'host')
-    if team_id not in range(1,7):raise HTTPException(404)
+    if team_id not in TEAM_IDS:raise HTTPException(404)
     url=invitations(request)[team_id-1]['url']
     qr=qrcode.make(url,image_factory=qrcode.image.svg.SvgPathImage,box_size=8,border=4)
     buf=io.BytesIO();qr.save(buf)
@@ -219,15 +220,20 @@ def qr(team_id:int,request:Request):
 async def host_action(request:Request):
     require(request,'host');b=await body_as(request,HostPayload);action=b.get('action')
     if action in ('assign','release') and b['team'] is None:raise HTTPException(422,'Thiếu nhóm.')
+    if action=='pick' and b['level'] is None:raise HTTPException(422,'Thiếu mức độ.')
+    if action=='answer' and b['choice'] is None:raise HTTPException(422,'Thiếu đáp án.')
     if action=='start':engine.start()
     elif action=='next':engine.open_buzz()
+    elif action=='begin':engine.begin(b.get('round'))
+    elif action=='pick':engine.pick(b['level'],b.get('round'))
+    elif action=='answer':engine.answer(b['choice'],b.get('round'))
     elif action=='assign':engine.assign(int(b.get('team',0)))
     elif action=='reset':
         if b.get('confirm')!='RESET':raise RuleError('Thiếu xác nhận đặt lại trận.')
         engine.reset()
     elif action=='release':
         n=int(b.get('team',0))
-        if n not in range(1,7):raise RuleError('Nhóm không hợp lệ.')
+        if n not in TEAM_IDS:raise RuleError('Nhóm không hợp lệ.')
         with engine.tx() as c:
             c.execute('DELETE FROM sessions WHERE team=?',(n,))
             c.execute('UPDATE teams SET qr_version=qr_version+1 WHERE id=?',(n,))
@@ -237,12 +243,8 @@ async def host_action(request:Request):
 @app.post('/api/team/action')
 async def team_action(request:Request):
     who=require(request,'team');b=await body_as(request,TeamPayload);action=b.get('action')
-    if action=='pick' and b['level'] is None:raise HTTPException(422,'Thiếu mức độ.')
-    if action=='answer' and b['choice'] is None:raise HTTPException(422,'Thiếu đáp án.')
     try:round_no=int(b.get('round',-1))
     except (ValueError,TypeError):raise HTTPException(400,'Thiếu vòng hiện tại.')
     if action=='buzz':engine.buzz(who['team'],round_no)
-    elif action=='pick':engine.pick(who['team'],int(b.get('level',0)),round_no)
-    elif action=='answer':engine.answer(who['team'],str(b.get('choice','')),round_no)
     else:raise HTTPException(400,'Lệnh không hợp lệ.')
     await broadcast();return {'ok':True}

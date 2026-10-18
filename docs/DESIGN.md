@@ -18,12 +18,12 @@ Phông: DejaVu Serif Bold cho tiêu đề; DejaVu Sans Regular/Bold cho nội du
 
 ## Các màn hình
 
-1. `/`: bìa giới thiệu, tranh Việt Nam bên phải, tên game bên trái, số 06/04/15s và lối vào host/screen/play.
+1. `/`: bìa giới thiệu, tranh Việt Nam bên phải, tên game bên trái, số 05/04/15s và lối vào host/screen/play.
 2. `/screen` lobby: 6 thẻ QR nhìn rõ, màu nhóm chỉ làm điểm nhấn, hướng dẫn 3 bước và 4 mức. QR thật cần host đăng nhập cùng trình duyệt. Không chiếu bảng mật khẩu host.
 3. `/screen` câu hỏi: nội dung bên trái khoảng 80%, scoreboard bên phải; vòng/mức/điểm ở đầu; timer 15s; ABCD 2×2. Đúng/sai có chữ và màu, không chỉ dựa màu.
 4. `/play`: màn điện thoại đơn giản, nút tranh quyền tròn lớn, vai trò nhóm rõ. Khi giữ quyền mới hiện chọn mức/đáp án tương tác. Câu dài phải cuộn được, không che nút bằng thanh nổi.
 5. `/host`: bắt đầu, mở vòng, phân quyền khi không ai bấm, cấp lại đại diện; thông tin riêng không đặt trên máy chiếu. Reset cần xác nhận thao tác để tránh bấm nhầm.
-6. Kết quả: đủ sáu hàng, hạng đầu có nền vàng nhạt; cột điểm/số đúng/tổng giờ đúng/vé đủ minh bạch.
+6. Kết quả: đủ năm hàng, hạng đầu có nền vàng nhạt; cột điểm/số đúng/tổng giờ đúng/vé đủ minh bạch.
 
 ## Animation và accessibility
 
@@ -47,4 +47,4 @@ Phông: DejaVu Serif Bold cho tiêu đề; DejaVu Sans Regular/Bold cho nội du
 
 ## Bố cục slide chuyển trò chơi
 
-Khung 1920×1080, chữ trái, minh họa phải. Có lời cảm ơn, tên game, thông điệp chuyển hoạt động và ba con số 6 nhóm/4 mức/15s; không chép lại toàn bộ kết luận lịch sử. Không đặt QR giả lên slide tĩnh; QR thuộc phòng chơi chạy thật.
+Khung 1920×1080, chữ trái, minh họa phải. Có lời cảm ơn, tên game, thông điệp chuyển hoạt động và ba con số 5 nhóm/4 mức/15s; không chép lại toàn bộ kết luận lịch sử. Không đặt QR giả lên slide tĩnh; QR thuộc phòng chơi chạy thật.

@@ -40,3 +40,11 @@ Chủ dự án chốt dùng Render Free cho buổi chơi 19/10/2026, thay cấu 
 - E2E lại trên server thật: buzz đồng thời 1 winner, chọn mức, trả lời trong hạn, REVEAL mới lộ đáp án, 6 hạng duy nhất; refresh trình duyệt trong cùng tiến trình không reset điểm.
 - Giới hạn đã chấp nhận: SQLite trên filesystem tạm — mất phiên, điểm, tiến độ khi service restart/redeploy/ngủ; MC đăng nhập lại và đại diện quét lại QR sau lần ngủ. Trong một tiến trình đang chạy, dữ liệu luôn đọc đúng qua SQLite.
 - Chưa kiểm tra trên Render thật (deploy, `/healthz` HTTPS, QR domain Render, sáu điện thoại mạng lớp): cần một lần đăng nhập Render của chủ dự án.
+
+## Cập nhật 18/10/2026 (buổi 2) — luồng chơi mới theo chủ dự án
+
+Chủ dự án đổi luật cho buổi thuyết trình: 5 nhóm (không có Nhóm 4), điện thoại chỉ có nút tranh quyền, MC chọn mức + bấm bắt đầu 15 giây + chốt đáp án thay thí sinh, tranh quyền không có đồng hồ. Đã kiểm tra lại local:
+
+- pytest **14/14 pass**, gồm test mới: buzz/pick không có giới hạn thời gian; đồng hồ chỉ chạy khi host `begin`; chạm đúng deadline bị từ chối; `correct_ms` tính từ lúc bấm bắt đầu; host phân quyền khi nút mở; 5 hạng duy nhất; chặn pick/answer từ điện thoại ở lớp schema (422); chặn tài khoản nhom4 và claim nhóm 4.
+- Browser smoke (Playwright, 5 context + host + projector) **pass**: điện thoại chỉ có buzzer, KHÔNG có `.option`/`.question-text`/chữ câu hỏi trong DOM điện thoại; máy chiếu hiện đúng câu; host bấm "Bắt đầu 15 giây" thì deadline mới xuất hiện; chốt đáp án 2 bước trên UI host; 8 câu không lặp; 5 hạng riêng; không pageerror; không tràn ngang 1920×1080/1366×768/390×844.
+- API thật (curl): start → next (BUZZ_OPEN, deadline null) → buzz 1 winner → pick (QUESTION_OPEN, deadline null) → begin (deadline=+15s) → answer → REVEAL đầy đủ explanation/nguồn; refresh giữ điểm; phiên mất sau restart hiện form đăng nhập lại.

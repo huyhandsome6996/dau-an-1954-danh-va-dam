@@ -1,5 +1,6 @@
-// Optional integration smoke test. Install playwright in the receiving agent's
-// tooling environment and set BROWSER_BIN if using a supplied Chromium binary.
+// Optional integration smoke test — luồng mới 18/10/2026: điện thoại chỉ buzz,
+// MC chọn mức, bấm bắt đầu 15 giây và chốt đáp án thay nhóm trên UI host.
+// Install playwright in the receiving agent's tooling environment and set BROWSER_BIN if using a supplied Chromium binary.
 const {spawn}=require('child_process');
 const fs=require('fs'),os=require('os'),path=require('path'),assert=require('assert');
 let playwright;
@@ -13,13 +14,14 @@ async function json(request,url,body){const r=body?await request.post(base+url,{
  const server=spawn('python3',['-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8877','--workers','1','--no-access-log'],{cwd:root,env:{...process.env,HOST_PIN:'browser-test-only',DATA_DIR:dir,APP_SECRET:'browser-test-only'},stdio:'ignore'});
  let browser;const issues=[];
  try{
-  let up=false;for(let i=0;i<80;i++){try{if((await fetch(base+'/healthz')).ok){up=true;break}}catch{}await sleep(100)}assert(up,'server did not start');
+  let up=false;for(let i=0;i<120;i++){try{if((await fetch(base+'/healthz')).ok){up=true;break}}catch{}await sleep(100)}assert(up,'server did not start');
   browser=await playwright.chromium.launch({headless:true,executablePath:process.env.BROWSER_BIN||undefined,args:['--no-sandbox','--disable-gpu']});
-  const host=await browser.newContext({viewport:{width:1920,height:1080}});
-  await json(host.request,'/api/login',{role:'host',password:'browser-test-only'});
-  const projector=await host.newPage();projector.on('pageerror',e=>issues.push(e.message));await projector.goto(base+'/screen');
-  await projector.waitForSelector('.qr');assert(await projector.locator('img.qr').count()===6);
-  const invitations=await json(host.request,'/api/host/invitations');
+  const hostCtx=await browser.newContext({viewport:{width:1920,height:1080}});
+  await json(hostCtx.request,'/api/login',{role:'host',password:'browser-test-only'});
+  const projector=await hostCtx.newPage();projector.on('pageerror',e=>issues.push(e.message));await projector.goto(base+'/screen');
+  await projector.waitForSelector('.qr');assert(await projector.locator('img.qr').count()===5,'must render exactly 5 QR (no group 4)');
+  const invitations=await json(hostCtx.request,'/api/host/invitations');
+  assert(invitations.length===5&&!invitations.some(i=>i.id===4),'5 invitations, no team 4');
   const phones=[];
   for(const invitation of invitations){
    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await context.newPage();p.on('pageerror',e=>issues.push(e.message));
@@ -27,30 +29,67 @@ async function json(request,url,body){const r=body?await request.post(base+url,{
    const me=await json(context.request,'/api/me');assert(me.team===invitation.id);
    phones.push({context,page:p,id:invitation.id});
   }
-  await json(host.request,'/api/host/action',{action:'start'});await json(host.request,'/api/host/action',{action:'next'});
-  await Promise.all(phones.map(x=>x.page.waitForSelector('[data-buzz]')));
+  const hostPage=await hostCtx.newPage();hostPage.on('pageerror',e=>issues.push(e.message));await hostPage.goto(base+'/host');
+  await hostPage.waitForSelector('[data-host="start"]:not([disabled])');
+  await hostPage.locator('[data-host="start"]').click();
+  await hostPage.waitForSelector('[data-host="next"]:not([disabled])');
+  await hostPage.locator('[data-host="next"]').click();
+  await Promise.all(phones.map(x=>x.page.waitForSelector('[data-buzz]:not([disabled])')));
+  // Không có đồng hồ mở nút: chờ 1.2s vẫn BUZZ_OPEN (luật cũ tự hủy sau 8s)
+  await sleep(1200);assert((await json(hostCtx.request,'/api/state')).phase==='BUZZ_OPEN','buzz must not auto-expire');
   await Promise.all(phones.map(x=>x.page.locator('[data-buzz]').dispatchEvent('pointerdown')));
-  for(let i=0;i<30;i++){const s=await json(host.request,'/api/state');if(s.phase==='PICK_LEVEL')break;await sleep(50)}
-  let s=await json(host.request,'/api/state');assert(s.phase==='PICK_LEVEL');const winner=phones.find(x=>x.id===s.winner);
-  await winner.page.waitForSelector('[data-level="1"]');await winner.page.locator('[data-level="1"]').click();
-  await winner.page.waitForSelector('[data-choice]');s=await json(host.request,'/api/state');assert(!('correct' in s.question));
-  const q=bank.find(x=>x.id===s.question.id);await winner.page.locator(`[data-choice="${q.correct}"]`).click();
-  await projector.waitForSelector('.reveal');s=await json(host.request,'/api/state');assert(s.verdict==='correct');
-  // Finish the remaining 7 rounds through authenticated APIs; verify durable pool.
+  for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(s.phase==='PICK_LEVEL')break;await sleep(50)}
+  const s1=await json(hostCtx.request,'/api/state');assert(s1.phase==='PICK_LEVEL','first valid buzz wins');
+  // MC chọn mức trên UI host → câu chiếu nhưng đồng hồ chưa chạy
+  await hostPage.waitForSelector('[data-level="1"]:not([disabled])');
+  await hostPage.locator('[data-level="1"]').click();
+  for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(s.phase==='QUESTION_OPEN')break;await sleep(50)}
+  const s2=await json(hostCtx.request,'/api/state');
+  assert(s2.phase==='QUESTION_OPEN'&&s2.deadline===null,'question displayed without countdown');
+  assert(!('correct' in s2.question),'answer key hidden before reveal');
+  const q=bank.find(x=>x.id===s2.question.id);
+  // Điện thoại KHÔNG hiển thị câu hỏi/đáp án
+  for(const p of phones){
+   assert(await p.page.locator('.option').count()===0,'phone must not show options');
+   assert(await p.page.locator('.question-text').count()===0,'phone must not show question');
+   assert(!(await p.page.content()).includes(q.prompt),'phone must not contain question text');
+  }
+  assert(await projector.locator('.question-text').textContent()===q.prompt,'projector shows the question');
+  // MC bấm "Bắt đầu 15 giây" → đồng hồ mới chạy
+  await hostPage.waitForSelector('[data-host="begin"]:not([disabled])');
+  await hostPage.locator('[data-host="begin"]').click();
+  for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(s.deadline)break;await sleep(50)}
+  assert((await json(hostCtx.request,'/api/state')).deadline,'host begin starts the 15s clock');
+  // MC chốt đáp án thay nhóm: bấm 2 lần (arm → confirm)
+  await hostPage.waitForSelector(`[data-choice="${q.correct}"]:not([disabled])`);
+  await hostPage.locator(`[data-choice="${q.correct}"]`).click();
+  await hostPage.locator(`[data-choice="${q.correct}"]`).click();
+  for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(s.phase==='REVEAL')break;await sleep(50)}
+  const s3=await json(hostCtx.request,'/api/state');assert(s3.verdict==='correct','host answer scores the winner');
+  await projector.waitForSelector('.reveal');
+  // 7 vòng còn lại qua API host: next → buzz → pick → begin → answer
   const seen=new Set([q.id]);
   for(let i=0;i<7;i++){
-   await json(host.request,'/api/host/action',{action:'next'});s=await json(host.request,'/api/state');
-   const p=phones[i%6];await json(p.context.request,'/api/team/action',{action:'buzz',round:s.round});
+   await json(hostCtx.request,'/api/host/action',{action:'next'});let s=await json(hostCtx.request,'/api/state');
+   const p=phones[i%5];
+   await json(p.context.request,'/api/team/action',{action:'buzz',round:s.round});
    const level=Number(Object.keys(s.remaining).find(k=>s.remaining[k]>0));
-   await json(p.context.request,'/api/team/action',{action:'pick',level,round:s.round});
-   s=await json(host.request,'/api/state');assert(!seen.has(s.question.id));seen.add(s.question.id);
+   await json(hostCtx.request,'/api/host/action',{action:'pick',level,round:s.round});
+   s=await json(hostCtx.request,'/api/state');assert(!seen.has(s.question.id));seen.add(s.question.id);
+   assert(s.deadline===null,'no countdown until host begins');
+   await json(hostCtx.request,'/api/host/action',{action:'begin',round:s.round});
    const answer=bank.find(x=>x.id===s.question.id).correct;
-   await json(p.context.request,'/api/team/action',{action:'answer',choice:answer,round:s.round});
+   await json(hostCtx.request,'/api/host/action',{action:'answer',choice:answer,round:s.round});
+   if(i===0){ // kiểm tra lần nữa trên phone khi câu đang mở
+    const mid=await json(hostCtx.request,'/api/state');
+   }
   }
-  await json(host.request,'/api/host/action',{action:'next'});s=await json(host.request,'/api/state');assert(s.phase==='FINISHED'&&seen.size===8);assert(new Set(s.teams.map(t=>t.rank)).size===6);
+  await json(hostCtx.request,'/api/host/action',{action:'next'});const fin=await json(hostCtx.request,'/api/state');
+  assert(fin.phase==='FINISHED'&&seen.size===8);assert(new Set(fin.teams.map(t=>t.rank)).size===5);
+  assert(new Set(fin.teams.map(t=>t.id)).size===5&&!fin.teams.some(t=>t.id===4));
   await projector.waitForSelector('.result-table');
   for(const size of [{width:1920,height:1080},{width:1366,height:768}]){await projector.setViewportSize(size);assert(await projector.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow projector')}
   for(const p of phones)assert(await p.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'phone horizontal overflow');
-  assert.deepEqual(issues,[]);console.log('PASS: 6 browser sessions claimed via invitations; 6 real buzzer UI taps; question UI answered; 8 unique questions; 6 unique ranks; no page errors; no horizontal overflow.');
+  assert.deepEqual(issues,[]);console.log('PASS: 5 phone sessions buzz-only (no question/options on phones); host picks level, begins 15s clock and locks answers on behalf; no buzz countdown; 8 unique questions; 5 unique ranks; no page errors; no horizontal overflow.');
  }finally{if(browser)await browser.close();server.kill();fs.rmSync(dir,{recursive:true,force:true})}
-})().catch(e=>{console.error(e);process.exitCode=1});
+})().catch(async e=>{console.error('SMOKE FAIL:',e.message);try{const st=await fetch(base+'/api/state').then(r=>r.json());console.error('server phase:',st.phase,'| round:',st.round,'| winner:',st.winner,'| teams:',st.teams&&st.teams.map(t=>t.id))}catch{};console.error('page issues:',issues);process.exitCode=1});

@@ -13,10 +13,15 @@ def test_auth_qr_claim_and_private_assets():
         assert host.post('/api/login',json={'role':'host','password':'test-pin-only'}).status_code==200
         assert host.post('/api/host/action',json={'action':'assign','team':'bad'}).status_code==422
         assert host.post('/api/host/action',json={'action':'release'}).status_code==422
+        assert host.post('/api/host/action',json={'action':'pick'}).status_code==422
+        assert host.post('/api/host/action',json={'action':'answer'}).status_code==422
         assert other.post('/api/login',json=[]).status_code==422
         assert other.post('/api/claim',json={'team':99,'code':'bad'}).status_code==422
-        inv=host.get('/api/host/invitations').json();assert len(inv)==6
-        assert len({i['password'] for i in inv})==6
+        inv=host.get('/api/host/invitations').json();assert len(inv)==5
+        assert [i['id'] for i in inv]==[1,2,3,5,6]
+        assert len({i['password'] for i in inv})==5
+        assert other.post('/api/login',json={'role':'team','username':'nhom4','password':'x'}).status_code==401
+        assert other.post('/api/claim',json={'team':4,'code':'x'}).status_code==400
         qr=host.get('/api/host/qr/1.svg');assert qr.status_code==200 and '<svg' in qr.text
         from urllib.parse import urlparse,parse_qs
         args=parse_qs(urlparse(inv[0]['url']).query)
@@ -27,10 +32,27 @@ def test_auth_qr_claim_and_private_assets():
         assert player.post('/api/host/action',json={'action':'start'}).status_code==401
         assert host.post('/api/host/action',json={'action':'start'}).status_code==200
         assert host.post('/api/host/action',json={'action':'next'}).status_code==200
+        # Điện thoại chỉ buzz: pick/answer bị chặn ngay ở schema (422)
+        assert player.post('/api/team/action',json={'action':'pick','level':1,'round':1}).status_code==422
+        assert player.post('/api/team/action',json={'action':'answer','choice':'A','round':1}).status_code==422
         assert player.post('/api/team/action',json={'action':'buzz','round':1}).status_code==200
-        assert host.get('/api/state').json()['winner']==1
+        s=host.get('/api/state').json();assert s['winner']==1 and s['phase']=='PICK_LEVEL'
+        # MC chọn mức → câu chiếu nhưng đồng hồ chưa chạy
+        assert host.post('/api/host/action',json={'action':'pick','level':4,'round':1}).status_code==200
+        s=host.get('/api/state').json();assert s['phase']=='QUESTION_OPEN' and s['deadline'] is None
+        assert 'correct' not in s['question']
+        # MC chốt đáp án thay nhóm (kể cả trước khi bấm giờ vẫn được)
+        assert host.post('/api/host/action',json={'action':'answer','choice':'A','round':1}).status_code==200
+        assert host.get('/api/state').json()['phase']=='REVEAL'
+        # Vòng 2: MC bấm bắt đầu giờ → deadline 15s; bấm lần nữa bị chặn 409
+        assert host.post('/api/host/action',json={'action':'next'}).status_code==200
+        assert player.post('/api/team/action',json={'action':'buzz','round':2}).status_code==200
+        assert host.post('/api/host/action',json={'action':'pick','level':1,'round':2}).status_code==200
+        assert host.post('/api/host/action',json={'action':'begin','round':2}).status_code==200
+        assert host.get('/api/state').json()['deadline'] is not None
+        assert host.post('/api/host/action',json={'action':'begin','round':2}).status_code==409
         assert other.get('/questions/bank.json').status_code==404
         assert other.get('/static/../questions/bank.json').status_code==404
         assert other.post('/api/login',json={},headers={'Origin':'https://elsewhere.example'}).status_code==403
         assert host.post('/api/host/action',json={'action':'release','team':1}).status_code==200
-        assert player.post('/api/team/action',json={'action':'pick','level':1,'round':1}).status_code==401
+        assert player.post('/api/team/action',json={'action':'buzz','round':2}).status_code==401

@@ -12,8 +12,8 @@ Gói bàn giao cho trò chơi ôn tập Chủ đề 4: từ Điện Biên Phủ 
 ## Đã có trong gói
 
 - Bản chạy mẫu FastAPI + SQLite + SSE, giao diện HTML/CSS/JS riêng cho màn hình chiếu, MC và điện thoại.
-- Sáu tài khoản có sẵn `nhom1`…`nhom6`; mật khẩu riêng sinh ổn định theo secret ứng dụng. MC xem ở `/host`. Không có mật khẩu thật hay PAT được đóng gói.
-- Sáu QR thật theo địa chỉ chạy. Quét QR nhận đúng tài khoản; mỗi nhóm một thiết bị. MC có thể thu hồi/cấp lại.
+- Năm tài khoản có sẵn `nhom1`, `nhom2`, `nhom3`, `nhom5`, `nhom6` (không có Nhóm 4 theo yêu cầu chủ dự án); mật khẩu riêng sinh ổn định theo secret ứng dụng. MC xem ở `/host`. Không có mật khẩu thật hay PAT được đóng gói.
+- Năm QR thật theo địa chỉ chạy. Quét QR nhận đúng tài khoản; mỗi nhóm một thiết bị. MC có thể thu hồi/cấp lại.
 - Kho tác giả 24 câu, 6 câu/mức. Trận mặc định chọn ngẫu nhiên 2 câu/mức, **chỉ 8 câu là kho chính thức của trận**. Khi hết 8 câu thì xếp hạng. Mức “Lục Địa” giữ đúng tên người dùng yêu cầu, không phải câu hỏi địa lý.
 - Slide PNG 1920×1080; tranh nền PNG; huy hiệu 6 nhóm SVG và PNG trong suốt; bộ màu, phông có giấy phép, ảnh giao diện; prompt bổ sung đồ họa.
 - `render.yaml`, CI, bài kiểm tra, rules và skill riêng của dự án.
@@ -38,11 +38,11 @@ PowerShell: `.venv\Scripts\Activate.ps1`, rồi `$env:HOST_PIN='ma-mc-ban-tu-cho
 - Bấm nút toàn màn hình hoặc dùng F11 trên máy tính. Trình duyệt không cho tự vào fullscreen khi chưa có thao tác người dùng.
 - Không cần CDN, Google Fonts hay tài nguyên internet bên ngoài sau khi đã cài dependencies. Chơi LAN vẫn cần kết nối nội bộ; thiết bị hoàn toàn mất mạng không thể tranh quyền.
 
-## Nhịp chơi mặc định
+## Nhịp chơi mặc định (cập nhật 18/10/2026)
 
-MC bốc vé và lập kho → công bố vé ưu tiên → mở nút 8 giây → nhóm thắng chọn mức trong 6 giây → câu hiện, có 15 giây chốt A/B/C/D → hiện giải thích → MC chuyển vòng. Đúng cộng 1/2/3/4; sai hoặc hết giờ được 0; không trừ điểm, không cướp đáp án. Ước tính 4–6 phút, chưa tính quét QR và trao quà; không phải cam kết thời lượng cứng.
+MC bốc vé và lập kho → công bố vé ưu tiên → mở nút (**không có đồng hồ**, ai được server ghi nhận trước là thắng) → MC chọn mức còn câu trên bảng điều khiển → câu chiếu lên máy chiếu, MC đọc câu rồi bấm “Bắt đầu 15 giây” → thí sinh trả lời **miệng**, MC chốt A/B/C/D thay nhóm trên máy tính → hiện giải thích → MC chuyển vòng. Đúng cộng 1/2/3/4; sai hoặc hết giờ được 0; không trừ điểm, không cướp đáp án. Điện thoại chỉ hiện nút tranh quyền, không hiện câu hỏi. Ước tính 4–6 phút, chưa tính quét QR và trao quà; không phải cam kết thời lượng cứng.
 
-**Điểm có thể bằng; hạng luôn khác.** Thứ tự: điểm giảm dần → số đúng giảm dần → tổng thời gian trả lời đúng tăng dần → vé ưu tiên 1…6 tăng dần, bốc công khai trước khi chơi. Vé khác nhau bảo đảm thứ tự toàn phần ngay cả khi sáu nhóm đều 0 điểm. Luật không bảo đảm sáu nhóm đều giành được lượt vì đây là cơ chế tranh quyền.
+**Điểm có thể bằng; hạng luôn khác.** Thứ tự: điểm giảm dần → số đúng giảm dần → tổng thời gian trả lời đúng tăng dần → vé ưu tiên 1…5 tăng dần, bốc công khai trước khi chơi. Vé khác nhau bảo đảm thứ tự toàn phần ngay cả khi năm nhóm đều 0 điểm. Luật không bảo đảm nhóm nào cũng giành được lượt vì đây là cơ chế tranh quyền.
 
 ## Render và GitHub
 
