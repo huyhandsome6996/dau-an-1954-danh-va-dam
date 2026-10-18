@@ -125,9 +125,12 @@ def cookie_response(raw,request):
     return r
 
 def check_rate(request):
-    key=request.client.host if request.client else 'unknown'
+    # Render đặt proxy trước app: client.host là IP của proxy — cả lớp sẽ chung một
+    # bucket. Lấy hop đầu của X-Forwarded-For để chặn đúng từng thiết bị.
+    fwd=request.headers.get('x-forwarded-for','')
+    key=fwd.split(',')[0].strip() if fwd else (request.client.host if request.client else 'unknown')
     now=time.monotonic();times=[t for t in login_failures.get(key,[]) if now-t<60]
-    if len(times)>=20:raise HTTPException(429,'Thử lại sau một phút.')
+    if len(times)>=30:raise HTTPException(429,'Thử lại sau một phút.')
     times.append(now);login_failures[key]=times
     if len(login_failures)>512:login_failures.clear()
 
@@ -172,10 +175,15 @@ async def login(request:Request):
         n=int(name[-1])
         if not hmac.compare_digest(str(body.get('password','')),team_password(n)):raise HTTPException(401,'Mật khẩu chưa đúng.')
         with engine.tx() as c:
-            if c.execute('SELECT 1 FROM sessions WHERE team=? AND expires>?',(n,int(time.time()))).fetchone():
-                raise RuleError('Nhóm đã có thiết bị đại diện. Nhờ MC cấp lại quyền nếu cần.')
+            reseat(c,request,n)
             raw=session(c,'team',n)
     return cookie_response(raw,request)
+
+def reseat(c,request,n):
+    # Vào tự do (19/10/2026): quét QR lúc nào cũng được, một nhóm nhận nhiều thiết bị.
+    # Thiết bị đổi nhóm thì nhả phiên nhóm cũ để cột "đã kết nối" phản ánh đúng.
+    token=request.cookies.get('quiz_session','')
+    if token:c.execute('DELETE FROM sessions WHERE token=? AND role="team"',(digest(token),))
 
 @app.post('/api/claim')
 async def claim(request:Request):
@@ -184,14 +192,12 @@ async def claim(request:Request):
     except (ValueError,TypeError):raise HTTPException(400,'Nhóm không hợp lệ.')
     if n not in TEAM_IDS:raise HTTPException(400,'Nhóm không hợp lệ.')
     who=identity(request)
-    if who['role']=='team' and who['team']!=n:
-        raise RuleError('Thiết bị đang đại diện một nhóm khác. Nhờ MC cấp lại nếu cần đổi.')
+    if who['role']=='host':raise RuleError('Máy này đang là bản điều khiển của MC. Hãy quét QR bằng điện thoại của nhóm nhé.')
     with engine.tx() as c:
         version=c.execute('SELECT qr_version FROM teams WHERE id=?',(n,)).fetchone()[0]
         if not hmac.compare_digest(str(b.get('code','')),invite_code(n,version)):raise HTTPException(401,'Mã QR đã cũ hoặc không hợp lệ.')
         if who['role']=='team' and who['team']==n:return JSONResponse({'ok':True})
-        if c.execute('SELECT 1 FROM sessions WHERE team=? AND expires>?',(n,int(time.time()))).fetchone():
-            raise RuleError('Nhóm đã có người đại diện. MC có thể cấp lại thiết bị.')
+        reseat(c,request,n)
         raw=session(c,'team',n)
     return cookie_response(raw,request)
 

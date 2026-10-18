@@ -4,7 +4,7 @@
 
 ## Chuyển bài sang trò chơi — 15 giây
 
-“Phần trình bày của nhóm em xin khép lại tại đây. Còn kiến thức đã kịp ‘tập kết’ về đâu, xin mời năm nhóm kiểm chứng qua **Dấu ấn 1954 — Đánh và Đàm**! Mỗi nhóm cử một đại diện quét đúng mã QR của nhóm mình.”
+“Phần trình bày của nhóm em xin khép lại tại đây. Còn kiến thức đã kịp ‘tập kết’ về đâu, xin mời năm nhóm kiểm chứng qua **Dấu ấn 1954 — Đánh và Đàm**! Bạn nào cầm điện thoại thì quét mã QR của nhóm mình — quét là vào tài khoản nhóm ngay, lúc nào cũng được, nhóm nào vào nhiều điện thoại cũng được.”
 
 ## Phổ biến luật — khoảng 30 giây
 
@@ -16,7 +16,7 @@
 
 | Tình huống | Xử lý |
 |---|---|
-| 5 nhóm tham gia | Nhóm 1, 2, 3, 5, 6 — không có Nhóm 4; mỗi nhóm một tài khoản, một điện thoại đại diện |
+| 5 nhóm tham gia | Nhóm 1, 2, 3, 5, 6 — không có Nhóm 4; mỗi nhóm một tài khoản, vào được từ bao nhiêu điện thoại cũng được |
 | Kho tác giả | 24 câu; mỗi mức 6 câu, có đáp án và giải thích |
 | Kho của một trận | Chọn 2 câu/mức = 8 câu; hết 8 câu thì kết thúc |
 | Nút tranh quyền | Không giới hạn thời gian; server chấp nhận yêu cầu hợp lệ đầu tiên thắng |

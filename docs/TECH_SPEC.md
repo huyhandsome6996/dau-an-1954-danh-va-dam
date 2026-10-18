@@ -84,7 +84,7 @@ Vé được bốc một lần trước câu đầu, công khai, UNIQUE 1…5. T
 | GET /api/state, /api/events | Public | Snapshot đã lọc / SSE |
 | GET /api/me | Cookie | Vai trò hiện tại |
 | POST /api/login | Public, rate limit | Host PIN hoặc username/password nhóm |
-| POST /api/claim | Invitation token | Nhận thiết bị đại diện qua QR |
+| POST /api/claim | Invitation token | Quét QR vào tài khoản nhóm — nhiều thiết bị/nhóm, mọi pha trận; máy MC bị chặn (409) để giữ phiên điều khiển |
 | GET /api/host/invitations | Host | 6 tài khoản, URL QR, trạng thái đã nhận |
 | GET /api/host/qr/{id}.svg | Host | Mã QR thật, không đặt ở public assets |
 | POST /api/host/action | Host | start, next, assign, release, reset, pick (mức), begin (đồng hồ), answer (thay nhóm) |

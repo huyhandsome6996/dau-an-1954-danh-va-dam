@@ -22,7 +22,7 @@
 
 ## Auth và câu hỏi
 
-- [ ] Quét QR thật vào đúng nhóm/domain; cùng cookie quét lại được; thiết bị khác bị chặn.
+- [ ] Quét QR thật vào đúng nhóm/domain, mọi pha trận (giữa vòng chơi vẫn vào được); nhiều thiết bị cùng nhóm vào OK; thiết bị đổi nhóm thì nhả nhóm cũ; máy MC quét QR bị chặn 409; sau khi MC "cấp lại", mã QR cũ hết hiệu lực.
 - [ ] Cấp lại thu hồi phiên cũ và QR cũ; điểm không mất.
 - [ ] Non-host không xem password/QR API riêng và không điều hành trận.
 - [ ] Answer key không nằm ở static hoặc payload trước REVEAL.

@@ -75,6 +75,14 @@ async function json(request,url,body){const r=body?await request.post(base+url,{
   for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(s.phase==='REVEAL')break;await sleep(50)}
   const s3=await json(hostCtx.request,'/api/state');assert(s3.verdict==='correct','host answer scores the winner');
   await projector.waitForSelector('.reveal');
+  // 19/10/2026 — vào tự do: quét muộn giữa trận vẫn vào ngay; một nhóm nhiều thiết bị
+  const lateCtx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const latePage=await lateCtx.newPage();latePage.on('pageerror',e=>issues.push(e.message));
+  await latePage.goto(invitations.find(i=>i.id===5).url);await latePage.waitForSelector('.phone');
+  assert((await json(lateCtx.request,'/api/me')).team===5,'late scan mid-game logs into team 5');
+  const dupCtx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const dupPage=await dupCtx.newPage();dupPage.on('pageerror',e=>issues.push(e.message));
+  await dupPage.goto(invitations[0].url);await dupPage.waitForSelector('.phone');
+  assert((await json(dupCtx.request,'/api/me')).team===invitations[0].id,'second device joins the same team');
+  phones.push({context:lateCtx,page:latePage,id:5},{context:dupCtx,page:dupPage,id:invitations[0].id});
   // 7 vòng còn lại qua API host: next → buzz → pick → begin → answer
   const seen=new Set([q.id]);
   for(let i=0;i<7;i++){
@@ -98,6 +106,6 @@ async function json(request,url,body){const r=body?await request.post(base+url,{
   await projector.waitForSelector('.result-table');
   for(const size of [{width:1920,height:1080},{width:1366,height:768}]){await projector.setViewportSize(size);assert(await projector.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow projector')}
   for(const p of phones)assert(await p.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'phone horizontal overflow');
-  assert.deepEqual(issues,[]);console.log('PASS: 5 phone sessions buzz-only (no question/options on phones); host picks level, begins 15s clock and locks answers on behalf; no buzz countdown; 8 unique questions; 5 unique ranks; no page errors; no horizontal overflow.');
+  assert.deepEqual(issues,[]);console.log('PASS: 7 phone sessions — buzz-only phones; free QR entry (late mid-game scan + 2 devices per team OK); host picks level, begins 15s, locks answer; 8 unique questions; no page errors; no overflow.');
  }finally{if(browser)await browser.close();server.kill();fs.rmSync(dir,{recursive:true,force:true})}
 })().catch(async e=>{console.error('SMOKE FAIL:',e.message);try{const st=await fetch(base+'/api/state').then(r=>r.json());console.error('server phase:',st.phase,'| round:',st.round,'| winner:',st.winner,'| teams:',st.teams&&st.teams.map(t=>t.id))}catch{};console.error('page issues:',issues);process.exitCode=1});

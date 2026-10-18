@@ -13,7 +13,7 @@ Gói bàn giao cho trò chơi ôn tập Chủ đề 4: từ Điện Biên Phủ 
 
 - Bản chạy mẫu FastAPI + SQLite + SSE, giao diện HTML/CSS/JS riêng cho màn hình chiếu, MC và điện thoại.
 - Năm tài khoản có sẵn `nhom1`, `nhom2`, `nhom3`, `nhom5`, `nhom6` (không có Nhóm 4 theo yêu cầu chủ dự án); mật khẩu riêng sinh ổn định theo secret ứng dụng. MC xem ở `/host`. Không có mật khẩu thật hay PAT được đóng gói.
-- Năm QR thật theo địa chỉ chạy. Quét QR nhận đúng tài khoản; mỗi nhóm một thiết bị. MC có thể thu hồi/cấp lại.
+- Năm QR thật theo địa chỉ đang chạy. Quét QR là vào thẳng tài khoản nhóm — quét lúc nào cũng được, một nhóm vào bao nhiêu điện thoại cũng được (giữa trận quét vẫn kịp). MC có thể thu hồi/cấp lại (đá mọi thiết bị của nhóm + đổi mã QR).
 - Kho tác giả 24 câu, 6 câu/mức. Trận mặc định chọn ngẫu nhiên 2 câu/mức, **chỉ 8 câu là kho chính thức của trận**. Khi hết 8 câu thì xếp hạng. Mức “Lục Địa” giữ đúng tên người dùng yêu cầu, không phải câu hỏi địa lý.
 - Slide PNG 1920×1080; tranh nền PNG; huy hiệu 6 nhóm SVG và PNG trong suốt; bộ màu, phông có giấy phép, ảnh giao diện; prompt bổ sung đồ họa.
 - `render.yaml`, CI, bài kiểm tra, rules và skill riêng của dự án.

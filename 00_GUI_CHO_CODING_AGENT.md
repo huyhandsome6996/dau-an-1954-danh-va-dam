@@ -31,7 +31,7 @@ Bạn là coding agent nhận cả thư mục `Dau_An_1954`. Hãy hoàn thiện,
 ## C. Luật bắt buộc
 
 1. Có đúng 6 nhóm, tên mặc định Nhóm 1…Nhóm 6, tài khoản `nhom1`…`nhom6`, 6 mật khẩu khác nhau và 6 QR theo domain thật. Không dùng QR minh họa hoặc localhost trong bản Render.
-2. QR đăng nhập vào tài khoản được cấp; một thiết bị đại diện/nhóm. Quét lại trên cùng cookie được phép, thiết bị khác bị chặn đến khi MC cấp lại. Thay đổi thiết bị không mất điểm. Không bắt đăng ký email.
+2. QR đăng nhập vào tài khoản được cấp. **Điều chỉnh 19/10/2026 theo chủ dự án: vào tự do** — quét lúc nào cũng được (mọi pha trận), một nhóm nhận nhiều thiết bị, thiết bị đổi nhóm thì tự nhả nhóm cũ; máy MC quét QR bị chặn để giữ phiên điều khiển. MC "cấp lại" vẫn đá mọi thiết bị của nhóm và đổi mã QR. Không bắt đăng ký email.
 3. MC lập trận 8 câu: bốc không lặp **2 câu từ mỗi mức** trong kho 24 câu; thứ tự mức do nhóm giữ quyền chọn. 16 câu còn lại thuộc kho tác giả dự phòng, không kéo dài trận hiện tại.
 4. MC mở nút; server chấp nhận hợp lệ đầu tiên được quyền. Đo bằng thứ tự xử lý/commit tại server, không tin thời điểm client gửi. Không hứa khử được độ trễ mạng.
 5. Nhóm thắng chọn Dễ/Bình thường/Khó/Lục Địa = 1/2/3/4 điểm, chỉ mức còn câu mới chọn được. Có 6 giây chọn, hết giờ tự chọn mức thấp nhất còn câu.

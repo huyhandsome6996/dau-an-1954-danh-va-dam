@@ -58,3 +58,13 @@ Chạy lại toàn bộ kiểm thử trước giờ G, phát hiện và sửa 2 
 - **Bổ sung theo yêu cầu mới:** khi có nhóm giành quyền, máy chiếu (`/screen`) hiện **bảng 4 mức độ còn câu** song song với màn admin trong lúc MC chọn (trước đây chỉ hiện tên nhóm).
 - **Vững bền smoke:** chờ server khởi động 12s→30s (import lạnh chậm); sửa biến `issues` trong catch của smoke để lỗi thật không bị che bởi ReferenceError; cài lại Chromium khớp revision Playwright.
 - Kết quả sau sửa: **pytest 14/14 pass**, **browser smoke PASS** (5 điện thoại chỉ buzz, host chọn mức → bắt đầu 15s → chốt đáp án thay nhóm, 8 câu không lặp, 5 hạng riêng, không pageerror, không tràn ngang).
+
+## Cập nhật 19/10/2026 (buổi 3) — QR vào tự do theo chủ dự án
+
+Sau khi deploy thử thật, chủ dự án yêu cầu nới lối vào: quét QR lúc nào cũng được, quét là vào thẳng tài khoản nhóm, một nhóm vào bao nhiêu điện thoại cũng được (lớp học có MC giám sát, không ai rảnh bấm hộ nhóm đối thủ). Đã đổi:
+
+- `POST /api/claim`: bỏ chặn "nhóm đã có người đại diện" và "thiết bị đang giữ nhóm khác" — nhiều thiết bị cùng nhóm OK; thiết bị đổi nhóm thì tự nhả phiên nhóm cũ (bảng "đã kết nối" vẫn đúng); quét giữa trận (BUZZ/PICK/QUESTION/REVEAL) vẫn vào ngay. Quét lại đúng nhóm mình → trả `{ok:true}` không tạo phiên thừa. Máy MC quét QR → 409 kèm lời nhắn bảo vệ phiên điều khiển.
+- `POST /api/login` (nhập tay nhomX): bỏ chặn một-thiết-bị, đổi nhóm thì nhả nhóm cũ như claim.
+- Rate limit lấy IP thật từ hop đầu `X-Forwarded-For` (trước đây cả lớp chung bucket qua proxy Render) và nâng 20→30/phút cho lúc 30 học sinh quét cùng lúc.
+- `/screen`: trong khi chơi hiện dải "Vào muộn vẫn kịp" với mã QR của nhóm chưa ai vào (tự ẩn khi đủ); text lobby/pill "Đã có người vào / Chưa ai vào"; bảng tài khoản MC ghi rõ vào tự do, nút "Đá & cấp lại".
+- Kiểm thử: pytest **14/14 pass** (thêm: quét 2 máy cùng nhóm 200, đổi nhóm 1→2→1, quét giữa trận OK, MC quét 409, claim mã cũ sau cấp lại 401); browser smoke **PASS** (thêm: quét muộn giữa trận vào Nhóm 5 ngay, máy thứ 2 vào cùng nhóm 1, không pageerror, không tràn ngang).
