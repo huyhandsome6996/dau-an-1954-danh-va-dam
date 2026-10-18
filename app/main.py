@@ -41,12 +41,16 @@ class ClaimPayload(Payload):
     team:int=Field(ge=1,le=6,strict=True)
     code:str=Field(min_length=1,max_length=128)
 class HostPayload(Payload):
-    action:Literal['start','next','assign','reset','release','pick','answer','begin']
+    action:Literal['start','next','assign','reset','release','pick','answer','begin','pause','resume','add_score','set_score']
     team:int|None=Field(default=None,ge=1,le=6,strict=True)
     confirm:str|None=None
     round:int|None=Field(default=None,ge=0,strict=True)
     level:int|None=Field(default=None,ge=1,le=4,strict=True)
     choice:Literal['A','B','C','D']|None=None
+    delta:int|None=Field(default=None,ge=1,le=4,strict=True)
+    total:int|None=Field(default=None,ge=0,le=9999,strict=True)
+    expected:int|None=Field(default=None,ge=0,le=9999,strict=True)
+    request_id:str|None=Field(default=None,max_length=64)
 class TeamPayload(Payload):
     # Điện thoại chỉ tranh quyền; MC thay nhóm chọn mức và chốt đáp án.
     action:Literal['buzz']
@@ -95,7 +99,7 @@ async def headers(request,call_next):
     response=await call_next(request)
     response.headers.update({'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
       'Cache-Control':'no-store' if not request.url.path.startswith('/static/') else 'public, max-age=3600',
-      'Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-ancestors 'none'"})
+      'Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'self'; frame-ancestors 'none'"})
     return response
 
 @app.exception_handler(RuleError)
@@ -226,14 +230,22 @@ def qr(team_id:int,request:Request):
 @app.post('/api/host/action')
 async def host_action(request:Request):
     require(request,'host');b=await body_as(request,HostPayload);action=b.get('action')
-    if action in ('assign','release') and b['team'] is None:raise HTTPException(422,'Thiếu nhóm.')
+    if action in ('assign','release','add_score','set_score') and b['team'] is None:raise HTTPException(422,'Thiếu nhóm.')
     if action=='pick' and b['level'] is None:raise HTTPException(422,'Thiếu mức độ.')
     if action=='answer' and b['choice'] is None:raise HTTPException(422,'Thiếu đáp án.')
+    if action=='add_score':
+        if b['delta'] is None:raise HTTPException(422,'Thiếu điểm cần cộng.')
+        if not b['request_id']:raise HTTPException(422,'Thiếu mã lệnh (request_id).')
+    if action=='set_score' and b['total'] is None:raise HTTPException(422,'Thiếu tổng điểm.')
     if action=='start':engine.start()
     elif action=='next':engine.open_buzz()
     elif action=='begin':engine.begin(b.get('round'))
     elif action=='pick':engine.pick(b['level'],b.get('round'))
     elif action=='answer':engine.answer(b['choice'],b.get('round'))
+    elif action=='pause':engine.pause(b.get('round'))
+    elif action=='resume':engine.resume(b.get('round'))
+    elif action=='add_score':engine.add_score(int(b['team']),int(b['delta']),b['request_id'])
+    elif action=='set_score':engine.set_score(int(b['team']),int(b['total']),b.get('expected'))
     elif action=='assign':engine.assign(int(b.get('team',0)))
     elif action=='reset':
         if b.get('confirm')!='RESET':raise RuleError('Thiếu xác nhận đặt lại trận.')

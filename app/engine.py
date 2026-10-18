@@ -6,6 +6,7 @@ Cập nhật 18/10/2026 theo yêu cầu chủ dự án:
 - Điện thoại chỉ buzz. MC chọn mức, bấm bắt đầu đồng hồ 15 giây sau khi câu đã
   chiếu, và chốt đáp án thay nhóm đang giữ quyền.
 """
+import hashlib
 import json
 import random
 import sqlite3
@@ -23,10 +24,11 @@ class RuleError(Exception):
     pass
 
 class Engine:
-    def __init__(self, path, clock=None):
+    def __init__(self, path, clock=None, rng=None):
         self.path = str(path)
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.clock = clock or (lambda: int(time.time() * 1000))
+        self.rng = rng or random.Random(random.SystemRandom().getrandbits(64))
         self.lock = threading.RLock()
         with self.tx() as c:
             c.executescript('''
@@ -37,6 +39,9 @@ class Engine:
             CREATE TABLE IF NOT EXISTS attempts(seq INTEGER PRIMARY KEY AUTOINCREMENT,
               round INTEGER, team INTEGER, kind TEXT, at_ms INTEGER, detail TEXT);
             CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, role TEXT, team INTEGER, expires INTEGER);
+            CREATE TABLE IF NOT EXISTS decks(level INTEGER PRIMARY KEY, remaining TEXT NOT NULL,
+              cycle INTEGER NOT NULL DEFAULT 0, last_used TEXT NOT NULL DEFAULT '[]', sig TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS commands(request_id TEXT PRIMARY KEY, at_ms INTEGER, detail TEXT);
             ''')
             if not c.execute('SELECT 1 FROM state').fetchone():
                 for slot, n in enumerate(TEAM_IDS, 1):
@@ -65,6 +70,7 @@ class Engine:
     def blank(self):
         return dict(phase='LOBBY', version=0, round=0, total=8, pools={}, winner=None,
                     question=None, deadline=None, opened_at=None, begun_at=None,
+                    paused=False, remaining_ms=None, run_ms=0,
                     answer=None, verdict=None, selected_seed=None, attempted=[])
 
     def get(self, c):
@@ -78,19 +84,50 @@ class Engine:
         c.execute('INSERT INTO attempts(round,team,kind,at_ms,detail) VALUES(?,?,?,?,?)',
                   (s['round'], team, kind, self.clock(), str(detail)))
 
+    def _bank_sig(self):
+        # Dấu nhận diện ngân hàng: đổi nội dung/id câu → bộ bài được lập lại ở lần Start kế.
+        payload = sorted((q['id'], q['level'], q['correct']) for q in self.bank.values())
+        return hashlib.sha256(json.dumps(payload).encode()).hexdigest()
+
+    def _draw(self, c, level, ids, need, sig):
+        # Bộ bài chống lặp theo mức: xáo 16 ID, mỗi trận rút `need` ID, giữ phần còn lại
+        # trong SQLite tách khỏi state trận (Reset không xáo lại bộ bài).
+        row = c.execute('SELECT remaining,cycle,last_used,sig FROM decks WHERE level=?', (level,)).fetchone()
+        if row and row['sig'] == sig:
+            remaining = json.loads(row['remaining'])
+            cycle = row['cycle']
+            last = json.loads(row['last_used'])
+        else:
+            # Bỏ bộ cũ khi ngân hàng đổi (thêm/bớt/sửa câu): lập lại sạch, rõ ràng.
+            remaining = []; cycle = 0; last = []
+        if len(remaining) < need:
+            # Chu kỳ mới: xáo lại cả kho của mức; đẩy các ID của trận liền trước xuống cuối
+            # để chu kỳ mới ưu tiên câu chưa vừa chơi (kho hữu hạn nên không hứa tuyệt đối).
+            full = list(ids)
+            self.rng.shuffle(full)
+            for i in last:
+                if i in full:
+                    full.remove(i); full.append(i)
+            remaining = full; cycle += 1
+        drawn = remaining[:need]
+        remaining = remaining[need:]
+        c.execute('INSERT OR REPLACE INTO decks(level,remaining,cycle,last_used,sig) VALUES(?,?,?,?,?)',
+                  (level, json.dumps(remaining), cycle, json.dumps(drawn), sig))
+        return drawn
+
     def start(self):
         with self.tx() as c:
             s = self.get(c)
             if s['phase'] != 'LOBBY': raise RuleError('Trận đã bắt đầu.')
-            rng = random.Random(random.SystemRandom().getrandbits(64))
-            tickets = list(range(1, len(TEAM_IDS) + 1)); rng.shuffle(tickets)
+            tickets = list(range(1, len(TEAM_IDS) + 1)); self.rng.shuffle(tickets)
             for n, t in zip(TEAM_IDS, tickets):
                 c.execute('UPDATE teams SET ticket=? WHERE id=?', (-t, n))
             c.execute('UPDATE teams SET ticket=-ticket')
+            sig = self._bank_sig()
             pools = {}
             for level in LEVELS:
                 ids = [q['id'] for q in self.bank.values() if q['level'] == level]
-                rng.shuffle(ids); pools[str(level)] = ids[:2]
+                pools[str(level)] = self._draw(c, level, ids, 2, sig)
             s.update(pools=pools, round=1, phase='READY', total=8)
             self.save(c, s)
 
@@ -104,7 +141,8 @@ class Engine:
                     s.update(phase='FINISHED', deadline=None); self.save(c, s); return
                 s['round'] += 1
             s.update(phase='BUZZ_OPEN', winner=None, question=None, answer=None, verdict=None,
-                     deadline=None, opened_at=None, begun_at=None, attempted=[])
+                     deadline=None, opened_at=None, begun_at=None, attempted=[],
+                     paused=False, remaining_ms=None, run_ms=0)
             self.save(c, s)
 
     def buzz(self, team, expected_round=None):
@@ -133,7 +171,8 @@ class Engine:
         qid = pool.pop(0)
         # Câu chiếu ngay nhưng đồng hồ 15 giây CHỈ chạy khi MC bấm bắt đầu (deadline=None).
         s.update(phase='QUESTION_OPEN', question=qid, opened_at=self.clock(),
-                 deadline=None, begun_at=None, answer=None, verdict=None)
+                 deadline=None, begun_at=None, answer=None, verdict=None,
+                 paused=False, remaining_ms=None, run_ms=0)
         self.audit(c, s, s['winner'], 'PICK', level)
 
     def pick(self, level, expected_round=None):
@@ -149,21 +188,58 @@ class Engine:
         with self.tx() as c:
             s = self.get(c)
             if expected_round is not None and expected_round != s['round']: raise RuleError('Yêu cầu thuộc vòng cũ.')
-            if s['phase'] != 'QUESTION_OPEN' or s['deadline'] is not None:
-                raise RuleError('Đồng hồ đã bắt đầu hoặc câu chưa mở.')
+            if s['phase'] != 'QUESTION_OPEN' or s['deadline'] is not None or s.get('paused'):
+                raise RuleError('Đồng hồ đã bắt đầu, đang tạm dừng hoặc câu chưa mở.')
             s['deadline'] = self.clock() + 15000
             s['begun_at'] = self.clock()
+            s['run_ms'] = 0; s['paused'] = False; s['remaining_ms'] = None
             self.audit(c, s, s['winner'], 'BEGIN_TIMER'); self.save(c, s)
+
+    def pause(self, expected_round=None):
+        # MC tạm dừng: đóng băng phần thời gian còn lại. Hết giờ thật thì timeout luôn,
+        # không cho "hồi sinh" câu bằng pause sau hạn.
+        with self.tx() as c:
+            s = self.get(c)
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Yêu cầu thuộc vòng cũ.')
+            if s['phase'] != 'QUESTION_OPEN' or not s['deadline']:
+                raise RuleError('Đồng hồ chưa chạy nên không thể tạm dừng.')
+            now = self.clock(); remaining = s['deadline'] - now
+            self.audit(c, s, s['winner'], 'PAUSE')
+            if remaining <= 0:
+                self._reveal(c, s, None); self.save(c, s); return
+            s['run_ms'] = (s.get('run_ms') or 0) + (now - (s['begun_at'] or now))
+            s['paused'] = True; s['remaining_ms'] = remaining
+            s['deadline'] = None; s['begun_at'] = None
+            self.save(c, s)
+
+    def resume(self, expected_round=None):
+        # Chạy tiếp đúng phần thời gian còn lại đã lưu; không cấp lại 15 giây.
+        with self.tx() as c:
+            s = self.get(c)
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Yêu cầu thuộc vòng cũ.')
+            if s['phase'] != 'QUESTION_OPEN' or not s.get('paused'):
+                raise RuleError('Không có đồng hồ nào đang tạm dừng.')
+            now = self.clock()
+            s['paused'] = False; s['deadline'] = now + (s['remaining_ms'] or 0)
+            s['begun_at'] = now; s['remaining_ms'] = None
+            self.audit(c, s, s['winner'], 'RESUME'); self.save(c, s)
 
     def _reveal(self, c, s, choice):
         q = self.bank[s['question']]
-        elapsed = max(0, self.clock() - (s['begun_at'] or s['opened_at']))
+        # Tie-break chỉ tính thời gian đồng hồ THẬT SỰ chạy: các khoảng pause bị loại.
+        if s.get('paused'):
+            elapsed = max(0, s.get('run_ms') or 0)
+        elif s.get('begun_at'):
+            elapsed = max(0, (s.get('run_ms') or 0) + self.clock() - s['begun_at'])
+        else:
+            elapsed = max(0, self.clock() - (s['opened_at'] or self.clock()))
         correct = choice == q['correct']
         if correct:
             c.execute('UPDATE teams SET score=score+?,correct=correct+1,correct_ms=correct_ms+? WHERE id=?',
                       (q['level'], elapsed, s['winner']))
         s.update(phase='REVEAL', answer=choice, verdict='correct' if correct else ('timeout' if choice is None else 'wrong'),
-                 deadline=None, elapsed_ms=min(elapsed, 15000))
+                 deadline=None, elapsed_ms=min(elapsed, 15000),
+                 paused=False, remaining_ms=None)
         self.audit(c, s, s['winner'], 'ANSWER', choice if choice else 'TIMEOUT')
 
     def answer(self, choice, expected_round=None):
@@ -188,7 +264,43 @@ class Engine:
         with self.tx() as c:
             old = self.get(c); s = self.blank(); s['version'] = old['version']
             c.execute('UPDATE teams SET score=0,correct=0,correct_ms=0')
+            # Bộ bài chống lặp KHÔNG bị xáo lại khi reset trận.
             self.audit(c, old, None, 'HOST_RESET'); self.save(c, s)
+
+    def add_score(self, team, delta, request_id):
+        # Cộng nhanh +1…+4 một lần bấm; cùng request_id chỉ cộng đúng một lần (idempotent).
+        if team not in TEAM_IDS: raise RuleError('Nhóm không hợp lệ.')
+        if isinstance(delta, bool) or not isinstance(delta, int) or not 1 <= delta <= 4:
+            raise RuleError('Cộng nhanh chỉ nhận +1, +2, +3 hoặc +4.')
+        with self.tx() as c:
+            if c.execute('SELECT 1 FROM commands WHERE request_id=?', (request_id,)).fetchone():
+                return  # retry của lệnh cũ: không cộng lần hai
+            c.execute('INSERT INTO commands(request_id,at_ms,detail) VALUES(?,?,?)',
+                      (request_id, self.clock(), f'add:{team}:delta{delta}'))
+            before = c.execute('SELECT score FROM teams WHERE id=?', (team,)).fetchone()[0]
+            c.execute('UPDATE teams SET score=score+? WHERE id=?', (delta, team))
+            after = c.execute('SELECT score FROM teams WHERE id=?', (team,)).fetchone()[0]
+            s = self.get(c)
+            self.audit(c, s, team, 'SCORE_ADD',
+                       json.dumps({'delta': delta, 'before': before, 'after': after, 'request_id': request_id}))
+            self.save(c, s)
+
+    def set_score(self, team, total, expected=None):
+        # Đặt lại TỔNG điểm bằng tay. `expected` là điểm MC thấy lúc mở ô nhập —
+        # nếu một câu vừa tự cộng điểm trong lúc MC gõ thì báo rõ thay vì ghi đè lặng lẽ.
+        if team not in TEAM_IDS: raise RuleError('Nhóm không hợp lệ.')
+        if isinstance(total, bool) or not isinstance(total, int) or not 0 <= total <= 9999:
+            raise RuleError('Tổng điểm là số nguyên từ 0 đến 9999.')
+        with self.tx() as c:
+            before = c.execute('SELECT score FROM teams WHERE id=?', (team,)).fetchone()[0]
+            if expected is not None and expected != before:
+                name = c.execute('SELECT name FROM teams WHERE id=?', (team,)).fetchone()[0]
+                raise RuleError(f'Điểm {name} vừa thay đổi thành {before} (không còn là {expected}). '
+                                f'Xem lại số mới rồi bấm Lưu.')
+            c.execute('UPDATE teams SET score=? WHERE id=?', (total, team))
+            s = self.get(c)
+            self.audit(c, s, team, 'SCORE_SET', json.dumps({'before': before, 'after': total, 'expected': expected}))
+            self.save(c, s)
 
     def snapshot(self):
         with self.tx() as c:

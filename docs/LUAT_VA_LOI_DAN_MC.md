@@ -28,6 +28,8 @@
 | Trả lời đúng | +1/+2/+3/+4 theo mức đã chọn |
 | Sai / quá giờ | 0; không trừ điểm, không có cướp câu |
 | Không ai bấm | MC chờ hoặc bấm “Phân quyền” cho một nhóm; chưa tiêu hao câu |
+| Cần thêm giờ suy nghĩ | MC “Tạm dừng” đồng hồ; “Tiếp tục” chạy đúng phần còn lại, không cấp lại 15 giây |
+| Điểm cần chỉnh tay | Mục “Điều chỉnh điểm” trên `/host`: cộng nhanh hoặc đặt tổng; không đổi số câu đúng |
 | Mức đã hết | Khóa mức đó; không bốc lặp, không đổi điểm câu |
 | Mất mạng | Điện thoại khóa nút, tự nối lại; đồng hồ server vẫn chạy sau khi bắt đầu |
 | Đổi điện thoại | MC “Cấp lại”, làm mất hiệu lực thiết bị/QR cũ, không mất điểm |
@@ -41,8 +43,10 @@
 2. Bấm “Bốc vé & lập kho”. Đọc vé ưu tiên; thứ tự nhỏ hơn được ưu tiên cuối cùng nếu các tiêu chí trước vẫn bằng.
 3. Bấm “Mở nút”. Nói ngắn: “Vòng một — sẵn sàng!” Nút mở cho đến khi có nhóm bấm.
 4. Khi có winner: “Nhóm X có quyền!” — MC bấm một mức còn câu trên bảng điều khiển; câu hiện ngay trên máy chiếu.
-5. MC đọc câu cho lớp (chưa có đồng hồ). Đọc xong bấm “▶ Bắt đầu đếm 15 giây”; cả nhóm bàn to, MC nghe và bấm đáp án của nhóm — bấm lần nữa để chốt.
-6. Reveal: đọc tối đa một câu giải thích, rồi chuyển vòng. Câu sai: “Chưa đúng, mình xem lại điểm này nhé.” Tránh trêu người trả lời.
+5. MC đọc câu cho lớp (chưa có đồng hồ). Đọc xong bấm “▶ Bắt đầu đếm 15 giây”; cả nhóm bàn to, MC nghe và bấm đáp án của nhóm — bấm lần nữa để chốt. Cần thêm thời gian thì bấm “⏸ Tạm dừng” (đóng băng đúng số giây còn lại, có nhãn “ĐÃ TẠM DỪNG” trên máy chiếu), bấm “▶ Tiếp tục” để chạy nốt; đang pause vẫn chốt đáp án được. Điểm tie-break chỉ tính thời gian đồng hồ thật chạy.
+6. Reveal: đúng/sai/hết giờ đều hiện “Đáp án đúng: X — nội dung”, khối **Giải thích** và trang nguồn trên máy chiếu lẫn bảng điều khiển; MC đọc phần này cho lớp rồi mới chuyển vòng. Câu sai: “Chưa đúng, mình xem lại điểm này nhé.” Tránh trêu người trả lời.
+7. Điểm sai sót muốn chỉnh tay: mục **“Điều chỉnh điểm”** ở `/host` — cộng nhanh +1…+4, hoặc nhập “Tổng điểm” rồi bấm Lưu (nhập 3 là thành 3 điểm, nhập 0 hợp lệ). Sửa được cả sau khi trận kết thúc, không đụng số câu đúng/thời gian.
+8. Toàn màn hình: bấm nút trên góc hoặc phím `K` (không ăn khi đang gõ form). Nhạc quốc ca phát lặp trên điện thoại đã vào nhóm; nếu trình duyệt chặn tự phát có tiếng, thí sinh bấm nút “♪ Chạm để bật nhạc”.
 7. Sau câu thứ tám: bấm “Xem xếp hạng”. Đọc hạng 3 → 2 → 1 để tạo nhịp; các nhóm còn lại nhận lời cảm ơn/phần quà theo quỹ của lớp. **Chụp màn hình xếp hạng ngay trước khi đóng tab.**
 
 ## Lời bình ngắn, vừa vui vừa nghiêm túc

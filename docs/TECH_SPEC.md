@@ -87,10 +87,10 @@ Vé được bốc một lần trước câu đầu, công khai, UNIQUE 1…5. T
 | POST /api/claim | Invitation token | Quét QR vào tài khoản nhóm — nhiều thiết bị/nhóm, mọi pha trận; máy MC bị chặn (409) để giữ phiên điều khiển |
 | GET /api/host/invitations | Host | 6 tài khoản, URL QR, trạng thái đã nhận |
 | GET /api/host/qr/{id}.svg | Host | Mã QR thật, không đặt ở public assets |
-| POST /api/host/action | Host | start, next, assign, release, reset, pick (mức), begin (đồng hồ), answer (thay nhóm) |
+| POST /api/host/action | Host | start, next, assign, release, reset, pick (mức), begin, pause/resume (đóng băng remaining_ms, tie-break trừ pause), answer (thay nhóm), add_score (delta 1–4, request_id idempotent), set_score (0–9999, expected chống ghi đè) |
 | POST /api/team/action | Team session | chỉ buzz + round; pick/answer bị chặn ở schema (422) |
 
-Team id lấy từ session, không lấy từ payload để quyết định quyền; điện thoại không thể chấm điểm hay chọn mức. Answer key chỉ có ở snapshot REVEAL. Không phục vụ docs/OpenAPI mặc định trong bản lớp học. Không nạp dependencies/font từ CDN.
+Bộ bài chống lặp: bảng `decks(level, remaining, cycle, last_used, sig)` tách khỏi state trận — Start rút 2 ID/mức, hết chu kỳ xáo lại và đẩy ID trận liền trước xuống cuối; Reset không đụng bộ bài; đổi ngân hàng (sig SHA-256) thì lập lại ở lần Start kế. Bảng `commands(request_id)` đảm bảo cộng điểm idempotent. CSP thêm `media-src 'self'` cho MP3. Team id lấy từ session, không lấy từ payload để quyết định quyền; điện thoại không thể chấm điểm hay chọn mức. Answer key chỉ có ở snapshot REVEAL. Không phục vụ docs/OpenAPI mặc định trong bản lớp học. Không nạp dependencies/font từ CDN.
 
 ## Kết nối và giới hạn
 

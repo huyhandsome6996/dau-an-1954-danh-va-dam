@@ -630,5 +630,1091 @@
       "kind": "vận dụng từ giáo trình và lời dẫn"
     },
     "script": "2.2; 2.4; 4.4"
+  },
+  {
+    "id": "Q25",
+    "level": 1,
+    "points": 1,
+    "prompt": "Tháng 5/1953, Pháp cử Nava sang Đông Dương giữ chức vụ nào?",
+    "options": {
+      "A": "Trưởng đoàn Việt Nam tại Giơnevơ",
+      "B": "Chủ tịch Hội đồng cung cấp mặt trận",
+      "C": "Tổng chỉ huy quân đội viễn chinh Pháp",
+      "D": "Tư lệnh Chiến dịch Điện Biên Phủ"
+    },
+    "correct": "C",
+    "explanation": "Giáo trình nêu Nava được cử làm Tổng chỉ huy quân đội viễn chinh Pháp ở Đông Dương tháng 5/1953. Đây là mốc bổ nhiệm, khác với tháng 7/1953 khi kế hoạch mang tên ông được vạch ra.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        80
+      ],
+      "pdf_pages": [
+        81
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.1",
+    "topic": "Bối cảnh Nava"
+  },
+  {
+    "id": "Q26",
+    "level": 1,
+    "points": 1,
+    "prompt": "Phần lớn chi phí vật chất của Kế hoạch Nava do nước nào cung cấp?",
+    "options": {
+      "A": "Liên Xô",
+      "B": "Mỹ",
+      "C": "Anh",
+      "D": "Trung Quốc"
+    },
+    "correct": "B",
+    "explanation": "Theo giáo trình, chi phí vật chất của Kế hoạch Nava phần lớn do Mỹ thực hiện. Điều này gắn với tình trạng Pháp ngày càng lệ thuộc vào viện trợ Mỹ trong chiến tranh Đông Dương.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        80
+      ],
+      "pdf_pages": [
+        81
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.1",
+    "topic": "Viện trợ Mỹ"
+  },
+  {
+    "id": "Q27",
+    "level": 1,
+    "points": 1,
+    "prompt": "Điện Biên Phủ thuộc vùng nào của Việt Nam trong bối cảnh chiến dịch năm 1954?",
+    "options": {
+      "A": "Tây Bắc",
+      "B": "Đồng bằng sông Cửu Long",
+      "C": "Đông Nam Bộ",
+      "D": "Tây Nguyên"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình xác định Điện Biên Phủ là một địa danh ở Tây Bắc Việt Nam. Pháp từng bước biến nơi đây thành căn cứ quân sự lớn và trung tâm điểm của Kế hoạch Nava.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81
+      ],
+      "pdf_pages": [
+        82
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.1",
+    "topic": "Không gian chiến dịch"
+  },
+  {
+    "id": "Q28",
+    "level": 1,
+    "points": 1,
+    "prompt": "Cuối tháng 9/1953, cơ quan nào họp thông qua chủ trương tác chiến Đông Xuân 1953–1954?",
+    "options": {
+      "A": "Hội đồng Bảo an Liên hợp quốc",
+      "B": "Chính phủ Pháp",
+      "C": "Bộ Chính trị",
+      "D": "Phái đoàn Giơnevơ"
+    },
+    "correct": "C",
+    "explanation": "Giáo trình ghi rõ Bộ Chính trị họp và thông qua chủ trương vào cuối tháng 9/1953. Chủ trương nhấn mạnh tiêu diệt sinh lực địch, bồi dưỡng lực lượng ta, giữ chủ động và buộc địch phân tán.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81
+      ],
+      "pdf_pages": [
+        82
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.2",
+    "topic": "Chủ trương Đông Xuân"
+  },
+  {
+    "id": "Q29",
+    "level": 1,
+    "points": 1,
+    "prompt": "Bộ Chính trị quyết định mở Chiến dịch Điện Biên Phủ vào ngày nào?",
+    "options": {
+      "A": "13/3/1954",
+      "B": "6/12/1953",
+      "C": "6/12/1952",
+      "D": "21/7/1954"
+    },
+    "correct": "B",
+    "explanation": "Ngày 6/12/1953, Bộ Chính trị quyết định mở Chiến dịch Điện Biên Phủ. Ngày 13/3/1954 là mốc mở màn chiến dịch, không phải ngày ra quyết định.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81
+      ],
+      "pdf_pages": [
+        82
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.2",
+    "topic": "Quyết định chiến dịch"
+  },
+  {
+    "id": "Q30",
+    "level": 1,
+    "points": 1,
+    "prompt": "Chiến dịch Điện Biên Phủ mở màn ngày nào?",
+    "options": {
+      "A": "7/5/1954",
+      "B": "8/5/1954",
+      "C": "21/7/1954",
+      "D": "13/3/1954"
+    },
+    "correct": "D",
+    "explanation": "Ngày 13/3/1954, quân ta nổ súng mở màn Chiến dịch Điện Biên Phủ. Ngày 7/5 là mốc kết thúc thắng lợi, còn 8/5 và tháng 7 gắn với phần đấu tranh ngoại giao được nêu trong bài.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        82
+      ],
+      "pdf_pages": [
+        83
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.2",
+    "topic": "Mở màn chiến dịch"
+  },
+  {
+    "id": "Q31",
+    "level": 1,
+    "points": 1,
+    "prompt": "Chiến dịch Điện Biên Phủ trải qua bao nhiêu ngày đêm chiến đấu?",
+    "options": {
+      "A": "90 ngày đêm",
+      "B": "30 ngày đêm",
+      "C": "75 ngày đêm",
+      "D": "56 ngày đêm"
+    },
+    "correct": "D",
+    "explanation": "Giáo trình nêu 56 ngày đêm với ba đợt tiến công lớn. Con số 75 ngày trong bài thuộc quá trình đàm phán Giơnevơ, không phải thời lượng chiến dịch.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        82
+      ],
+      "pdf_pages": [
+        83
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.2",
+    "topic": "Thời lượng chiến dịch"
+  },
+  {
+    "id": "Q32",
+    "level": 1,
+    "points": 1,
+    "prompt": "Ngày 7/5/1954, quân ta đánh chiếm hầm chỉ huy tập đoàn cứ điểm vào khoảng mấy giờ?",
+    "options": {
+      "A": "23 giờ 30 phút",
+      "B": "17 giờ 30 phút",
+      "C": "12 giờ 00 phút",
+      "D": "7 giờ 30 phút"
+    },
+    "correct": "B",
+    "explanation": "Mốc giáo trình ghi là 17 giờ 30 phút chiều 7/5/1954. Đây là thời điểm quân ta đánh chiếm hầm chỉ huy, bắt sống Đờ Cátơri và bộ chỉ huy tập đoàn cứ điểm.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        82
+      ],
+      "pdf_pages": [
+        83
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.3",
+    "topic": "Kết quả chiến dịch"
+  },
+  {
+    "id": "Q33",
+    "level": 1,
+    "points": 1,
+    "prompt": "Hội nghị Giơnevơ năm 1954 diễn ra tại nước nào?",
+    "options": {
+      "A": "Thụy Sĩ",
+      "B": "Anh",
+      "C": "Pháp",
+      "D": "Bỉ"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình xác định Giơnevơ là địa điểm ở Thụy Sĩ. Đây là nơi diễn ra hội nghị bàn về chấm dứt chiến tranh, lập lại hòa bình ở Đông Dương.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        82
+      ],
+      "pdf_pages": [
+        83
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "3.1–3.2",
+    "topic": "Không gian ngoại giao"
+  },
+  {
+    "id": "Q34",
+    "level": 1,
+    "points": 1,
+    "prompt": "Theo giáo trình, quyền dân tộc cơ bản của ba nước nào được ghi nhận tại Giơnevơ?",
+    "options": {
+      "A": "Việt Nam, Thái Lan, Lào",
+      "B": "Việt Nam, Lào, Campuchia",
+      "C": "Việt Nam, Campuchia, Malaysia",
+      "D": "Lào, Campuchia, Myanmar"
+    },
+    "correct": "B",
+    "explanation": "Giáo trình nêu Việt Nam, Lào và Campuchia. Văn kiện ghi nhận độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của ba nước Đông Dương này.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        83
+      ],
+      "pdf_pages": [
+        84
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "3.3",
+    "topic": "Ba nước Đông Dương"
+  },
+  {
+    "id": "Q35",
+    "level": 2,
+    "points": 2,
+    "prompt": "Một mâu thuẫn của quân đội Pháp ở Đông Dương đầu năm 1953 là gì?",
+    "options": {
+      "A": "Tập trung binh lực và chiếm giữ địa bàn",
+      "B": "Giải thể cứ điểm và ngừng mọi phòng ngự",
+      "C": "Chấm dứt chiến tranh và rút hết quân ngay",
+      "D": "Từ bỏ viện trợ và tăng khả năng tự cấp"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình liệt kê mâu thuẫn giữa tập trung binh lực và chiếm giữ, cùng các mâu thuẫn tiến công–phòng ngự và bảo vệ những địa bàn khác nhau. Pháp khó vừa tạo lực lượng tập trung mạnh vừa kiểm soát nhiều nơi.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        80
+      ],
+      "pdf_pages": [
+        81
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.1",
+    "topic": "Mâu thuẫn của Pháp"
+  },
+  {
+    "id": "Q36",
+    "level": 2,
+    "points": 2,
+    "prompt": "Nava muốn tập trung binh lực thành lực lượng mạnh để làm gì?",
+    "options": {
+      "A": "Giải tán hệ thống chỉ huy ở Đông Dương",
+      "B": "Rút toàn bộ quân Pháp ngay lập tức",
+      "C": "Chỉ bảo vệ các phái đoàn ngoại giao",
+      "D": "Quyết chiến với chủ lực Việt Minh"
+    },
+    "correct": "D",
+    "explanation": "Giáo trình nêu Nava chủ trương tập trung binh lực để quyết chiến với chủ lực Việt Minh. Vì vậy, việc ta buộc địch phân tán đã tác động vào một chủ trương quan trọng của kế hoạch.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        80,
+        81
+      ],
+      "pdf_pages": [
+        81,
+        82
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.1–2.2",
+    "topic": "Ý đồ tập trung binh lực"
+  },
+  {
+    "id": "Q37",
+    "level": 2,
+    "points": 2,
+    "prompt": "Ngoài tiêu diệt sinh lực địch, chủ trương Đông Xuân còn nhấn mạnh việc gì đối với lực lượng ta?",
+    "options": {
+      "A": "Rút khỏi mọi chiến trường phối hợp",
+      "B": "Ngừng xây dựng lực lượng, chờ viện trợ",
+      "C": "Từ bỏ chủ động, chỉ phòng ngự tại chỗ",
+      "D": "Bồi dưỡng lực lượng, giữ thế chủ động"
+    },
+    "correct": "D",
+    "explanation": "Bồi dưỡng lực lượng ta và giữ vững thế chủ động là hai nội dung được giáo trình nêu cùng yêu cầu buộc địch phân tán. Chủ trương không chỉ nhằm gây thiệt hại cho địch mà còn phát triển thế và lực của ta.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81
+      ],
+      "pdf_pages": [
+        82
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.2",
+    "topic": "Mục tiêu của chủ trương"
+  },
+  {
+    "id": "Q38",
+    "level": 2,
+    "points": 2,
+    "prompt": "Các hướng tiến công phối hợp ngoài Điện Biên Phủ có nhiệm vụ trực tiếp nào?",
+    "options": {
+      "A": "Để địch tập trung dễ hơn vào một điểm",
+      "B": "Thay thế hoàn toàn trận quyết chiến",
+      "C": "Đình chỉ mọi hoạt động ở chiến trường khác",
+      "D": "Nghi binh, kéo dãn lực lượng địch"
+    },
+    "correct": "D",
+    "explanation": "Giáo trình nêu nhiệm vụ nghi binh, kéo dãn lực lượng địch trên toàn chiến trường Đông Dương để phối hợp và tạo điều kiện cho Điện Biên Phủ. Vì thế không thể xem các hướng này là những hoạt động tách rời chiến dịch.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81
+      ],
+      "pdf_pages": [
+        82
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.2",
+    "topic": "Phối hợp chiến trường"
+  },
+  {
+    "id": "Q39",
+    "level": 2,
+    "points": 2,
+    "prompt": "Ủy ban chi viện tiền tuyến được thành lập nhằm phục vụ nhiệm vụ nào trong giai đoạn này?",
+    "options": {
+      "A": "Huy động, tổ chức chi viện cho mặt trận",
+      "B": "Chỉ huy trực tiếp mọi đoàn tại Giơnevơ",
+      "C": "Thay phái đoàn Việt Nam đi đàm phán",
+      "D": "Soạn thảo Kế hoạch Nava cho quân Pháp"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình đặt việc lập Ủy ban chi viện tiền tuyến trong nhiệm vụ phát huy sức mạnh hậu phương. Cùng các hội đồng cung cấp, hoạt động này góp phần huy động nguồn lực cho mặt trận.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81
+      ],
+      "pdf_pages": [
+        82
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "2.2",
+    "topic": "Tổ chức hậu phương"
+  },
+  {
+    "id": "Q40",
+    "level": 2,
+    "points": 2,
+    "prompt": "Lập trường thương lượng cuối năm 1953 yêu cầu Chính phủ Pháp làm gì?",
+    "options": {
+      "A": "Chỉ công nhận Điện Biên Phủ là một địa danh",
+      "B": "Thương lượng nhưng không cần tôn trọng độc lập",
+      "C": "Tôn trọng độc lập thực sự, đình chỉ chiến tranh xâm lược",
+      "D": "Chỉ đổi người chỉ huy và giữ nguyên chiến tranh"
+    },
+    "correct": "C",
+    "explanation": "Giáo trình nêu yêu cầu Pháp thật thà tôn trọng độc lập thực sự của Việt Nam, đình chỉ chiến tranh xâm lược và thương lượng với Chính phủ Việt Nam Dân chủ Cộng hòa. Thương lượng gắn với quyền dân tộc, không chỉ là một thủ tục gặp mặt.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        82
+      ],
+      "pdf_pages": [
+        83
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "3.1",
+    "topic": "Điều kiện thương lượng"
+  },
+  {
+    "id": "Q41",
+    "level": 2,
+    "points": 2,
+    "prompt": "Tại Giơnevơ, đoàn Việt Nam còn bảo vệ quyền lợi chính trị của lực lượng nào?",
+    "options": {
+      "A": "Lực lượng kháng chiến Lào và Campuchia",
+      "B": "Bộ chỉ huy tập đoàn cứ điểm Pháp",
+      "C": "Các lực lượng chỉ tham gia chiến tranh ở châu Âu",
+      "D": "Các đơn vị trực tiếp thực hiện Kế hoạch Nava"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình ghi nhận đoàn Việt Nam tích cực đấu tranh bảo vệ quyền lợi chính trị của lực lượng kháng chiến Lào và Campuchia. Nội dung thương lượng liên quan đến hòa bình ở Đông Dương, không chỉ riêng Việt Nam.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        83
+      ],
+      "pdf_pages": [
+        84
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "3.2",
+    "topic": "Lợi ích kháng chiến Đông Dương"
+  },
+  {
+    "id": "Q42",
+    "level": 2,
+    "points": 2,
+    "prompt": "Theo mốc ngày 21/7/1954 trong giáo trình, Việt Nam đồng ý ký với Pháp văn kiện nào?",
+    "options": {
+      "A": "Kế hoạch tác chiến Đông Xuân",
+      "B": "Hiệp định đình chỉ chiến sự ở Việt Nam",
+      "C": "Kế hoạch tập trung binh lực Nava",
+      "D": "Quyết định mở Chiến dịch Điện Biên Phủ"
+    },
+    "correct": "B",
+    "explanation": "Giáo trình trang in 83 nêu Hiệp định đình chỉ chiến sự ở Việt Nam với mốc 21/7/1954. Câu hỏi dùng đúng cách ghi của giáo trình, không dùng khác biệt ngày của các văn kiện làm bẫy.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        83
+      ],
+      "pdf_pages": [
+        84
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "3.3",
+    "topic": "Văn kiện đình chỉ chiến sự"
+  },
+  {
+    "id": "Q43",
+    "level": 2,
+    "points": 2,
+    "prompt": "Ngoài tôn trọng quyền dân tộc cơ bản, Tuyên bố cuối cùng còn nêu cam kết nào?",
+    "options": {
+      "A": "Chuyển chủ quyền ba nước cho các nước lớn",
+      "B": "Được tự do can thiệp vào nội bộ ba nước",
+      "C": "Không can thiệp vào công việc nội bộ của ba nước",
+      "D": "Chỉ chấm dứt mọi hình thức thương lượng"
+    },
+    "correct": "C",
+    "explanation": "Giáo trình nêu cam kết không can thiệp vào công việc nội bộ của Việt Nam, Lào và Campuchia. Nội dung này đi cùng việc tôn trọng độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        83
+      ],
+      "pdf_pages": [
+        84
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "3.3",
+    "topic": "Không can thiệp nội bộ"
+  },
+  {
+    "id": "Q44",
+    "level": 2,
+    "points": 2,
+    "prompt": "Sau thắng lợi kháng chiến chống Pháp, miền Bắc có điều kiện trở thành gì đối với cả nước?",
+    "options": {
+      "A": "Địa bàn không cần củng cố và bảo vệ",
+      "B": "Vùng không còn nhiệm vụ xây dựng kinh tế",
+      "C": "Hậu phương lớn cho cuộc đấu tranh tiếp theo",
+      "D": "Khu vực đứng ngoài nhiệm vụ thống nhất"
+    },
+    "correct": "C",
+    "explanation": "Giáo trình đánh giá giải phóng miền Bắc tạo tiền đề xây dựng miền Bắc thành hậu phương lớn, chi viện cho miền Nam. Đây là kết quả và định hướng sau thắng lợi, không có nghĩa mọi nhiệm vụ của cả nước đã hoàn thành.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        84,
+        86
+      ],
+      "pdf_pages": [
+        85,
+        87
+      ],
+      "kind": "giáo trình"
+    },
+    "script": "3.4; 4.3",
+    "topic": "Ý nghĩa của giải phóng miền Bắc"
+  },
+  {
+    "id": "Q45",
+    "level": 3,
+    "points": 3,
+    "prompt": "Vì sao nói Điện Biên Phủ là đỉnh cao của Đông Xuân 1953–1954 chứ không phải toàn bộ cuộc tiến công?",
+    "options": {
+      "A": "Vì còn nhiều hướng tiến công phối hợp trên toàn Đông Dương",
+      "B": "Vì chiến dịch không có quan hệ với các mặt trận khác",
+      "C": "Vì chiến dịch chỉ diễn ra sau khi hội nghị đã kết thúc",
+      "D": "Vì mọi hoạt động ngoài Điện Biên Phủ đã ngừng từ trước"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình trình bày các hướng Lai Châu, Lào, Tây Nguyên và những mặt trận khác phối hợp với Điện Biên Phủ. Chiến dịch là đỉnh cao của một thế tiến công rộng hơn, không phải sự kiện quân sự duy nhất của Đông Xuân.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81,
+        82
+      ],
+      "pdf_pages": [
+        82,
+        83
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "2.2; 4.2",
+    "topic": "Quan hệ chiến dịch và chiến lược"
+  },
+  {
+    "id": "Q46",
+    "level": 3,
+    "points": 3,
+    "prompt": "Viện trợ Mỹ tăng lên cho Pháp phản ánh điều gì trong bối cảnh giáo trình mô tả?",
+    "options": {
+      "A": "Pháp ngày càng lệ thuộc vào viện trợ quân sự Mỹ",
+      "B": "Mỹ không có liên quan đến chiến tranh Đông Dương",
+      "C": "Pháp đã hoàn toàn độc lập với sự hỗ trợ từ Mỹ",
+      "D": "Pháp không còn gặp bất cứ khó khăn quân sự nào"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình đặt sự lệ thuộc ngày càng sâu vào viện trợ Mỹ bên cạnh tình trạng bế tắc của Pháp. Nguồn lực viện trợ tăng không đồng nghĩa các mâu thuẫn chiến lược của Pháp tự biến mất.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        80
+      ],
+      "pdf_pages": [
+        81
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "2.1",
+    "topic": "Nguồn lực và sự lệ thuộc"
+  },
+  {
+    "id": "Q47",
+    "level": 3,
+    "points": 3,
+    "prompt": "“Đánh chắc, tiến chắc” thể hiện cách xử lý nào trong chỉ đạo tác chiến?",
+    "options": {
+      "A": "Đồng nhất phương châm tác chiến với việc ngừng mọi tiến công",
+      "B": "Lấy sự nóng vội làm tiêu chuẩn duy nhất cho mọi quyết định",
+      "C": "Cho rằng có quyết tâm là không cần đánh giá tương quan lực lượng",
+      "D": "Chọn cách đánh phù hợp để từng bước đi tới thắng lợi chắc chắn"
+    },
+    "correct": "D",
+    "explanation": "Giáo trình gắn cách đánh linh hoạt, phù hợp đặc điểm chiến tranh và so sánh lực lượng với yêu cầu đánh chắc thắng. Vì vậy phương châm không phải ngừng tiến công, cũng không phải chỉ dựa vào mong muốn chủ quan.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        82,
+        85
+      ],
+      "pdf_pages": [
+        83,
+        86
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "2.2; 2.4",
+    "topic": "Nghệ thuật tác chiến"
+  },
+  {
+    "id": "Q48",
+    "level": 3,
+    "points": 3,
+    "prompt": "Việc thành lập cơ quan chi viện và huy động dân công cho thấy thực lực quân sự được xây dựng thế nào?",
+    "options": {
+      "A": "Bằng tổ chức nguồn lực xã hội để đáp ứng nhu cầu mặt trận",
+      "B": "Bằng cách tách hẳn mặt trận khỏi sự hỗ trợ của nhân dân",
+      "C": "Chỉ bằng hoạt động của một phái đoàn ở nước ngoài",
+      "D": "Chỉ bằng lời tuyên bố mà không cần nguồn lực vật chất"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình nêu cụ thể tổ chức chi viện, dân công, lương thực và phương tiện. Các yếu tố này cho thấy thực lực có nền tảng tổ chức và vật chất, được tạo nên từ sự huy động của hậu phương.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81
+      ],
+      "pdf_pages": [
+        82
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "2.2; 2.4",
+    "topic": "Cơ sở vật chất của thực lực"
+  },
+  {
+    "id": "Q49",
+    "level": 3,
+    "points": 3,
+    "prompt": "Ý nghĩa quốc tế của thắng lợi năm 1954 được giáo trình nhấn mạnh ở điểm nào?",
+    "options": {
+      "A": "Chấm dứt ngay mọi cuộc chiến tranh trên toàn thế giới",
+      "B": "Làm mọi dân tộc thuộc địa tự động được độc lập hoàn toàn",
+      "C": "Xóa bỏ tức khắc toàn bộ mâu thuẫn giữa các nước lớn",
+      "D": "Cổ vũ phong trào giải phóng dân tộc và đấu tranh vì hòa bình"
+    },
+    "correct": "D",
+    "explanation": "Giáo trình đánh giá thắng lợi có sức cổ vũ đối với các dân tộc bị áp bức và phong trào hòa bình, dân chủ, tiến bộ. Sức tác động quốc tế lớn không đồng nghĩa mọi dân tộc được giải phóng ngay cùng một thời điểm.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        82,
+        84
+      ],
+      "pdf_pages": [
+        83,
+        85
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "2.4; 3.4",
+    "topic": "Tầm vóc quốc tế"
+  },
+  {
+    "id": "Q50",
+    "level": 3,
+    "points": 3,
+    "prompt": "Tính chất nhiều bên của Hội nghị Giơnevơ đặt đoàn Việt Nam trước yêu cầu nào?",
+    "options": {
+      "A": "Bảo vệ lợi ích dân tộc trong tương quan và sức ép quốc tế phức tạp",
+      "B": "Chỉ thông báo kết quả chiến dịch rồi coi đàm phán đã xong",
+      "C": "Để mọi nước khác quyết định thay toàn bộ lập trường của mình",
+      "D": "Từ bỏ việc trao đổi vì hội nghị không chỉ có Việt Nam và Pháp"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình nêu các nước lớn tham dự và những sức ép của tình hình quốc tế. Đoàn Việt Nam vẫn kiên trì đấu tranh, giữ nguyên tắc và nhân nhượng có điều kiện; đây không phải một cuộc trao đổi tự động đi theo tin chiến thắng.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        83
+      ],
+      "pdf_pages": [
+        84
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "3.2",
+    "topic": "Đàm phán nhiều bên"
+  },
+  {
+    "id": "Q51",
+    "level": 3,
+    "points": 3,
+    "prompt": "Trong cách kết hợp nguyên tắc và sách lược, nội dung nào thuộc mục tiêu phải kiên định?",
+    "options": {
+      "A": "Chỉ giữ nguyên thời gian và địa điểm của từng phiên họp",
+      "B": "Độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ",
+      "C": "Không chấp nhận bất kỳ hình thức trao đổi ngoại giao nào",
+      "D": "Bất biến mọi bước thương lượng dù tình hình thay đổi"
+    },
+    "correct": "B",
+    "explanation": "Những quyền dân tộc cơ bản là mục tiêu được bảo vệ. Giữ mục tiêu không có nghĩa mọi bước đi cụ thể đều bất biến; giáo trình đồng thời nhấn mạnh nhân nhượng có điều kiện trong thương lượng.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        83
+      ],
+      "pdf_pages": [
+        84
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "3.2; 3.5; 4.2",
+    "topic": "Mục tiêu và sách lược"
+  },
+  {
+    "id": "Q52",
+    "level": 3,
+    "points": 3,
+    "prompt": "Gọi kết quả Giơnevơ là sự ghi nhận pháp lý quốc tế nên được hiểu thế nào?",
+    "options": {
+      "A": "Quyền dân tộc chỉ bắt đầu tồn tại khi nước ngoài cho phép",
+      "B": "Quyền dân tộc cơ bản được ghi nhận trong văn kiện quốc tế",
+      "C": "Một trận đánh tự nó có đầy đủ mọi cam kết quốc tế",
+      "D": "Văn kiện khiến mọi nhiệm vụ thực tiễn lập tức hoàn thành"
+    },
+    "correct": "B",
+    "explanation": "Theo giáo trình, văn kiện quốc tế ghi nhận các quyền dân tộc cơ bản. Ghi nhận pháp lý là một thành quả cụ thể; không nên suy diễn rằng quyền của dân tộc do nước khác ban phát hoặc mọi nhiệm vụ sau đó đã hoàn tất.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        83,
+        86
+      ],
+      "pdf_pages": [
+        84,
+        87
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "3.3–3.4; 4.1",
+    "topic": "Ghi nhận pháp lý"
+  },
+  {
+    "id": "Q53",
+    "level": 3,
+    "points": 3,
+    "prompt": "Kết hợp sức mạnh nội lực và điều kiện quốc tế thuận lợi được hiểu đúng theo bài học kháng chiến là gì?",
+    "options": {
+      "A": "Chờ hoàn toàn vào sự giúp đỡ bên ngoài thay cho xây dựng lực lượng",
+      "B": "Tự lực nghĩa là không cần xét bất kỳ điều kiện quốc tế nào",
+      "C": "Phát huy sức dân, đồng thời tranh thủ sự ủng hộ quốc tế",
+      "D": "Chỉ quan tâm ngoại giao và bỏ qua các lĩnh vực trong nước"
+    },
+    "correct": "C",
+    "explanation": "Giáo trình nêu kháng chiến toàn dân, toàn diện, tự lực cánh sinh là chính, đồng thời tranh thủ tối đa điều kiện quốc tế thuận lợi. Hai nguồn sức mạnh được kết hợp, không dùng nguồn này để xóa bỏ nguồn kia.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        84
+      ],
+      "pdf_pages": [
+        85
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "4.4; 5",
+    "topic": "Nội lực và quốc tế"
+  },
+  {
+    "id": "Q54",
+    "level": 3,
+    "points": 3,
+    "prompt": "Giáo trình nhắc việc bồi dưỡng sức dân để tránh hạn chế nào trong lãnh đạo kháng chiến?",
+    "options": {
+      "A": "Kết hợp chăm lo đời sống với tổ chức chi viện cho mặt trận",
+      "B": "Đánh giá tác động lâu dài của việc huy động nguồn lực xã hội",
+      "C": "Chỉ huy động đóng góp mà ít chú ý nâng cao đời sống nhân dân",
+      "D": "Coi xây dựng hậu phương là một phần cần thiết của kháng chiến"
+    },
+    "correct": "C",
+    "explanation": "Giáo trình lưu ý phải xử lý hài hòa quan hệ giữa huy động và bồi dưỡng sức dân. Bài học không chỉ là huy động thật nhiều, mà còn phải quan tâm đời sống và khả năng đóng góp bền vững của nhân dân.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        84,
+        85,
+        86
+      ],
+      "pdf_pages": [
+        85,
+        86,
+        87
+      ],
+      "kind": "phân tích từ giáo trình"
+    },
+    "script": "2.4; 4.4",
+    "topic": "Huy động và bồi dưỡng sức dân"
+  },
+  {
+    "id": "Q55",
+    "level": 4,
+    "points": 4,
+    "prompt": "Một sơ đồ chỉ vẽ Điện Biên Phủ, bỏ mọi mặt trận phối hợp. Cách sửa hợp lý nhất là gì?",
+    "options": {
+      "A": "Xóa Điện Biên Phủ để chỉ giữ lại các hoạt động ngoài chiến dịch",
+      "B": "Giữ sơ đồ vì đỉnh cao đồng nghĩa với toàn bộ chiến lược",
+      "C": "Bổ sung các hướng tiến công tạo điều kiện cho trận quyết chiến",
+      "D": "Đổi mọi mặt trận phối hợp thành hoạt động bắt đầu sau hội nghị"
+    },
+    "correct": "C",
+    "explanation": "Giáo trình đặt Điện Biên Phủ trong cuộc tiến công Đông Xuân có nhiều hướng phối hợp. Bổ sung các hướng này giúp giải thích sự hình thành thế trận mà vẫn giữ đúng vai trò đỉnh cao của chiến dịch.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81,
+        82
+      ],
+      "pdf_pages": [
+        82,
+        83
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "2.2; 4.2",
+    "topic": "Vận dụng sơ đồ chiến lược"
+  },
+  {
+    "id": "Q56",
+    "level": 4,
+    "points": 4,
+    "prompt": "Có người nói: “Tập trung sức cho trận quyết chiến thì không cần mở hướng khác.” Chủ trương của ta cho thấy điều gì?",
+    "options": {
+      "A": "Chỉ cần tập trung địch vào một nơi là tự có thế thuận lợi cho ta",
+      "B": "Muốn có trọng điểm phải bỏ hết mọi hoạt động trên các hướng khác",
+      "C": "Các hướng phối hợp luôn làm mất khả năng tổ chức trận quyết chiến",
+      "D": "Có thể tạo điều kiện cho trọng điểm bằng tiến công phối hợp rộng"
+    },
+    "correct": "D",
+    "explanation": "Các hướng phối hợp được tổ chức nhằm nghi binh, kéo dãn địch và hỗ trợ Điện Biên Phủ. Tập trung nỗ lực vào trọng điểm không đồng nghĩa bỏ qua việc tạo thế trên toàn chiến trường.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81
+      ],
+      "pdf_pages": [
+        82
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "2.2; 4.2",
+    "topic": "Tạo thế cho trọng điểm"
+  },
+  {
+    "id": "Q57",
+    "level": 4,
+    "points": 4,
+    "prompt": "Một lời dẫn viết: “Được ghi nhận quyền chủ quyền nghĩa là nước lớn được can thiệp nội bộ.” Nên sửa thế nào?",
+    "options": {
+      "A": "Tham dự hội nghị mặc nhiên cho phép quyết định mọi việc của nước khác",
+      "B": "Ghi nhận chủ quyền đi cùng cam kết không can thiệp nội bộ",
+      "C": "Không can thiệp chỉ áp dụng khi không có bất cứ văn kiện nào",
+      "D": "Ghi nhận chủ quyền đi cùng quyền can thiệp không giới hạn"
+    },
+    "correct": "B",
+    "explanation": "Theo giáo trình, Tuyên bố cuối cùng đặt việc tôn trọng các quyền dân tộc cơ bản cùng cam kết không can thiệp nội bộ. Lời dẫn đã đảo ngược ý nghĩa của nội dung này, nên cần sửa cả quan hệ giữa hai vế.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        83
+      ],
+      "pdf_pages": [
+        84
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "3.3; 4.2",
+    "topic": "Phân tích cam kết quốc tế"
+  },
+  {
+    "id": "Q58",
+    "level": 4,
+    "points": 4,
+    "prompt": "Trong thương lượng, đề xuất nào trái với cách giữ nguyên tắc, linh hoạt sách lược?",
+    "options": {
+      "A": "Đánh giá tương quan để chọn bước đi cụ thể có điều kiện",
+      "B": "Bảo vệ quyền dân tộc và đấu tranh trước sức ép bên ngoài",
+      "C": "Xem xét phương án tạm thời trong quá trình đạt mục tiêu lâu dài",
+      "D": "Bỏ mục tiêu độc lập để có thỏa thuận nhanh bằng mọi giá"
+    },
+    "correct": "D",
+    "explanation": "Giáo trình nêu giữ vững nguyên tắc và nhân nhượng có điều kiện. Từ bỏ mục tiêu độc lập để đổi lấy bất kỳ thỏa thuận nào là đánh đổi nguyên tắc, không phải sự linh hoạt về cách thực hiện mục tiêu.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        83
+      ],
+      "pdf_pages": [
+        84
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "3.2; 3.5; 4.2",
+    "topic": "Phân biệt nguyên tắc và phương án"
+  },
+  {
+    "id": "Q59",
+    "level": 4,
+    "points": 4,
+    "prompt": "Một nhóm đề nghị sao chép nguyên kinh nghiệm nước ngoài để chỉ đạo kháng chiến. Bài học trong giáo trình yêu cầu gì?",
+    "options": {
+      "A": "Chỉ xem hình thức bên ngoài mà không xét tương quan lực lượng",
+      "B": "Loại bỏ mọi kinh nghiệm quốc tế mà không cần nghiên cứu",
+      "C": "Vận dụng sáng tạo, phù hợp đặc điểm và thực tiễn Việt Nam",
+      "D": "Sao chép toàn bộ vì mọi hoàn cảnh kháng chiến đều giống nhau"
+    },
+    "correct": "C",
+    "explanation": "Giáo trình lưu ý việc học hỏi kinh nghiệm nước ngoài phải sáng tạo và phù hợp với Việt Nam. Bài học nhằm tránh giáo điều; không đồng nghĩa phủ nhận việc tiếp thu kinh nghiệm hay sự giúp đỡ quốc tế.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        85,
+        86
+      ],
+      "pdf_pages": [
+        86,
+        87
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "4.4",
+    "topic": "Độc lập trong vận dụng kinh nghiệm"
+  },
+  {
+    "id": "Q60",
+    "level": 4,
+    "points": 4,
+    "prompt": "Một bài nói quy thắng lợi cho riêng tài năng của một người chỉ huy. Bổ sung nào giúp giải thích đầy đủ hơn?",
+    "options": {
+      "A": "Bỏ hoàn toàn vai trò chỉ huy để chỉ nói về các điều kiện tự nhiên",
+      "B": "Gắn vai trò chỉ huy với đường lối, tổ chức và sức mạnh toàn dân",
+      "C": "Chuyển toàn bộ nguyên nhân sang sức ép tại bàn đàm phán",
+      "D": "Chỉ thêm tên vũ khí mà không cần nói tới hậu phương và tổ chức"
+    },
+    "correct": "B",
+    "explanation": "Giáo trình ghi nhận vai trò chỉ đạo chiến dịch trong đường lối lãnh đạo và nỗ lực của toàn Đảng, toàn quân, toàn dân. Giải thích đầy đủ cần nối các yếu tố ấy, không phủ nhận người chỉ huy và cũng không giản lược thắng lợi vào một cá nhân.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81,
+        82,
+        84,
+        85
+      ],
+      "pdf_pages": [
+        82,
+        83,
+        85,
+        86
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "2.2; 2.4; 4.4",
+    "topic": "Giải thích nguyên nhân nhiều yếu tố"
+  },
+  {
+    "id": "Q61",
+    "level": 4,
+    "points": 4,
+    "prompt": "Hai nhận định: (1) Quân sự làm nòng cốt nên ngoại giao chỉ là hình thức; (2) Đàm phán khó nên thắng lợi quân sự không có giá trị. Đánh giá nào đúng?",
+    "options": {
+      "A": "Chỉ nhận định (2) đúng vì khó đàm phán nghĩa là không có thực lực",
+      "B": "Cả hai sai vì đều phủ nhận sự phối hợp giữa các mặt trận",
+      "C": "Chỉ nhận định (1) đúng vì nòng cốt nghĩa là mặt trận duy nhất",
+      "D": "Cả hai đúng vì hai mặt trận hoạt động hoàn toàn tách biệt"
+    },
+    "correct": "B",
+    "explanation": "Giáo trình vừa nhấn mạnh quân sự làm nòng cốt, vừa trình bày quá trình đấu tranh ngoại giao gay go để đi tới kết quả. Vai trò nòng cốt không xóa bỏ ngoại giao; khó khăn đàm phán cũng không làm mất giá trị của thực lực quân sự.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        82,
+        83,
+        85
+      ],
+      "pdf_pages": [
+        83,
+        84,
+        86
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "4.1–4.2",
+    "topic": "Bác bỏ hai cách nhìn cực đoan"
+  },
+  {
+    "id": "Q62",
+    "level": 4,
+    "points": 4,
+    "prompt": "Một slide chỉ ghi “thực lực = số quân tại một thời điểm”. Cách bổ sung phù hợp với bài học là gì?",
+    "options": {
+      "A": "Tính cả tổ chức, cách đánh, hậu phương và khả năng huy động sức dân",
+      "B": "Chỉ tính lời tuyên bố chắc thắng vì quyết tâm thay được nguồn lực",
+      "C": "Chỉ tính viện trợ vì lực lượng trong nước không có vai trò quyết định",
+      "D": "Chỉ tính hoạt động tại hội nghị vì chiến trường không tạo vị thế"
+    },
+    "correct": "A",
+    "explanation": "Giáo trình mô tả chủ trương, chỉ huy, cách đánh và chi viện hậu phương cùng tạo nên sức mạnh kháng chiến. Vì vậy số quân là một dữ kiện, không phải toàn bộ nội hàm thực lực được bài thuyết trình phân tích.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81,
+        82,
+        84,
+        85
+      ],
+      "pdf_pages": [
+        82,
+        83,
+        85,
+        86
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "2.4; 4.4",
+    "topic": "Nhận diện thực lực"
+  },
+  {
+    "id": "Q63",
+    "level": 4,
+    "points": 4,
+    "prompt": "Phân loại nào đúng: “buộc địch phân tán” và “quyền dân tộc được ghi nhận quốc tế”?",
+    "options": {
+      "A": "Cả hai đều chứng minh nhiệm vụ thống nhất đã hoàn thành ngay",
+      "B": "Cả hai đều là thời điểm bắt đầu của một chiến dịch quân sự",
+      "C": "Vế đầu là định hướng tác chiến; vế sau là thành quả ngoại giao",
+      "D": "Vế đầu là kết quả Giơnevơ; vế sau là mục tiêu Kế hoạch Nava"
+    },
+    "correct": "C",
+    "explanation": "Buộc địch phân tán thuộc chủ trương tác chiến Đông Xuân; ghi nhận quyền dân tộc thuộc kết quả hội nghị. Phân biệt chủ trương và thành quả giúp lập luận rõ quan hệ giữa quá trình tạo thế và phát huy thế.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81,
+        83
+      ],
+      "pdf_pages": [
+        82,
+        84
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "2.2; 3.3; 4.2",
+    "topic": "Phân biệt chủ trương và thành quả"
+  },
+  {
+    "id": "Q64",
+    "level": 4,
+    "points": 4,
+    "prompt": "Chuỗi lý giải nào trả lời đầy đủ nhất chủ đề “nghệ thuật kết hợp đánh và đàm”?",
+    "options": {
+      "A": "Chỉ kể tên các đoàn dự hội nghị mà bỏ qua chiến trường",
+      "B": "Chỉ nêu ngày thắng trận rồi coi mọi điều khoản tự xuất hiện",
+      "C": "Chỉ nói tới giới hạn của thỏa thuận và phủ nhận thành tựu đạt được",
+      "D": "Tạo thực lực, mở đường thương lượng, tận dụng thời cơ, bảo vệ mục tiêu"
+    },
+    "correct": "D",
+    "explanation": "Một câu trả lời đầy đủ phải nối việc xây dựng thực lực với sự chủ động ngoại giao và đấu tranh bảo vệ quyền dân tộc. Giáo trình cho thấy cả quá trình quân sự–ngoại giao và điều kiện quốc tế, không chỉ một ngày hoặc một danh sách sự kiện.",
+    "source": {
+      "file": "gt-lich-su-dang-csvn-ban-tuyen-giao-tw(2).pdf",
+      "printed_pages": [
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "pdf_pages": [
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "kind": "vận dụng từ giáo trình"
+    },
+    "script": "4.1–4.4; 5",
+    "topic": "Tổng hợp lập luận của chủ đề"
   }
 ]

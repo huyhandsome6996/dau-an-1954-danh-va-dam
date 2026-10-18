@@ -68,6 +68,19 @@ async function json(request,url,body){const r=body?await request.post(base+url,{
   await hostPage.locator('[data-host="begin"]').click();
   for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(s.deadline)break;await sleep(50)}
   assert((await json(hostCtx.request,'/api/state')).deadline,'host begin starts the 15s clock');
+  // Pause/Resume: dừng đóng băng số còn lại, máy chiếu hiện nhãn, resume chạy tiếp
+  await hostPage.waitForSelector('[data-host="pause"]:not([disabled])');
+  await hostPage.locator('[data-host="pause"]').click();
+  for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(s.paused)break;await sleep(50)}
+  const ps=await json(hostCtx.request,'/api/state');
+  assert(ps.paused&&ps.deadline===null&&ps.remaining_ms>0,'pause freezes remaining, deadline cleared');
+  await projector.waitForSelector('.paused-tag');
+  const frozen=await projector.locator('[data-clock]').textContent();
+  await sleep(700);
+  assert(await projector.locator('[data-clock]').textContent()===frozen,'clock frozen while paused');
+  await hostPage.locator('[data-host="resume"]').click();
+  for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(!s.paused&&s.deadline)break;await sleep(50)}
+  assert(!(await json(hostCtx.request,'/api/state')).paused,'resume continues the same clock');
   // MC chốt đáp án thay nhóm: bấm 2 lần (arm → confirm)
   await hostPage.waitForSelector(`[data-choice="${q.correct}"]:not([disabled])`);
   await hostPage.locator(`[data-choice="${q.correct}"]`).click();
@@ -75,6 +88,10 @@ async function json(request,url,body){const r=body?await request.post(base+url,{
   for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(s.phase==='REVEAL')break;await sleep(50)}
   const s3=await json(hostCtx.request,'/api/state');assert(s3.verdict==='correct','host answer scores the winner');
   await projector.waitForSelector('.reveal');
+  // Reveal đủ: đáp án đúng + giải thích + nguồn trên cả máy chiếu và host
+  assert(await projector.locator('.answer-line').count()>=1,'projector shows correct answer line');
+  assert(await projector.locator('.explain').count()===1,'projector shows explanation block');
+  assert(await hostPage.locator('.explain').count()===1,'host shows explanation too');
   // 19/10/2026 — vào tự do: quét muộn giữa trận vẫn vào ngay; một nhóm nhiều thiết bị
   const lateCtx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const latePage=await lateCtx.newPage();latePage.on('pageerror',e=>issues.push(e.message));
   await latePage.goto(invitations.find(i=>i.id===5).url);await latePage.waitForSelector('.phone');
@@ -104,8 +121,45 @@ async function json(request,url,body){const r=body?await request.post(base+url,{
   assert(fin.phase==='FINISHED'&&seen.size===8);assert(new Set(fin.teams.map(t=>t.rank)).size===5);
   assert(new Set(fin.teams.map(t=>t.id)).size===5&&!fin.teams.some(t=>t.id===4));
   await projector.waitForSelector('.result-table');
+  // Phím K fullscreen (chỉ khẳng định khi trình duyệt hỗ trợ Fullscreen API)
+  if(await hostPage.evaluate(()=>document.fullscreenEnabled)){
+    await hostPage.keyboard.press('k');
+    for(let i=0;i<20;i++){if(await hostPage.evaluate(()=>!!document.fullscreenElement))break;await sleep(50)}
+    assert(await hostPage.evaluate(()=>!!document.fullscreenElement),'K enters fullscreen');
+    await hostPage.keyboard.press('k');
+    for(let i=0;i<20;i++){if(!(await hostPage.evaluate(()=>!!document.fullscreenElement)))break;await sleep(50)}
+    assert(await hostPage.evaluate(()=>!document.fullscreenElement),'K exits fullscreen');
+  }
+  // Quốc ca: player là singleton ngoài DOM (render lại không nhân bản <audio>),
+  // file bàn giao phục vụ nguyên vẹn đúng SHA-256 đã khai báo, có nút điều khiển
+  assert(await phones[0].page.evaluate(()=>document.querySelectorAll('audio').length===0),'no DOM audio clones from re-render');
+  const mp3=await phones[0].page.request.get(base+'/static/assets/quoc-ca-viet-nam.mp3');
+  assert(mp3.ok()&&parseInt(mp3.headers()['content-length'])===2221915&&String(mp3.headers()['content-type']).includes('audio/mpeg'),'anthem file served byte-exact');
+  assert(await phones[0].page.locator('.anthem').count()===1,'anthem control button on phone');
+  const lbl0=await phones[0].page.locator('.anthem').textContent();
+  await phones[0].page.locator('.anthem').click();
+  const lbl1=await phones[0].page.locator('.anthem').textContent();
+  assert(lbl0!==lbl1,'anthem button reflects muted state change');
+  await phones[0].page.locator('.anthem').click(); // bật lại như cũ
+  // Sửa điểm tay: +2 rồi đặt tổng 3 (đặt là con số cuối, không phải cộng)
+  const teamId=invitations[0].id;const finT=()=>json(hostCtx.request,'/api/state').then(s=>s.teams.find(t=>t.id===teamId).score);
+  const before=await finT();
+  await hostPage.locator(`[data-score-add="${teamId}"][data-delta="2"]`).click();
+  for(let i=0;i<40;i++){if(await finT()===before+2)break;await sleep(50)}
+  assert(await finT()===before+2,'quick add +2 applies once');
+  const inp=hostPage.locator(`[data-fk="score-${teamId}"]`);
+  await inp.click();await inp.fill('3');
+  await hostPage.locator(`[data-score-set="${teamId}"]`).click();
+  for(let i=0;i<40;i++){if(await finT()===3)break;await sleep(50)}
+  assert(await finT()===3,'set total writes exact value (3, not sum)');
+  // Host dùng được trên điện thoại: không tràn ngang ở 430/390/360
+  for(const size of [{width:430,height:932},{width:390,height:844},{width:360,height:800}]){
+    await hostPage.setViewportSize(size);
+    assert(await hostPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'host mobile horizontal overflow '+size.width);
+  }
+  await hostPage.setViewportSize({width:1280,height:720});
   for(const size of [{width:1920,height:1080},{width:1366,height:768}]){await projector.setViewportSize(size);assert(await projector.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow projector')}
   for(const p of phones)assert(await p.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'phone horizontal overflow');
-  assert.deepEqual(issues,[]);console.log('PASS: 7 phone sessions — buzz-only phones; free QR entry (late mid-game scan + 2 devices per team OK); host picks level, begins 15s, locks answer; 8 unique questions; no page errors; no overflow.');
+  assert.deepEqual(issues,[]);console.log('PASS: 7 phone sessions — buzz-only phones; free QR entry; 64-question deck draw 2/level; pause/resume frozen clock; reveal shows correct answer + explanation on screen & host; K fullscreen; manual score add/set; anthem single player with control button; 8 unique questions; 5 unique ranks; no page errors; no horizontal overflow (projector, phones, host 360/390/430).');
  }finally{if(browser)await browser.close();server.kill();fs.rmSync(dir,{recursive:true,force:true})}
 })().catch(async e=>{console.error('SMOKE FAIL:',e.message);try{const st=await fetch(base+'/api/state').then(r=>r.json());console.error('server phase:',st.phase,'| round:',st.round,'| winner:',st.winner,'| teams:',st.teams&&st.teams.map(t=>t.id))}catch{};console.error('page issues:',issues);process.exitCode=1});

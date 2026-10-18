@@ -7,15 +7,19 @@ Gói bàn giao cho trò chơi ôn tập Chủ đề 4: từ Điện Biên Phủ 
 1. Dùng ngay `slides/01_Chuyen_sang_tro_choi_1920x1080.png` để kết thúc bài và chuyển trò chơi.
 2. Gửi **toàn bộ thư mục này** cùng nội dung `00_GUI_CHO_CODING_AGENT.md` cho coding agent.
 3. Xem thiết kế trong `preview/*.png`. Hình xem trước có ghi rõ trạng thái minh họa; mã QR thật chỉ sinh trong ứng dụng đang chạy.
-4. MC đọc `docs/LUAT_VA_LOI_DAN_MC.md`. Kho 24 câu, đáp án và trang nguồn: `questions/QUESTION_BANK.md`.
+4. MC đọc `docs/LUAT_VA_LOI_DAN_MC.md`. Kho 64 câu (24 gốc + 40 mới Q25–Q64), đáp án, giải thích và trang nguồn: `questions/QUESTION_BANK.md`.
 
 ## Đã có trong gói
 
 - Bản chạy mẫu FastAPI + SQLite + SSE, giao diện HTML/CSS/JS riêng cho màn hình chiếu, MC và điện thoại.
 - Năm tài khoản có sẵn `nhom1`, `nhom2`, `nhom3`, `nhom5`, `nhom6` (không có Nhóm 4 theo yêu cầu chủ dự án); mật khẩu riêng sinh ổn định theo secret ứng dụng. MC xem ở `/host`. Không có mật khẩu thật hay PAT được đóng gói.
-- Năm QR thật theo địa chỉ đang chạy. Quét QR là vào thẳng tài khoản nhóm — quét lúc nào cũng được, một nhóm vào bao nhiêu điện thoại cũng được (giữa trận quét vẫn kịp). MC có thể thu hồi/cấp lại (đá mọi thiết bị của nhóm + đổi mã QR).
-- Kho tác giả 24 câu, 6 câu/mức. Trận mặc định chọn ngẫu nhiên 2 câu/mức, **chỉ 8 câu là kho chính thức của trận**. Khi hết 8 câu thì xếp hạng. Mức “Lục Địa” giữ đúng tên người dùng yêu cầu, không phải câu hỏi địa lý.
-- Slide PNG 1920×1080; tranh nền PNG; huy hiệu 6 nhóm SVG và PNG trong suốt; bộ màu, phông có giấy phép, ảnh giao diện; prompt bổ sung đồ họa.
+- Năm QR thật theo địa chỉ đang chạy.
+- MC điều hành trọn bộ: tạm dừng/tiếp tục đồng hồ 15 giây (điểm tie-break chỉ tính thời gian thật), cộng nhanh +1…+4, đặt lại tổng điểm bằng tay (có chống ghi đè khi điểm vừa đổi), chốt đáp án 2 bước.
+- Đúng/sai/hết giờ đều hiện **đáp án đúng + giải thích riêng của câu + trang nguồn** trên cả `/screen` và `/host`, giữ đến khi MC chuyển vòng.
+- Phím `K` bật/tắt toàn màn hình trên mọi trang (kèm nút bấm); `/host` dùng tốt trên điện thoại 360–430px.
+- Quốc ca MP3 gốc phát lặp trên điện thoại đã vào nhóm (`/play`), có nút Tắt/Bật tiếng; trình duyệt có thể chặn tự phát có tiếng — khi đó hiện nút “Chạm để bật nhạc”. Quét QR là vào thẳng tài khoản nhóm — quét lúc nào cũng được, một nhóm vào bao nhiêu điện thoại cũng được (giữa trận quét vẫn kịp). MC có thể thu hồi/cấp lại (đá mọi thiết bị của nhóm + đổi mã QR).
+- Kho tác giả **64 câu, 16 câu/mức** (24 gốc + 40 mới Q25–Q64, kèm giải thích từng câu). Trận vẫn 8 câu, 2 câu/mức rút từ **bộ bài xáo theo mức** trên server: 8 trận liên tiếp không lặp câu, hết chu kỳ tự xáo lại (ưu tiên tránh câu vừa chơi). Refresh, mở tab, quét muộn không đổi câu trận đang chơi; Reset không xáo lại bộ bài.
+- Slide PNG 1920×1080; tranh nền PNG; huy hiệu SVG/PNG trong suốt; nhạc `static/assets/quoc-ca-viet-nam.mp3` (bản gốc 2.221.915 byte của chủ dự án); bộ màu, phông có giấy phép, ảnh giao diện; prompt bổ sung đồ họa.
 - `render.yaml`, CI, bài kiểm tra, rules và skill riêng của dự án.
 
 ## Chạy tại máy để tập
