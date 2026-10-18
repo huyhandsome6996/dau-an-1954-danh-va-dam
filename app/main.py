@@ -211,7 +211,8 @@ def invitation_list(request:Request):require(request,'host');return invitations(
 def qr(team_id:int,request:Request):
     require(request,'host')
     if team_id not in TEAM_IDS:raise HTTPException(404)
-    url=invitations(request)[team_id-1]['url']
+    # Danh sách nhóm nhảy cóc id (bỏ Nhóm 4) — tra theo id, không tra theo vị trí.
+    url=next(i['url'] for i in invitations(request) if i['id']==team_id)
     qr=qrcode.make(url,image_factory=qrcode.image.svg.SvgPathImage,box_size=8,border=4)
     buf=io.BytesIO();qr.save(buf)
     return Response(buf.getvalue(),media_type='image/svg+xml')

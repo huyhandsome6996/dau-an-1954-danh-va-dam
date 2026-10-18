@@ -8,13 +8,14 @@ try{playwright=require('playwright')}catch{playwright=require(process.env.CODEX_
 const root=path.resolve(__dirname,'..'),base='http://127.0.0.1:8877';
 const bank=JSON.parse(fs.readFileSync(path.join(root,'questions/bank.json')));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const issues=[];
 async function json(request,url,body){const r=body?await request.post(base+url,{data:body}):await request.get(base+url);assert(r.ok(),`${url}: ${r.status()} ${await r.text()}`);return r.json()}
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'dau-an-browser-'));
  const server=spawn('python3',['-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8877','--workers','1','--no-access-log'],{cwd:root,env:{...process.env,HOST_PIN:'browser-test-only',DATA_DIR:dir,APP_SECRET:'browser-test-only'},stdio:'ignore'});
- let browser;const issues=[];
+ let browser;
  try{
-  let up=false;for(let i=0;i<120;i++){try{if((await fetch(base+'/healthz')).ok){up=true;break}}catch{}await sleep(100)}assert(up,'server did not start');
+  let up=false;for(let i=0;i<300;i++){try{if((await fetch(base+'/healthz')).ok){up=true;break}}catch{}await sleep(100)}assert(up,'server did not start');
   browser=await playwright.chromium.launch({headless:true,executablePath:process.env.BROWSER_BIN||undefined,args:['--no-sandbox','--disable-gpu']});
   const hostCtx=await browser.newContext({viewport:{width:1920,height:1080}});
   await json(hostCtx.request,'/api/login',{role:'host',password:'browser-test-only'});
@@ -22,6 +23,10 @@ async function json(request,url,body){const r=body?await request.post(base+url,{
   await projector.waitForSelector('.qr');assert(await projector.locator('img.qr').count()===5,'must render exactly 5 QR (no group 4)');
   const invitations=await json(hostCtx.request,'/api/host/invitations');
   assert(invitations.length===5&&!invitations.some(i=>i.id===4),'5 invitations, no team 4');
+  // QR từng nhóm phải tải được và khác nhau (id nhảy cóc sau khi bỏ Nhóm 4)
+  const svgs={};
+  for(const inv of invitations){const r=await hostCtx.request.get(`${base}/api/host/qr/${inv.id}.svg`);assert(r.ok(),`QR nhóm ${inv.id}: ${r.status()}`);svgs[inv.id]=await r.text()}
+  assert(new Set(Object.values(svgs)).size===5,'5 distinct QR images');
   const phones=[];
   for(const invitation of invitations){
    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await context.newPage();p.on('pageerror',e=>issues.push(e.message));
@@ -40,6 +45,9 @@ async function json(request,url,body){const r=body?await request.post(base+url,{
   await Promise.all(phones.map(x=>x.page.locator('[data-buzz]').dispatchEvent('pointerdown')));
   for(let i=0;i<40;i++){const s=await json(hostCtx.request,'/api/state');if(s.phase==='PICK_LEVEL')break;await sleep(50)}
   const s1=await json(hostCtx.request,'/api/state');assert(s1.phase==='PICK_LEVEL','first valid buzz wins');
+  // Máy chiếu hiện đúng 4 mức độ trong lúc MC chọn thay nhóm
+  await projector.waitForSelector('.level-board .level-button');
+  assert(await projector.locator('.level-board .level-button').count()===4,'projector shows 4 levels while MC picks');
   // MC chọn mức trên UI host → câu chiếu nhưng đồng hồ chưa chạy
   await hostPage.waitForSelector('[data-level="1"]:not([disabled])');
   await hostPage.locator('[data-level="1"]').click();

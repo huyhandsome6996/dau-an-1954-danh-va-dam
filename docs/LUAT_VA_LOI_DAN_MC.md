@@ -21,7 +21,7 @@
 | Kho của một trận | Chọn 2 câu/mức = 8 câu; hết 8 câu thì kết thúc |
 | Nút tranh quyền | Không giới hạn thời gian; server chấp nhận yêu cầu hợp lệ đầu tiên thắng |
 | Bấm sớm hoặc spam | Không tạo quyền, không nhân đôi lượt |
-| Chọn mức | MC chọn trên bảng điều khiển; không có đồng hồ chọn mức |
+| Chọn mức | MC chọn trên bảng điều khiển; máy chiếu đồng thời hiện bảng 4 mức còn câu; không có đồng hồ chọn mức |
 | Câu hiện | Câu chiếu lên máy chiếu ngay sau khi chọn mức; đồng hồ 15 giây CHỈ chạy khi MC bấm “Bắt đầu” |
 | Trả lời | Thí sinh trả lời miệng; điện thoại không dùng để trả lời |
 | Chốt đáp án | MC bấm A/B/C/D thay nhóm (bấm lần nữa để xác nhận); chốt là không đổi |

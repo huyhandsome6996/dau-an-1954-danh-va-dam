@@ -51,9 +51,9 @@ Không cần cố “dùng DSA nhiều” bằng cây cân bằng, heap hoặc t
 
 Trong cùng một transaction:
 1. Khóa ghi; đọc state từ SQLite.
-2. Kiểm tra round từ command trùng round đang mở, phase=BUZZ_OPEN và now < deadline.
+2. Kiểm tra round từ command trùng round đang mở và phase=BUZZ_OPEN (tranh quyền không có deadline).
 3. Winner của phase này chưa được chọn; ghi audit event tuần tự.
-4. Đặt winner, chuyển PICK_LEVEL, gán deadline chọn mức; version++.
+4. Đặt winner, chuyển PICK_LEVEL (không gán deadline — MC tự nhịp chọn mức); version++.
 5. Commit, rồi mới broadcast.
 
 Lệnh thứ hai sau commit thấy phase khác nên bị từ chối. Dùng client timestamps hoặc “lấy min mốc giờ do trình duyệt gửi” là sai. Trình tự server phụ thuộc đường truyền; gọi đúng là **first accepted server-side**, không phải physically first tap.

@@ -22,7 +22,11 @@ def test_auth_qr_claim_and_private_assets():
         assert len({i['password'] for i in inv})==5
         assert other.post('/api/login',json={'role':'team','username':'nhom4','password':'x'}).status_code==401
         assert other.post('/api/claim',json={'team':4,'code':'x'}).status_code==400
-        qr=host.get('/api/host/qr/1.svg');assert qr.status_code==200 and '<svg' in qr.text
+        # QR từng nhóm phải đúng nhóm của nó: id nhảy cóc (bỏ Nhóm 4) nên
+        # tra theo id, không tra theo vị trí trong danh sách (regression 18/10/2026).
+        svgs={i['id']:host.get(f'/api/host/qr/{i["id"]}.svg') for i in inv}
+        assert all(r.status_code==200 and '<svg' in r.text for r in svgs.values())
+        assert len({r.text for r in svgs.values()})==5,'mỗi nhóm phải có QR riêng'
         from urllib.parse import urlparse,parse_qs
         args=parse_qs(urlparse(inv[0]['url']).query)
         body={'team':1,'code':args['code'][0]}

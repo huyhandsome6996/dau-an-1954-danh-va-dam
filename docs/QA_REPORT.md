@@ -48,3 +48,13 @@ Chủ dự án đổi luật cho buổi thuyết trình: 5 nhóm (không có Nh�
 - pytest **14/14 pass**, gồm test mới: buzz/pick không có giới hạn thời gian; đồng hồ chỉ chạy khi host `begin`; chạm đúng deadline bị từ chối; `correct_ms` tính từ lúc bấm bắt đầu; host phân quyền khi nút mở; 5 hạng duy nhất; chặn pick/answer từ điện thoại ở lớp schema (422); chặn tài khoản nhom4 và claim nhóm 4.
 - Browser smoke (Playwright, 5 context + host + projector) **pass**: điện thoại chỉ có buzzer, KHÔNG có `.option`/`.question-text`/chữ câu hỏi trong DOM điện thoại; máy chiếu hiện đúng câu; host bấm "Bắt đầu 15 giây" thì deadline mới xuất hiện; chốt đáp án 2 bước trên UI host; 8 câu không lặp; 5 hạng riêng; không pageerror; không tràn ngang 1920×1080/1366×768/390×844.
 - API thật (curl): start → next (BUZZ_OPEN, deadline null) → buzz 1 winner → pick (QUESTION_OPEN, deadline null) → begin (deadline=+15s) → answer → REVEAL đầy đủ explanation/nguồn; refresh giữ điểm; phiên mất sau restart hiện form đăng nhập lại.
+
+## Cập nhật 19/10/2026 — hai lỗi nghiêm trọng phát hiện khi chạy lại smoke + màn chiếu hiện 4 mức
+
+Chạy lại toàn bộ kiểm thử trước giờ G, phát hiện và sửa 2 lỗi không lộ ra ở pytest:
+
+- **Lỗi 1 — QR sai nhóm (nghiêm trọng):** `/api/host/qr/{id}.svg` tra URL theo **vị trí** trong danh sách lời mời (`[team_id-1]`). Khi bỏ Nhóm 4, danh sách chỉ còn 5 phần tử với id 1,2,3,5,6 → Nhóm 5 nhận nhầm QR của Nhóm 6, Nhóm 6 bị `IndexError` → **HTTP 500**. Sửa: tra theo `id` trực tiếp. Regression: pytest lấy QR cả 5 nhóm (200 + 5 SVG khác nhau), smoke fetch từng QR và so khác biệt.
+- **Lỗi 2 — MC bấm nhanh bị nuốt lệnh (nghiêm trọng khi diễn thật):** `act()` trong `app.js` có-guard `if(pending)return`. Click thứ hai rơi vào cửa sổ refresh của lệnh thứ nhất (nút đã render "enabled" trước khi `pending` về false) → **lệnh bị bỏ im lặng, không POST, không toast**. Tái hiện ổn định: click `start` rồi `next` liên tiếp — server kẹt ở READY, điện thoại không bao giờ bật nút. Sửa: xếp hàng lệnh qua chuỗi promise (`actQ`) thay vì bỏ qua; lệnh trùng/hớt vẫn có phản hồi 409 trên toast thay vì biến mất.
+- **Bổ sung theo yêu cầu mới:** khi có nhóm giành quyền, máy chiếu (`/screen`) hiện **bảng 4 mức độ còn câu** song song với màn admin trong lúc MC chọn (trước đây chỉ hiện tên nhóm).
+- **Vững bền smoke:** chờ server khởi động 12s→30s (import lạnh chậm); sửa biến `issues` trong catch của smoke để lỗi thật không bị che bởi ReferenceError; cài lại Chromium khớp revision Playwright.
+- Kết quả sau sửa: **pytest 14/14 pass**, **browser smoke PASS** (5 điện thoại chỉ buzz, host chọn mức → bắt đầu 15s → chốt đáp án thay nhóm, 8 câu không lặp, 5 hạng riêng, không pageerror, không tràn ngang).
