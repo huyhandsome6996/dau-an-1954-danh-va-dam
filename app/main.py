@@ -107,7 +107,13 @@ async def headers(request, call_next):
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['Referrer-Policy'] = 'no-referrer'
     if request.url.path.startswith('/static/'):
-        response.headers['Cache-Control'] = 'public, max-age=3600'
+        if request.url.path.endswith(('.woff2', '.svg', '.mp3')):
+            # Font/icon có tên file cố định nhưng gần như không bao giờ đổi — cache dài.
+            response.headers['Cache-Control'] = 'public, max-age=604800'
+        else:
+            # JS/CSS đổi theo mỗi lần deploy — chỉ cache 5 phút, trang HTML luôn no-store
+            # và dẫn link qua ?v= nên bản mới luôn được tải sau deploy.
+            response.headers['Cache-Control'] = 'public, max-age=300'
     elif request.url.path.startswith('/preview'):
         # Trang preview tĩnh, tự chứa (inline CSS/JS) — không bắn CSP chặn inline.
         response.headers['Cache-Control'] = 'no-store'
