@@ -13,3 +13,7 @@ body.pv-phone header.top{display:none}
 .pv-admin-wrap{padding-left:210px}
 body.pv-screen main{margin-left:0}
 .pv-screen-offset{padding-left:210px}
+
+.pv-preview>header.top{padding-left:226px}
+.pv-preview .proj{left:210px}
+.pv-preview>.admin-wrap{margin-left:210px}

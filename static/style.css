@@ -174,10 +174,10 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .stair .pts{font-family:var(--head);font-weight:800;font-size:clamp(22px,2.6vw,38px)}
 .stair .sec{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-soft)}
 .stair .remain{font-family:var(--mono);font-size:11px;font-weight:700;opacity:.75}
-.stair:nth-child(1){height:36%;background:var(--lime)}
-.stair:nth-child(2){height:52%;background:var(--cyan)}
-.stair:nth-child(3){height:68%;background:var(--orange)}
-.stair:nth-child(4){height:84%;background:var(--pink)}
+.stair:nth-child(1){height:44%;background:var(--lime)}
+.stair:nth-child(2){height:58%;background:var(--cyan)}
+.stair:nth-child(3){height:72%;background:var(--orange)}
+.stair:nth-child(4){height:86%;background:var(--pink)}
 .stair:not(:disabled):hover{transform:translateY(-8px);box-shadow:10px 10px 0 var(--ink)}
 .stair:disabled{opacity:.4}
 .stair.empty::after{content:"HẾT CÂU";font-family:var(--mono);font-weight:700;font-size:11px;color:var(--red)}
@@ -289,10 +289,14 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
    ============================================================ */
 .phone-root{
   position:fixed;inset:0;display:flex;flex-direction:column;
+  background:#FFF9EF;
+  background:color-mix(in srgb, var(--tc) 16%, #FFF9EF);
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
   touch-action:manipulation;overscroll-behavior:none;overflow:hidden;
   transition:background-color .4s var(--ease);
 }
+body.pv-nohead>header.top{display:none}
+body.pv-nohead .deco{display:none}
 .phone-head{
   flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:12px 16px 8px;font-family:var(--head);

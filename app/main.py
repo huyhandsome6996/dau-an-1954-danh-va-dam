@@ -247,6 +247,12 @@ def invitations(request):
 @app.get('/api/host/invitations')
 def invitation_list(request: Request): require(request, 'host'); return invitations(request)
 
+@app.get('/api/join')
+def join_links(request: Request):
+    # Máy chiếu lobby cần QR thật mà không đăng nhập host: trả đủ id/name/url,
+    # không kèm tài khoản/mật khẩu. URL chính là "vé vào lớp" đang hiển thị công khai trên màn hình.
+    return [dict(id=i['id'], name=i['name'], url=i['url']) for i in invitations(request)]
+
 @app.get('/api/host/qr/{team_id}.svg')
 def qr_host(team_id: int, request: Request):
     require(request, 'host')

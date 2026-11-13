@@ -1,14 +1,16 @@
-# Project rules
+# Project rules — Đường lên đỉnh 12/2
 
-Read `00_GUI_CHO_CODING_AGENT.md` and the project skill before changing code.
+Luật làm việc cho coding agent trên repo này (thay thế luật của trò chơi 1954 cũ — bản cũ lưu tại `data/legacy/skill-1954/`).
 
-- Keep the Vietnamese name “Dấu ấn 1954 — Đánh và Đàm”. Preserve “Lục Địa” as the fourth difficulty label.
-- Preserve 5 groups (ids 1, 2, 3, 5, 6 — the owner removed group 4), 8 active match questions, 24 author questions, scoring 1/2/3/4 and a 15-second server deadline that starts only when the host presses “Begin” after the question is projected.
-- Phones are buzzer-only: never render questions or options there, and the team API accepts only “buzz”. The buzz phase has no time limit; the host picks levels and locks answers on behalf of teams.
-- Serialize game commands and persist before publishing. Reject stale round commands and repeated answers.
-- Rank with the full tuple including unique public priority tickets. Never claim integer scores cannot tie.
-- Keep historical answers traceable to `docs/NGUON_VA_DOI_CHIEU.md`; preserve the “according to this textbook” qualification where present.
-- Use the supplied cream/red/olive illustration assets; keep layouts readable and dignified. Do not replace assets with generic neon game UI.
-- Keep one process/worker; SQLite lives on the temporary filesystem (Render Free — losing sessions, scores and progress on restart/redeploy/sleep is accepted by the owner; a running process must still read/write SQLite correctly across page refreshes). Do not deploy this backend to static hosting. No paid resources, external databases, or keep-awake pingers.
-- Use the GitHub PAT already provisioned to the receiving agent; never print it or commit secrets. Create a new repository, do not overwrite an existing one.
-- Run meaningful tests and inspect phone/projector views before shipping. Clearly separate local verification from deployed verification.
+- Tên chính thức: **"Đường lên đỉnh 12/2"**, tagline **"Lớp 12/2 – Bứt tốc về đích"**. Không đưa lại "Olympia / Đảng / 1954 / Dấu ấn / Đánh và đấm" vào UI, tài liệu công khai hay ngân hàng câu hỏi (validator sẽ chặn).
+- **4 đội** (ids 1–4), tên/màu mặc định trong `data/config.json`, MC sửa được tại `/host`. Điện thoại là **thiết bị cầm chuông duy nhất**: chỉ nhận `action=buzz`, không render câu hỏi/đáp án.
+- **Server là trọng tài**: đội bấm được SQLite `BEGIN IMMEDIATE` ghi nhận đầu tiên là thắng; các lượt bấm sau chỉ ghi thứ tự phản ứng. Không tin thời gian client gửi. Bấm sớm (chuông chưa mở) bị bỏ qua, không phạt (có cài đặt khóa 1s, mặc định tắt).
+- **Khóa đáp án**: `answer`/`explanation` chỉ trả cho phiên `role=host`; máy chiếu + điện thoại nhận qua REVEAL. SSE bắn snapshot công khai — không bao giờ nhét đáp án vào kênh broadcast chung.
+- **Điểm theo `data/config.json`** (10/20/30/40, đồng hồ 15/20/30/40s). Sai → không tự hiện đáp án: MC chọn mở lại chuông cho đội còn lại (đội sai bị khóa với câu đó) hoặc hiện đáp án. Trừ điểm khi sai là cài đặt, mặc định tắt, sàn điểm 0.
+- Serialize mọi lệnh trong 1 transaction, persist trước khi broadcast; từ chối lệnh thuộc câu cũ (`round` không khớp); `adjust_score` idempotent theo `request_id`; `undo` hoàn tác đúng 1 thao tác điểm gần nhất.
+- SQLite 1 worker, 1 instance (Render Free, filesystem tạm). Export/Import state là cơ chế dự phòng chính thức cho restart. Không cron né ngủ, không database ngoài.
+- Giao diện: bảng màu sticker (viền 3px #14213D, đổ bóng lệch không blur), font tự host trong `static/fonts/` (Bricolage Grotesque / Be Vietnam Pro / JetBrains Mono / Lora), icon inline SVG kiểu Lucide, theme theo `data-topic` trên `<body>`. Điện thoại chỉ có 1 nút chuông + header nhỏ. Tôn trọng `prefers-reduced-motion`.
+- Nội dung câu hỏi phải bám CTGDPT 2018 lớp 10–12, đúng sự thật, tránh số liệu dễ thay đổi; luôn chạy `python3 scripts/validate-questions.py` trước khi commit ngân hàng câu hỏi.
+- Preview (`preview/index.html`) được sinh bởi `tools/build_preview.py` từ chính `static/style.css` + `static/app.js` — không sửa `preview/index.html` trực tiếp; sửa nguồn rồi build lại.
+- Bảo mật: không commit token/secret/cookie; không đưa mật khẩu nhóm vào `/api/join` hay QR; rate-limit login (30/phút/IP) và buzz (6 lần/5 giây/thiết bị).
+- Kiểm thử: `pytest -q` (engine + API) và `python3 tests/smoke_real_server.py` (server thật + SSE + bấm đồng thời) phải pass trước khi merge `main`.
