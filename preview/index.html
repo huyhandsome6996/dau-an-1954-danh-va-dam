@@ -692,7 +692,7 @@ app.addEventListener('click',async e=>{
    ()=>{if(b.dataset.judge==='correct'&&state?.question)flyPoints()});return}
  if(b.dataset.host){
    const a=b.dataset.host;
-   if(a==='reset'&&!confirm('Đặt lại toàn bộ trận (điểm, câu đã chơi, cài đặt giữ nguyên)?'))return;
+   if(a==='reset'){act('/api/host/action',{action:'reset',confirm:'RESET'},ok=>{if(ok)toast('Đã đặt lại trận — điểm về 0, sẵn sàng trận mới.')});return}
    act('/api/host/action',{action:a});return}
  if(b.dataset.adj){act('/api/host/action',{action:'adjust_score',team:Number(b.dataset.adj),delta:Number(b.dataset.d),request_id:rid()});return}
  if(b.dataset.set){const id=b.dataset.set,raw=String(scoreDraft[id]??'').trim(),n=Number(raw);if(raw===''||!Number.isInteger(n)||n<-999||n>9999){toast('Tổng điểm là số nguyên từ -999 đến 9999.');return}act('/api/host/action',{action:'set_score',team:Number(id),total:n,expected:scoreBase[id]??state.teams.find(x=>String(x.id)===String(id)).score},ok=>{if(ok){delete scoreDraft[id];delete scoreBase[id]}});return}
