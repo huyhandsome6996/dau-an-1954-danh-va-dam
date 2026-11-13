@@ -715,6 +715,13 @@ function connect(){if(window.PV_MODE)return;es=new EventSource('/api/events');
  es.onerror=()=>{connected=false;setConn(false);render()}}
 function setConn(on){const el=document.querySelector('#connection');if(!el)return;el.classList.toggle('on',on);el.classList.toggle('off',!on);el.innerHTML=`<span class="dot"></span>${on?'ĐÃ KẾT NỐI':'ĐANG KẾT NỐI…'}`}
 
+/* ---------- toàn màn hình: nút #fullscreen + phím K ---------- */
+function toggleFullscreen(){try{if(document.fullscreenElement){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>toast('Không thoát được chế độ toàn màn hình.'))}else{const p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>toast('Trình duyệt từ chối toàn màn hình — dùng F11 nhé.'))}}catch(e){toast('Trình duyệt không hỗ trợ toàn màn hình — dùng F11 nhé.')}}
+const fsBtn=document.querySelector('#fullscreen');if(fsBtn){fsBtn.onclick=toggleFullscreen;fsBtn.title='Bật/tắt toàn màn hình (phím tắt: K)'}
+document.addEventListener('fullscreenchange',()=>{const b=document.querySelector('#fullscreen');if(b)b.textContent=document.fullscreenElement?'↗ Thoát toàn màn hình':'↗ Toàn màn hình'});
+// Phím K bật/tắt fullscreen: bỏ qua khi đang gõ form, IME, giữ phím bổ trợ hoặc key repeat.
+document.addEventListener('keydown',event=>{if(event.repeat||event.isComposing||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey)return;if(event.key!=='k'&&event.key!=='K')return;const a=document.activeElement;if(a&&((a.matches&&a.matches('input,textarea,select'))||a.isContentEditable))return;toggleFullscreen()});
+
 /* ---------- khởi động ---------- */
 async function init(){
  try{
