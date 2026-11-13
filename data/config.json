@@ -1,0 +1,29 @@
+{
+  "game_name": "Đường lên đỉnh 12/2",
+  "tagline": "Lớp 12/2 – Bứt tốc về đích",
+  "teams": [
+    {"id": 1, "name": "Đội 1", "color": "#FF5D8F"},
+    {"id": 2, "name": "Đội 2", "color": "#2563EB"},
+    {"id": 3, "name": "Đội 3", "color": "#52E3A4"},
+    {"id": 4, "name": "Đội 4", "color": "#FF8A3D"}
+  ],
+  "levels": [
+    {"level": 1, "name": "Khởi động", "points": 10, "timer": 15},
+    {"level": 2, "name": "Vượt chướng ngại", "points": 20, "timer": 20},
+    {"level": 3, "name": "Tăng tốc", "points": 30, "timer": 30},
+    {"level": 4, "name": "Về đích", "points": 40, "timer": 40}
+  ],
+  "topics": [
+    {"id": "vietnam", "name": "Đất nước Việt Nam", "color": "#D62828", "ink": "#FFF6E3"},
+    {"id": "hoahoc", "name": "Hóa học", "color": "#0F766E", "ink": "#F0FDFA"},
+    {"id": "tinhoc", "name": "Tin học", "color": "#14213D", "ink": "#4ADE80"},
+    {"id": "nguvan", "name": "Ngữ văn", "color": "#F6EFE3", "ink": "#B3402A"},
+    {"id": "kinhphap", "name": "Kinh tế & Pháp luật", "color": "#1E3A8A", "ink": "#FFD23F"}
+  ],
+  "settings": {
+    "deduct_on_wrong": false,
+    "deduct_points": 10,
+    "rearm_after_wrong": true,
+    "early_press_lock_ms": 0
+  }
+}

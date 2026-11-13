@@ -1,0 +1,13 @@
+{
+  "name": "Đường lên đỉnh 12/2",
+  "short_name": "Đỉnh 12/2",
+  "description": "Trò chơi lớp học lớp 12/2: 4 đội, 5 chủ đề, 4 mức độ — bấm chuông giành quyền trả lời.",
+  "lang": "vi",
+  "start_url": "/play",
+  "display": "fullscreen",
+  "background_color": "#FFF9EF",
+  "theme_color": "#FFD23F",
+  "icons": [
+    {"src": "/static/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
