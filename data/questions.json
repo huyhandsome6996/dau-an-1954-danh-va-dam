@@ -1,0 +1,2694 @@
+[
+ {
+  "id": "HH-L1-01",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Ký hiệu hóa học của natri là gì?",
+  "options": {
+   "A": "Na",
+   "B": "N",
+   "C": "S",
+   "D": "K"
+  },
+  "answer": "A",
+  "explanation": "Natri có ký hiệu Na (từ tên Latin Natrium); N là ký hiệu của nitơ."
+ },
+ {
+  "id": "HH-L1-02",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Nguyên tố nào chiếm nhiều nhất trong vỏ Trái Đất?",
+  "options": {
+   "A": "Al",
+   "B": "O",
+   "C": "Fe",
+   "D": "Si"
+  },
+  "answer": "B",
+  "explanation": "Oxi chiếm khoảng 46% khối lượng vỏ Trái Đất, có trong silicat, ôxit…"
+ },
+ {
+  "id": "HH-L1-03",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Trong nguyên tử trung hòa về điện, số proton bằng số hạt nào?",
+  "options": {
+   "A": "Electron",
+   "B": "Neutron",
+   "C": "Không bằng hạt nào",
+   "D": "Nucleon"
+  },
+  "answer": "A",
+  "explanation": "Số proton (mang điện dương) bằng số electron (mang điện âm) nên nguyên tử trung hòa."
+ },
+ {
+  "id": "HH-L1-04",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Hợp chất NaCl quen thuộc trong đời sống là gì?",
+  "options": {
+   "A": "Vôi tôi",
+   "B": "Đá vôi",
+   "C": "Nước chanh",
+   "D": "Muối ăn"
+  },
+  "answer": "D",
+  "explanation": "NaCl là muối ăn, dùng làm gia vị và bảo quản thực phẩm."
+ },
+ {
+  "id": "HH-L1-05",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "truefalse",
+  "question": "Số hiệu nguyên tử Z của một nguyên tố bằng số proton trong hạt nhân.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Z = số proton; đây là đặc trưng để sắp xếp nguyên tố trong bảng tuần hoàn hiện đại."
+ },
+ {
+  "id": "HH-L1-06",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Dung dịch nào làm quỳ tím hóa đỏ?",
+  "options": {
+   "A": "HCl",
+   "B": "NaOH",
+   "C": "Nước tinh khiết",
+   "D": "NaCl"
+  },
+  "answer": "A",
+  "explanation": "HCl là axit nên làm quỳ tím hóa đỏ; NaOH là bazơ làm quỳ hóa xanh."
+ },
+ {
+  "id": "HH-L1-07",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "CH₄ là công thức hóa học của khí nào?",
+  "options": {
+   "A": "Axetilen",
+   "B": "Etan",
+   "C": "Eten",
+   "D": "Metan"
+  },
+  "answer": "D",
+  "explanation": "Metan là hydrocarbon đơn giản nhất, thành phần chính của khí thiên nhiên."
+ },
+ {
+  "id": "HH-L1-08",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "short",
+  "question": "Viết ký hiệu hóa học của kali.",
+  "answer": "K",
+  "explanation": "Kali có ký hiệu K (từ tên Latin Kalium); ký hiệu này trùng với ký hiệu độ C kelvin nhưng ngữ cảnh khác nhau."
+ },
+ {
+  "id": "HH-L1-09",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Số Avogadro có giá trị gần bằng bao nhiêu?",
+  "options": {
+   "A": "9,8",
+   "B": "1,6×10⁻¹⁹",
+   "C": "3,14×10⁸",
+   "D": "6,022×10²³"
+  },
+  "answer": "D",
+  "explanation": "1 mol chất chứa 6,022×10²³ hạt (số Avogadro)."
+ },
+ {
+  "id": "HH-L1-10",
+  "topic": "hoahoc",
+  "level": 1,
+  "type": "truefalse",
+  "question": "Trong các kim loại, bạc (Ag) dẫn điện tốt nhất.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Thứ tự dẫn điện: Ag > Cu > Au > Al; tuy vậy dây dẫn thường dùng đồng vì rẻ hơn."
+ },
+ {
+  "id": "HH-L2-01",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "18 gam nước (M = 18 g/mol) chứa bao nhiêu mol phân tử H₂O?",
+  "options": {
+   "A": "1 mol",
+   "B": "2 mol",
+   "C": "18 mol",
+   "D": "0,5 mol"
+  },
+  "answer": "A",
+  "explanation": "n = m/M = 18/18 = 1 mol."
+ },
+ {
+  "id": "HH-L2-02",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Ở điều kiện tiêu chuẩn (đktc), thể tích mol của chất khí là?",
+  "options": {
+   "A": "44,8 L/mol",
+   "B": "11,2 L/mol",
+   "C": "22,4 L/mol",
+   "D": "24,4 L/mol"
+  },
+  "answer": "C",
+  "explanation": "Ở đktc (0°C, 1 atm), 1 mol khí chiếm 22,4 lít."
+ },
+ {
+  "id": "HH-L2-03",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Liên kết hóa học trong NaCl là liên kết gì?",
+  "options": {
+   "A": "Ion",
+   "B": "Không có liên kết",
+   "C": "Kim loại",
+   "D": "Cộng hóa trị không cực"
+  },
+  "answer": "A",
+  "explanation": "Na nhường electron cho Cl tạo ion Na⁺ và Cl⁻ hút nhau bằng liên kết ion."
+ },
+ {
+  "id": "HH-L2-04",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Nhóm IIA trong bảng tuần hoàn được gọi là nhóm gì?",
+  "options": {
+   "A": "Kim loại kiềm",
+   "B": "Halogen",
+   "C": "Khí hiếm",
+   "D": "Kim loại kiềm thổ"
+  },
+  "answer": "D",
+  "explanation": "Nhóm IIA gồm Be, Mg, Ca… là kim loại kiềm thổ."
+ },
+ {
+  "id": "HH-L2-05",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "truefalse",
+  "question": "Thể tích mol 22,4 L/mol áp dụng cho mọi chất, kể cả chất rắn và chất lỏng ở đktc.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "B",
+  "explanation": "22,4 L/mol chỉ đúng cho chất khí ở đktc; chất rắn, lỏng có thể tích mol khác."
+ },
+ {
+  "id": "HH-L2-06",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Nhúng đinh sắt vào dung dịch CuSO₄, hiện tượng gì xảy ra?",
+  "options": {
+   "A": "Không có hiện tượng",
+   "B": "Dung dịch chuyển xanh đậm hơn",
+   "C": "Đinh sắt tan dần, kim loại đỏ bám vào",
+   "D": "Tạo khí không màu"
+  },
+  "answer": "C",
+  "explanation": "Sắt hoạt động mạnh hơn đồng nên đẩy đồng ra khỏi muối: Fe + CuSO₄ → FeSO₄ + Cu."
+ },
+ {
+  "id": "HH-L2-07",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "pH của dung dịch HCl 0,01 M bằng bao nhiêu?",
+  "options": {
+   "A": "12",
+   "B": "1",
+   "C": "2",
+   "D": "7"
+  },
+  "answer": "C",
+  "explanation": "HCl axit mạnh phân ly hoàn toàn: [H⁺] = 0,01 M nên pH = 2."
+ },
+ {
+  "id": "HH-L2-08",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "short",
+  "question": "Tính số mol của 8 gam khí O₂ (M = 32 g/mol).",
+  "answer": "0,25 mol",
+  "explanation": "n = 8/32 = 0,25 mol."
+ },
+ {
+  "id": "HH-L2-09",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Cho đá vôi CaCO₃ tác dụng với dung dịch HCl sẽ sinh ra khí nào?",
+  "options": {
+   "A": "O₂",
+   "B": "Cl₂",
+   "C": "CO₂",
+   "D": "H₂"
+  },
+  "answer": "C",
+  "explanation": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑; hiện tượng sủi bọt khí."
+ },
+ {
+  "id": "HH-L2-10",
+  "topic": "hoahoc",
+  "level": 2,
+  "type": "truefalse",
+  "question": "NaOH là bazơ mạnh, được gọi chung là xút.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "NaOH phân ly hoàn toàn trong nước thành Na⁺ và OH⁻ nên là bazơ mạnh."
+ },
+ {
+  "id": "HH-L3-01",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "H₂SO₄ đậm đặc có tính chất đặc trưng nào?",
+  "options": {
+   "A": "Bay hơi rất nhanh",
+   "B": "Không tác dụng với kim loại",
+   "C": "Chỉ có tính axit yếu",
+   "D": "Giữ nước mạnh và có tính oxy hóa"
+  },
+  "answer": "D",
+  "explanation": "H₂SO₄ đậm đặc giữ nước mạnh (đường bị hóa đen) và là axit oxy hóa mạnh."
+ },
+ {
+  "id": "HH-L3-02",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "Trong nhóm halogen, flo (F₂) là phi kim hoạt động hóa học mạnh nhất hay yếu nhất?",
+  "options": {
+   "A": "Yếu nhất",
+   "B": "Chỉ hoạt động khi đun nóng",
+   "C": "Mạnh nhất",
+   "D": "Không phản ứng"
+  },
+  "answer": "C",
+  "explanation": "Flo là phi kim hoạt động mạnh nhất: oxy hóa được hầu hết các chất."
+ },
+ {
+  "id": "HH-L3-03",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "short",
+  "question": "Cho 4 gam khí H₂ phản ứng vừa đủ với O₂ (2H₂ + O₂ → 2H₂O). Tính khối lượng nước tạo thành (M H₂O = 18).",
+  "answer": "36 gam",
+  "explanation": "n(H₂) = 2 mol → n(H₂O) = 2 mol → m = 2 × 18 = 36 gam."
+ },
+ {
+  "id": "HH-L3-04",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Các đồng vị của một nguyên tố có cùng số proton nhưng khác số neutron.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Đồng vị cùng số Z, khác số khối A nên khác số neutron."
+ },
+ {
+  "id": "HH-L3-05",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "Khí NH₃ (amoniac) có tính chất nào đúng?",
+  "options": {
+   "A": "Không tan trong nước",
+   "B": "Chất lỏng màu đỏ",
+   "C": "Chất rắn không màu",
+   "D": "Khí không màu, mùi xốc, tan rất nhiều trong nước"
+  },
+  "answer": "D",
+  "explanation": "NH₃ nhẹ hơn không khí, mùi xốc; dung dịch NH₃ trong nước có môi trường bazơ."
+ },
+ {
+  "id": "HH-L3-06",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "Khí eten (C₂H₄) được ứng dụng trong đời sống để làm gì?",
+  "options": {
+   "A": "Luyện thép",
+   "B": "Kích thích trái cây chín",
+   "C": "Tẩy bồn cầu",
+   "D": "Làm xà phòng"
+  },
+  "answer": "B",
+  "explanation": "Eten là phytohormone khí kích thích chín quả; khi bọc chuối cùng quả chín, eten giúp chín nhanh."
+ },
+ {
+  "id": "HH-L3-07",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "short",
+  "question": "pH của dung dịch NaOH 0,001 M là bao nhiêu?",
+  "answer": "11",
+  "explanation": "pOH = 3 (−log 0,001) nên pH = 14 − 3 = 11."
+ },
+ {
+  "id": "HH-L3-08",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Benzen (C₆H₆) làm mất màu dung dịch bromine ngay ở điều kiện thường.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "A",
+  "explanation": "Benzen bão hòa vòng thơm, không làm mất màu nước bromine ở thường; chỉ phản ứng thế khi có xúc tác."
+ },
+ {
+  "id": "HH-L3-09",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "Vì sao kim loại Na phải cất trong dầu hỏa?",
+  "options": {
+   "A": "Vì phản ứng mạnh với oxy và hơi nước trong không khí",
+   "B": "Vì tan trong dầu tạo dung dịch đẹp",
+   "C": "Vì dầu hỏa làm Na sáng bóng",
+   "D": "Vì cần môi trường để dẫn điện"
+  },
+  "answer": "A",
+  "explanation": "Na hoạt động hóa học rất mạnh, cháy trong không khí và phản ứng dữ dội với nước."
+ },
+ {
+  "id": "HH-L3-10",
+  "topic": "hoahoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "Số oxi hóa của Mn trong hợp chất KMnO₄ (K⁺, O²⁻) là bao nhiêu?",
+  "options": {
+   "A": "+6",
+   "B": "+7",
+   "C": "+2",
+   "D": "+4"
+  },
+  "answer": "B",
+  "explanation": "(+1) + x + 4×(−2) = 0 → x = +7."
+ },
+ {
+  "id": "HH-L4-01",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "short",
+  "question": "Đốt cháy hoàn toàn 0,5 mol CH₄ (CH₄ + 2O₂ → CO₂ + 2H₂O) cần bao nhiêu mol O₂?",
+  "answer": "1 mol",
+  "explanation": "Tỉ lệ 1 : 2 nên 0,5 mol CH₄ cần 1 mol O₂."
+ },
+ {
+  "id": "HH-L4-02",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "Muốn phân biệt hai dung dịch mất nhãn HCl và NaCl, dùng gì?",
+  "options": {
+   "A": "Nước cất",
+   "B": "Dầu ăn",
+   "C": "Cả hai đều làm quỳ xanh",
+   "D": "Quỳ tím: HCl làm quỳ đỏ, NaCl không đổi màu"
+  },
+  "answer": "D",
+  "explanation": "HCl là axit làm quỳ tím hóa đỏ; NaCl là muối trung tính không đổi màu quỳ."
+ },
+ {
+  "id": "HH-L4-03",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "truefalse",
+  "question": "Phản ứng trung hòa giữa axit và bazơ luôn tạo ra muối và nước.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Ví dụ: HCl + NaOH → NaCl + H₂O (trung hòa)."
+ },
+ {
+  "id": "HH-L4-04",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "Đun nóng KMnO₄ điều chế O₂. Chất rắn còn lại sau phản ứng gồm những gì?",
+  "options": {
+   "A": "K và MnO₂",
+   "B": "K₂MnO₄ và MnO₂",
+   "C": "MnO₂ và KOH",
+   "D": "Chỉ có MnO₂"
+  },
+  "answer": "B",
+  "explanation": "2KMnO₄ →(t°) K₂MnO₄ + MnO₂ + O₂↑."
+ },
+ {
+  "id": "HH-L4-05",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "short",
+  "question": "Đốt 2,4 gam Mg (M = 24) trong khí O₂ (2Mg + O₂ → 2MgO). Tính thể tích O₂ cần dùng ở đktc.",
+  "answer": "1,12 lít",
+  "explanation": "n(Mg) = 0,1 mol → n(O₂) = 0,05 mol → V = 0,05 × 22,4 = 1,12 lít."
+ },
+ {
+  "id": "HH-L4-06",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "Trong bảng tuần hoàn, tính kim loại của nguyên tố tăng dần theo chiều nào?",
+  "options": {
+   "A": "Không đổi theo chiều nào",
+   "B": "Theo đường chéo",
+   "C": "Từ trái sang phải và từ dưới lên",
+   "D": "Từ phải sang trái và từ trên xuống dưới"
+  },
+  "answer": "D",
+  "explanation": "Càng sang trái, càng xuống dưới, nguyên tố dễ nhường electron hơn nên tính kim loại mạnh hơn."
+ },
+ {
+  "id": "HH-L4-07",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "truefalse",
+  "question": "Este tạo thành từ phản ứng giữa ancol và axit cacboxylic thường có mùi thơm của hoa quả.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Este được dùng làm hương liệu thực phẩm nhờ mùi thơm đặc trưng (phản ứng este hóa)."
+ },
+ {
+  "id": "HH-L4-08",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "Muốn nhận biệt CH₄ và C₂H₄, dùng thuốc thử nào?",
+  "options": {
+   "A": "Nước cất",
+   "B": "Quỳ tím",
+   "C": "Nước bromine: C₂H₄ làm mất màu, CH₄ không",
+   "D": "Phenolphthalein"
+  },
+  "answer": "C",
+  "explanation": "C₂H₄ có liên kết đôi cộng hợp bromine làm mất màu; CH₄ bão hòa không phản ứng."
+ },
+ {
+  "id": "HH-L4-09",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "short",
+  "question": "Cho 6,5 gam Zn (M = 65) tác dụng vừa đủ với dung dịch HCl dư (Zn + 2HCl → ZnCl₂ + H₂). Tính số mol khí H₂ sinh ra.",
+  "answer": "0,1 mol",
+  "explanation": "n(Zn) = 6,5/65 = 0,1 mol → n(H₂) = 0,1 mol (tỉ lệ 1 : 1)."
+ },
+ {
+  "id": "HH-L4-10",
+  "topic": "hoahoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "Phát biểu nào đúng về chất điện li?",
+  "options": {
+   "A": "Dung dịch NaCl dẫn điện vì các ion di chuyển được",
+   "B": "Nước tinh khiết dẫn điện rất tốt",
+   "C": "Chất điện li luôn là kim loại",
+   "D": "Dung dịch đường dẫn điện tốt"
+  },
+  "answer": "A",
+  "explanation": "Chất điện li phân ly thành ion; ion di chuyển theo điện trường nên dung dịch dẫn điện."
+ },
+ {
+  "id": "KP-L1-01",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "mcq",
+  "question": "Thị trường là gì?",
+  "options": {
+   "A": "Chỉ là siêu thị lớn",
+   "B": "Ngân hàng trung ương",
+   "C": "Cơ quan nhà nước quản lý giá",
+   "D": "Nơi gặp gỡ, giao dịch giữa người mua và người bán"
+  },
+  "answer": "D",
+  "explanation": "Thị trường là tổng thể quan hệ cung – cầu, mua – bán; hình thức có thể là chợ, sàn điện tử…"
+ },
+ {
+  "id": "KP-L1-02",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "mcq",
+  "question": "Khi nào giá cả một mặt hàng thường tăng lên?",
+  "options": {
+   "A": "Khi không có giao dịch",
+   "B": "Khi cung lớn hơn cầu",
+   "C": "Khi cung bằng cầu",
+   "D": "Khi cầu lớn hơn cung"
+  },
+  "answer": "D",
+  "explanation": "Hàng khan hiếm so với nhu cầu khiến người mua sẵn sàng trả giá cao hơn."
+ },
+ {
+  "id": "KP-L1-03",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "mcq",
+  "question": "Nộp thuế là quyền hay nghĩa vụ của công dân?",
+  "options": {
+   "A": "Việc tự nguyện",
+   "B": "Nghĩa vụ",
+   "C": "Quyền tự do",
+   "D": "Chỉ việc của doanh nghiệp"
+  },
+  "answer": "B",
+  "explanation": "Hiến pháp quy định nộp thuế theo luật định là nghĩa vụ của mọi công dân, tổ chức."
+ },
+ {
+  "id": "KP-L1-04",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "truefalse",
+  "question": "Tiền là phương tiện trao đổi được mọi người trong xã hội chấp nhận.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Tiền có các chức năng: phương tiện trao đổi, thước đo giá trị, phương tiện cất trữ và thanh toán."
+ },
+ {
+  "id": "KP-L1-05",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "mcq",
+  "question": "Công dân Việt Nam từ đủ bao nhiêu tuổi có quyền bầu cử?",
+  "options": {
+   "A": "16 tuổi",
+   "B": "18 tuổi",
+   "C": "20 tuổi",
+   "D": "21 tuổi"
+  },
+  "answer": "B",
+  "explanation": "Hiến pháp 2013 (Điều 27): từ 18 tuổi có quyền bầu cử, từ 21 tuổi có quyền ứng cử."
+ },
+ {
+  "id": "KP-L1-06",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "mcq",
+  "question": "Hiến pháp hiện hành của Việt Nam là Hiến pháp năm nào?",
+  "options": {
+   "A": "1959",
+   "B": "1980",
+   "C": "1992",
+   "D": "2013"
+  },
+  "answer": "D",
+  "explanation": "Hiến pháp 2013 được Quốc hội thông qua ngày 28/11/2013, có hiệu lực từ 1/1/2014."
+ },
+ {
+  "id": "KP-L1-07",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "short",
+  "question": "Việt Nam phát triển kinh tế thị trường định hướng gì (điền từ khóa)?",
+  "answer": "Định hướng xã hội chủ nghĩa (XHCN)",
+  "explanation": "Đó là mô hình kinh tế đã được ghi nhận trong Cương lĩnh và Hiến pháp 2013."
+ },
+ {
+  "id": "KP-L1-08",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "mcq",
+  "question": "Hợp đồng là sự thỏa thuận giữa các bên về việc gì?",
+  "options": {
+   "A": "Xin việc làm",
+   "B": "Đặt tên cho con",
+   "C": "Xác lập, thay đổi hoặc chấm dứt quyền và nghĩa vụ dân sự",
+   "D": "Mời nhau chơi thể thao"
+  },
+  "answer": "C",
+  "explanation": "Bộ luật Dân sự 2015 (Điều 385) định nghĩa hợp đồng theo hướng này."
+ },
+ {
+  "id": "KP-L1-09",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "truefalse",
+  "question": "Cạnh tranh lành mạnh thúc đẩy người sản xuất cải tiến chất lượng và hạ giá thành.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Muốn khách chọn mình, doanh nghiệp phải làm tốt hơn, rẻ hơn, sáng tạo hơn."
+ },
+ {
+  "id": "KP-L1-10",
+  "topic": "kinhphap",
+  "level": 1,
+  "type": "mcq",
+  "question": "GDP là từ viết tắt của khái niệm nào?",
+  "options": {
+   "A": "Tổng sản phẩm quốc nội",
+   "B": "Thuế gián thu",
+   "C": "Tổng dân số quốc gia",
+   "D": "Giá xăng dầu"
+  },
+  "answer": "A",
+  "explanation": "GDP là giá trị hàng hóa, dịch vụ cuối cùng sản xuất ra trong lãnh thổ một nước trong thời kỳ nhất định."
+ },
+ {
+  "id": "KP-L2-01",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "mcq",
+  "question": "Lạm phát là hiện tượng gì?",
+  "options": {
+   "A": "Giá cả giảm liên tục",
+   "B": "Tiền gửi ngân hàng tăng nhanh",
+   "C": "Thu nhập tăng đều đặn",
+   "D": "Mặt bằng giá cả tăng liên tục, đồng tiền mất giá"
+  },
+  "answer": "D",
+  "explanation": "Cùng một số tiền mua được ít hàng hơn trước — sức mua của đồng tiền giảm."
+ },
+ {
+  "id": "KP-L2-02",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "mcq",
+  "question": "Tín dụng là quan hệ như thế nào?",
+  "options": {
+   "A": "Đổi hàng lấy hàng",
+   "B": "Vay mượn có hoàn trả đúng hạn kèm lãi",
+   "C": "Nộp thuế cho nhà nước",
+   "D": "Cho không, không cần trả"
+  },
+  "answer": "B",
+  "explanation": "Tín dụng dựa trên nguyên tắc hoàn trả có thời hạn và có lãi suất."
+ },
+ {
+  "id": "KP-L2-03",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "truefalse",
+  "question": "Cổ phiếu là chứng nhận sở hữu một phần vốn góp vào doanh nghiệp.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Cổ đông là người đồng sở hữu; trái phiếu thì khác — chỉ là chứng nhận nợ."
+ },
+ {
+  "id": "KP-L2-04",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "mcq",
+  "question": "Mua phải hàng kém chất lượng, người tiêu dùng có quyền gì?",
+  "options": {
+   "A": "Bán lại cho người khác cho hết phiền",
+   "B": "Khiếu nại, yêu cầu đổi, trả hoặc sửa chữa",
+   "C": "Chỉ chịu đựng",
+   "D": "Phá hủy hàng hóa"
+  },
+  "answer": "B",
+  "explanation": "Luật Bảo vệ quyền lợi người tiêu dùng trao quyền khiếu nại, được thông tin và bồi thường hợp lý."
+ },
+ {
+  "id": "KP-L2-05",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "mcq",
+  "question": "Vì sao thuế thu nhập cá nhân chia thành nhiều bậc (lũy tiến)?",
+  "options": {
+   "A": "Người thu nhập cao đóng tỷ lệ cao hơn để bảo đảm công bằng",
+   "B": "Vì ngân sách dư dả",
+   "C": "Để gây khó dễ",
+   "D": "Ngẫu nhiên theo năm"
+  },
+  "answer": "A",
+  "explanation": "Thuế lũy tiến từng phần: càng thu nhập cao, phần vượt mỗi bậc chịu thuế suất cao hơn."
+ },
+ {
+  "id": "KP-L2-06",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "short",
+  "question": "Cơ quan nào có độc quyền phát hành tiền tệ ở Việt Nam?",
+  "answer": "Ngân hàng Nhà nước Việt Nam",
+  "explanation": "NHNN là ngân hàng trung ương, in và phát hành tiền, quản lý chính sách tiền tệ."
+ },
+ {
+  "id": "KP-L2-07",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "truefalse",
+  "question": "Bảo hiểm là cơ chế chia sẻ rủi ro: nhiều người đóng góp để bù đắp thiệt hại cho người gặp rủi ro.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Rủi ro cá nhân được trải đều trên tập thể tham gia bảo hiểm."
+ },
+ {
+  "id": "KP-L2-08",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "mcq",
+  "question": "Khi cung tăng trong khi cầu không đổi, giá cả sẽ?",
+  "options": {
+   "A": "Không đổi",
+   "B": "Giảm",
+   "C": "Tăng",
+   "D": "Tăng gấp đôi"
+  },
+  "answer": "B",
+  "explanation": "Hàng dư thừa, người bán cạnh nhau bán rẻ hơn — giá giảm."
+ },
+ {
+  "id": "KP-L2-09",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "mcq",
+  "question": "Quyền con người có đặc điểm nổi bật nào?",
+  "options": {
+   "A": "Chỉ áp dụng cho người lớn",
+   "B": "Chỉ người giàu mới có",
+   "C": "Do nhà nước tùy ý ban tặng",
+   "D": "Ai sinh ra cũng có, không thể tước bỏ vì lý do phân biệt"
+  },
+  "answer": "D",
+  "explanation": "Quyền con người là quyền tự nhiên, phổ biến; quyền công dân là phần được pháp luật từng nước cụ thể hóa."
+ },
+ {
+  "id": "KP-L2-10",
+  "topic": "kinhphap",
+  "level": 2,
+  "type": "short",
+  "question": "Viết tên đầy đủ tiếng Anh của GDP.",
+  "answer": "Gross Domestic Product",
+  "explanation": "GDP = Gross Domestic Product — tổng sản phẩm quốc nội."
+ },
+ {
+  "id": "KP-L3-01",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "mcq",
+  "question": "Vì sao khi cầu tăng đột biến trong khi cung chưa kịp tăng, giá tăng?",
+  "options": {
+   "A": "Người mua sẵn sàng trả giá cao hơn để có được hàng",
+   "B": "Nhà nước ép tăng giá",
+   "C": "Vì tiền mất giá hoàn toàn",
+   "D": "Vì người bán thích tăng giá"
+  },
+  "answer": "A",
+  "explanation": "Cung – cầu tương tác quyết định giá: thiếu hàng so với nhu cầu, giá đẩy lên cho đến khi cân bằng."
+ },
+ {
+  "id": "KP-L3-02",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Theo quy định hiện hành, người điều khiển xe máy được uống một chút rượu bia trước khi lái xe.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "A",
+  "explanation": "Luật Trật tự, an toàn giao thông đường bộ 2024 (hiệu lực 1/1/2025): người lái xe không được có nồng độ cồn trong máu hoặc hơi thở."
+ },
+ {
+  "id": "KP-L3-03",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "mcq",
+  "question": "Trong kinh doanh, doanh thu trừ đi chi phí cho ta kết quả gì?",
+  "options": {
+   "A": "Vốn điều lệ",
+   "B": "Lãi suất",
+   "C": "Thuế môn bài",
+   "D": "Lợi nhuận"
+  },
+  "answer": "D",
+  "explanation": "Nếu kết quả dương là lãi, âm là lỗ — chỉ số đầu tiên chủ doanh nghiệp nhìn vào."
+ },
+ {
+  "id": "KP-L3-04",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "short",
+  "question": "Cửa hàng nhập 100 sản phẩm, giá nhập 50.000 đồng/cái, bán hết với 70.000 đồng/cái (bỏ qua chi phí khác). Lợi nhuận là bao nhiêu?",
+  "answer": "2.000.000 đồng",
+  "explanation": "Lãi mỗi cái 20.000 đồng × 100 = 2.000.000 đồng."
+ },
+ {
+  "id": "KP-L3-05",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "mcq",
+  "question": "Khi lạm phát cao, vì sao Ngân hàng Nhà nước thường tăng lãi suất điều hành?",
+  "options": {
+   "A": "Để người dân vay tiền dễ hơn",
+   "B": "Không có mục đích gì",
+   "C": "Để giá hàng hóa tăng nhanh hơn",
+   "D": "Khuyến khích tiết kiệm, hạn chế cho vay rót quá nhiều tiền ra thị trường"
+  },
+  "answer": "D",
+  "explanation": "Lãi suất cao hút tiền vào gửi tiết kiệm, giảm dòng tiền mua bán — hạ nhiệt lạm phát."
+ },
+ {
+  "id": "KP-L3-06",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Trái phiếu là chứng nhận sở hữu một phần doanh nghiệp.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "B",
+  "explanation": "Trái phiếu là chứng nhận nợ (người mua cho doanh nghiệp vay); cổ phiếu mới là chứng nhận sở hữu."
+ },
+ {
+  "id": "KP-L3-07",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "mcq",
+  "question": "Bên vi phạm nghĩa vụ hợp đồng thường phải làm gì?",
+  "options": {
+   "A": "Chỉ xin lỗi là xong",
+   "B": "Không chịu trách nhiệm gì",
+   "C": "Bị bắt ngay lập tức",
+   "D": "Bồi thường thiệt hại theo thỏa thuận hoặc luật định"
+  },
+  "answer": "D",
+  "explanation": "Bộ luật Dân sự quy định nghĩa vụ bồi thường, phạt vi phạm tùy loại hợp đồng."
+ },
+ {
+  "id": "KP-L3-08",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "short",
+  "question": "Gửi tiết kiệm 2.000.000 đồng với lãi suất 6%/năm. Sau 1 năm nhận được bao nhiêu tiền lãi?",
+  "answer": "120.000 đồng",
+  "explanation": "2.000.000 × 6% = 120.000 đồng."
+ },
+ {
+  "id": "KP-L3-09",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "mcq",
+  "question": "'Bàn tay vô hình' của Adam Smith ám chỉ điều gì?",
+  "options": {
+   "A": "Sự may mắn của doanh nhân",
+   "B": "Nhà nước chỉ đạo từng mặt hàng",
+   "C": "Cơ chế thị trường tự điều tiết qua giá cả, cung – cầu",
+   "D": "Hệ thống thuế của nhà nước"
+  },
+  "answer": "C",
+  "explanation": "Khi mọi người theo đuổi lợi ích của mình, giá cả tự dẫn dắt nguồn lực đến nơi có nhu cầu."
+ },
+ {
+  "id": "KP-L3-10",
+  "topic": "kinhphap",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Công dân đủ 21 tuổi trở lên có quyền ứng cử vào cơ quan quyền lực nhà nước.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Hiến pháp 2013 Điều 27: bầu cử từ 18 tuổi, ứng cử từ 21 tuổi."
+ },
+ {
+  "id": "KP-L4-01",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "short",
+  "question": "Vay 10.000.000 đồng với lãi suất 8%/năm, trả cả gốc lãi sau 1 năm. Tổng số tiền phải trả?",
+  "answer": "10.800.000 đồng",
+  "explanation": "Lãi = 10.000.000 × 8% = 800.000 đồng; gốc + lãi = 10.800.000 đồng."
+ },
+ {
+  "id": "KP-L4-02",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "mcq",
+  "question": "Vì sao 'không nên bỏ hết trứng vào một giỏ' khi đầu tư?",
+  "options": {
+   "A": "Không có lý do kinh tế",
+   "B": "Vì thủ tục càng phức tạp càng an toàn",
+   "C": "Lỗ ở tài sản này có thể bù được bằng lãi ở tài sản khác",
+   "D": "Để cho người khác thấy giàu"
+  },
+  "answer": "C",
+  "explanation": "Đa dạng hóa giúp giảm rủi ro tổng thể của danh mục đầu tư."
+ },
+ {
+  "id": "KP-L4-03",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "truefalse",
+  "question": "Khi lạm phát cao, với cùng số tiền trong túi, người ta mua được nhiều hàng hơn trước.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "A",
+  "explanation": "Ngược lại: giá tăng nên sức mua giảm, mua được ít hàng hơn."
+ },
+ {
+  "id": "KP-L4-04",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "mcq",
+  "question": "Quầy trà bán 150 ly/ngày, giá bán 15.000 đồng/ly, chi phí nguyên liệu 10.000 đồng/ly. Lợi nhuận mỗi ngày là?",
+  "options": {
+   "A": "1.500.000 đồng",
+   "B": "2.250.000 đồng",
+   "C": "500.000 đồng",
+   "D": "750.000 đồng"
+  },
+  "answer": "D",
+  "explanation": "Lãi mỗi ly 5.000 đồng × 150 ly = 750.000 đồng."
+ },
+ {
+  "id": "KP-L4-05",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "mcq",
+  "question": "Vì sao nhà nước cần kiểm soát độc quyền trên thị trường?",
+  "options": {
+   "A": "Bảo vệ cạnh tranh lành mạnh, giữ giá cả hợp lý cho người tiêu dùng",
+   "B": "Để giúp công ty lớn mạnh hơn",
+   "C": "Để tăng giá cả",
+   "D": "Để giảm thu nhập dân cư"
+  },
+  "answer": "A",
+  "explanation": "Không có đối thủ, doanh nghiệp độc quyền có thể tăng giá, giảm chất lượng mà không sợ mất khách."
+ },
+ {
+  "id": "KP-L4-06",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "short",
+  "question": "Vay 5.000.000 đồng, lãi suất 12%/năm. Sau 1 năm số tiền lãi phải trả là bao nhiêu?",
+  "answer": "600.000 đồng",
+  "explanation": "5.000.000 × 12% = 600.000 đồng."
+ },
+ {
+  "id": "KP-L4-07",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "truefalse",
+  "question": "Hiến pháp 2013 quy định: Nhà nước của Nhân dân, do Nhân dân, vì Nhân dân.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Đó là Điều 2 Hiến pháp 2013 — bản chất nhà nước pháp quyền xã hội chủ nghĩa."
+ },
+ {
+  "id": "KP-L4-08",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "mcq",
+  "question": "Hành vi nào đúng về an toàn giao thông?",
+  "options": {
+   "A": "Đội lệch đầu cho mát",
+   "B": "Đường gần nhà thì không cần đội",
+   "C": "Chỉ đội khi đi xa",
+   "D": "Đội mũ bảo hiểm đạt chuẩn khi điều khiển, chở trên mô tô, xe máy"
+  },
+  "answer": "D",
+  "explanation": "Mũ bảo hiểm đạt chuẩn giúp giảm nghiêm trọng chấn thương đầu — nguyên nhân tử vong hàng đầu khi tai nạn."
+ },
+ {
+  "id": "KP-L4-09",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "short",
+  "question": "Công dân nam từ đủ bao nhiêu tuổi được gọi tham gia nghĩa vụ quân sự (độ tuổi bắt đầu)?",
+  "answer": "18 tuổi",
+  "explanation": "Công dân nam đủ 18 tuổi đến hết 25 tuổi (và một số nhóm được kéo dài) trong diện gọi nhập ngũ."
+ },
+ {
+  "id": "KP-L4-10",
+  "topic": "kinhphap",
+  "level": 4,
+  "type": "mcq",
+  "question": "Vì sao Việt Nam phát triển kinh tế thị trường nhưng vẫn cần quản lý của Nhà nước?",
+  "options": {
+   "A": "Thị trường tự phát dễ gây méo mó (độc quyền, ô nhiễm, phân hóa thu nhập), Nhà nước định hướng và điều chỉnh",
+   "B": "Để doanh nghiệp không cần cạnh tranh",
+   "C": "Vì muốn bỏ thu thuế",
+   "D": "Vì thị trường không bao giờ có lợi"
+  },
+  "answer": "A",
+  "explanation": "Nhà nước sửa 'lỗi thị trường', giữ ổn định vĩ mô và bảo đảm an sinh — đó là tinh thần kinh tế thị trường định hướng XHCN."
+ },
+ {
+  "id": "VV-L1-01",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "mcq",
+  "question": "Truyện Kiều là tác phẩm của ai?",
+  "options": {
+   "A": "Nguyễn Khuyến",
+   "B": "Nguyễn Trãi",
+   "C": "Nguyễn Du",
+   "D": "Hồ Xuân Hương"
+  },
+  "answer": "C",
+  "explanation": "Nguyễn Du (1765–1820), tên chữ Tố Như, hiệu Thanh Hiên — đại thi hào dân tộc."
+ },
+ {
+  "id": "VV-L1-02",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "mcq",
+  "question": "Ai được mệnh danh là 'Bà chúa thơ Nôm'?",
+  "options": {
+   "A": "Bà Huyện Thanh Quan",
+   "B": "Đoàn Thị Điểm",
+   "C": "Hồ Xuân Hương",
+   "D": "Xuân Quỳnh"
+  },
+  "answer": "C",
+  "explanation": "Hồ Xuân Hương dùng tiếng Việt (chữ Nôm) tài hoa, bạc tựa trong thơ."
+ },
+ {
+  "id": "VV-L1-03",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "mcq",
+  "question": "Truyện Kiều được viết theo thể thơ nào?",
+  "options": {
+   "A": "Thơ tự do",
+   "B": "Song thất lục bát",
+   "C": "Thất ngôn bát cú",
+   "D": "Lục bát"
+  },
+  "answer": "D",
+  "explanation": "Thể lục bát: câu 6 chữ nối câu 8 chữ, âm điệu thuần Việt."
+ },
+ {
+  "id": "VV-L1-04",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "mcq",
+  "question": "'Chuyện người con gái Nam Xương' là truyện của ai?",
+  "options": {
+   "A": "Ngô Tất Tố",
+   "B": "Nam Cao",
+   "C": "Nguyễn Dữ",
+   "D": "Nguyễn Du"
+  },
+  "answer": "C",
+  "explanation": "Nguyễn Dữ viết trong tập Truyền kỳ mạn lục thế kỷ XVI."
+ },
+ {
+  "id": "VV-L1-05",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "truefalse",
+  "question": "Truyện Kiều còn có tên khác là Đoạn Trường Tân Thanh.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "'Đoạn Trường Tân Thanh' là tên gọi ban đầu của bản chép tay, nghĩa là khúc than lòng đứt ruột của người kiều diễm."
+ },
+ {
+  "id": "VV-L1-06",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "mcq",
+  "question": "Nhân vật chính trong 'Chuyện người con gái Nam Xương' là ai?",
+  "options": {
+   "A": "Thúy Kiều",
+   "B": "Vũ Nương",
+   "C": "Thị Mầu",
+   "D": "Tấm"
+  },
+  "answer": "B",
+  "explanation": "Vũ Nương — người vợ trẻ đức hạnh, chịu oan khuất và gặp nạn ở bến sông."
+ },
+ {
+  "id": "VV-L1-07",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "mcq",
+  "question": "Nam Cao là tác giả của tác phẩm nào?",
+  "options": {
+   "A": "Vợ chồng A Phủ",
+   "B": "Tây Tiến",
+   "C": "Việt Bắc",
+   "D": "Lão Hạc"
+  },
+  "answer": "D",
+  "explanation": "Nam Cao còn viết Chí Phèo, Đời thừa…; 'Vợ chồng A Phủ' là của Tô Hoài."
+ },
+ {
+  "id": "VV-L1-08",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "short",
+  "question": "Truyện Kiều được viết bằng loại chữ gì?",
+  "answer": "Chữ Nôm",
+  "explanation": "Chữ Nôm là hệ chữ ghi âm tiếng Việt được xây dựng trên nền chữ Hán."
+ },
+ {
+  "id": "VV-L1-09",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "mcq",
+  "question": "Thể lục bát gồm câu 6 chữ nối với câu mấy chữ?",
+  "options": {
+   "A": "8 chữ",
+   "B": "9 chữ",
+   "C": "4 chữ",
+   "D": "7 chữ"
+  },
+  "answer": "A",
+  "explanation": "Lục bát: câu 6 chữ – câu 8 chữ, vần chân và vần lưng nối liền."
+ },
+ {
+  "id": "VV-L1-10",
+  "topic": "nguvan",
+  "level": 1,
+  "type": "truefalse",
+  "question": "'Thánh Gióng' thuộc thể loại truyền thuyết.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Truyền thuyết gắn với nhân vật, sự kiện lịch sử nhưng có yếu tố kỳ ảo như ngựa sắt, roi tre hóa roi sắt."
+ },
+ {
+  "id": "VV-L2-01",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "mcq",
+  "question": "'Chí Phèo' (Nam Cao) kết thúc với tiếng gào của Chí và hình ảnh nhân vật nào?",
+  "options": {
+   "A": "Bá Kiến",
+   "B": "Lão Hạc",
+   "C": "Thị Nở",
+   "D": "Ông Giáo"
+  },
+  "answer": "C",
+  "explanation": "Chí hè 'Tao muốn làm người lương thiện…' — tiếng gào của người cùng khổ khao khát lương thiện."
+ },
+ {
+  "id": "VV-L2-02",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "mcq",
+  "question": "'Vợ nhặt' của Kim Lân lấy bối cảnh nạn đói nào?",
+  "options": {
+   "A": "Mất mùa năm 1930",
+   "B": "Lũ lụt 1999",
+   "C": "Nạn đói năm 1945",
+   "D": "Chiến tranh 1972"
+  },
+  "answer": "C",
+  "explanation": "Nạn đói cuối năm Ất Dậu 1945 làm hơn 2 triệu người chết — nền của câu chuyện tình người."
+ },
+ {
+  "id": "VV-L2-03",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "mcq",
+  "question": "Ai là tác giả bài thơ 'Tây Tiến'?",
+  "options": {
+   "A": "Quang Dũng",
+   "B": "Nguyễn Đình Thi",
+   "C": "Chính Hữu",
+   "D": "Tố Hữu"
+  },
+  "answer": "A",
+  "explanation": "Quang Dũng viết 'Tây Tiến' năm 1948 tại Phù Lưu Chanh, nhớ về đơn vị và núi rừng Tây Bắc."
+ },
+ {
+  "id": "VV-L2-04",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "mcq",
+  "question": "'Bình Ngô đại cáo' được đánh giá là gì trong văn học trung đại?",
+  "options": {
+   "A": "Một bài văn tế",
+   "B": "Truyện kể tiếu lâm",
+   "C": "Bản tuyên ngôn độc lập của thế kỷ XV",
+   "D": "Thơ trữ tình cảnh vật"
+  },
+  "answer": "C",
+  "explanation": "Nguyễn Trãi viết sau thắng lợi chống quân Minh (1427), khẳng định độc lập và chính nghĩa dân tộc."
+ },
+ {
+  "id": "VV-L2-05",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "truefalse",
+  "question": "'Nam quốc sơn hà' được xem là bản tuyên ngôn độc lập đầu tiên của dân tộc ta.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Bài thơ (tương truyền của Lý Thường Kiệt) khẳng định chủ quyền đất nước từ thế kỷ XI."
+ },
+ {
+  "id": "VV-L2-06",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "mcq",
+  "question": "Trong 'Trao duyên', Thúy Kiều phải nhường duyên cho em vì lý do gì?",
+  "options": {
+   "A": "Thúy Vân đòi giành quyền",
+   "B": "Kiều đã hết yêu Kim Trọng",
+   "C": "Kim Trọng đổi tình",
+   "D": "Biến cố gia đình, Kiều phải bán mình chuộc cha"
+  },
+  "answer": "B",
+  "explanation": "Kiều bị vây giữa tình thương cha và tình duyên — nỗi đau 'đứt ruột' của người con gái."
+ },
+ {
+  "id": "VV-L2-07",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "mcq",
+  "question": "'Mùa xuân nho nhỏ' là thơ của ai?",
+  "options": {
+   "A": "Xuân Diệu",
+   "B": "Xuân Quỳnh",
+   "C": "Thanh Hải",
+   "D": "Huy Cận"
+  },
+  "answer": "C",
+  "explanation": "Thanh Hải viết khi bệnh nặng nhưng vẫn 'nhớ về những ngày xuân' của đất nước."
+ },
+ {
+  "id": "VV-L2-08",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "short",
+  "question": "Bài thơ 'Sóng' của nhà thơ nữ nào?",
+  "answer": "Xuân Quỳnh",
+  "explanation": "Xuân Quỳnh — nhà thơ nữ tiêu biểu, 'Sóng' nói về tình yêu và khát vọng nữ tính."
+ },
+ {
+  "id": "VV-L2-09",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "mcq",
+  "question": "Điệp ngữ là biện pháp tu từ như thế nào?",
+  "options": {
+   "A": "Nhân hóa sự vật thành người",
+   "B": "Phóng đại quy mô sự vật",
+   "C": "Gọi sự vật bằng tên sự vật khác gần gũi",
+   "D": "Lặp lại từ ngữ, cụm từ để nhấn mạnh, tạo nhạc điệu"
+  },
+  "answer": "D",
+  "explanation": "Điệp ngữ tạo âm hưởng và cảm xúc dồn dập, ví dụ 'Sóng gợn tràng giang buồn điệp điệp'."
+ },
+ {
+  "id": "VV-L2-10",
+  "topic": "nguvan",
+  "level": 2,
+  "type": "truefalse",
+  "question": "Hoán dụ là gọi tên sự vật bằng tên của một sự vật khác có quan hệ gần gũi với nó.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Ví dụ 'áo nâu' chỉ người nông dân — quan hệ giữa cái mặc và người mặc."
+ },
+ {
+  "id": "VV-L3-01",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "mcq",
+  "question": "Trong 'Lão Hạc', vì sao ông Giáo phải bán con chó vàng?",
+  "options": {
+   "A": "Con trai lão bắt bán",
+   "B": "Con chó bị bệnh nặng",
+   "C": "Lão Hạc nhờ bán để dành tiền lo ma chay cho mình",
+   "D": "Con chó cắn người hàng xóm"
+  },
+  "answer": "C",
+  "explanation": "Lão không muốn ăn vào phần đất của con nên nhờ ông Giáo bán chó — tình phụ tử thấm thía."
+ },
+ {
+  "id": "VV-L3-02",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "short",
+  "question": "Truyện Kiều có tất cả bao nhiêu câu thơ lục bát (số chính xác)?",
+  "answer": "3254 câu",
+  "explanation": "Bản Truyện Kiều thông dụng có 3254 câu lục bát."
+ },
+ {
+  "id": "VV-L3-03",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "mcq",
+  "question": "Hình ảnh 'chiếc thuyền ngoài xa' trong truyện của Nguyễn Minh Châu mang ý nghĩa gì?",
+  "options": {
+   "A": "Bề ngoài bình yên có thể che giấu những bất công, đau thương bên trong",
+   "B": "Chỉ là phong cảnh biển đẹp",
+   "C": "Biểu tượng của chiến thắng",
+   "D": "Niềm vui của nghề cá"
+  },
+  "answer": "A",
+  "explanation": "Tấm ảnh thuyền giúp Phùng 'phát hiện' sự thật: cần thấy được bản chất ẩn sau vẻ ngoài."
+ },
+ {
+  "id": "VV-L3-04",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Chi tiết Gióng vứt roi sắt gãy rồi bứt cây tre bên đường thể hiện sự chuẩn bị chu đáo, kỹ lưỡng của làng Phù Đổng.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "B",
+  "explanation": "Chi tiết đó thể hiện tình thế cấp bách và sức mạnh phi thường của Gióng — yếu tố hoang đường của truyền thuyết, không phải sự chuẩn bị kỹ lưỡng."
+ },
+ {
+  "id": "VV-L3-05",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "mcq",
+  "question": "Trong 'Chuyện người con gái Nam Xương', vì sao Vũ Nương phải bỏ mình ở bến sông?",
+  "options": {
+   "A": "Bị bệnh nặng không chữa được",
+   "B": "Muốn theo cha mẹ",
+   "C": "Bị chồng nghi oan trong thời gian anh đi lính vắng nhà",
+   "D": "Bị họ hàng ruồng bỏ"
+  },
+  "answer": "C",
+  "explanation": "Lời gièm pha của người hàng xóm khiến Trương Sinh nghi vợ; Vũ Nương oan khuất, trầm mình xuống sông để giữ trọn tiết hạnh."
+ },
+ {
+  "id": "VV-L3-06",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "short",
+  "question": "Nam Cao có tên khai sinh là gì (họ và tên)?",
+  "answer": "Trần Hữu Tri",
+  "explanation": "Nam Cao (1915–1951) tên khai sinh Trần Hữu Tri, quê Hà Nam."
+ },
+ {
+  "id": "VV-L3-07",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "mcq",
+  "question": "Trong 'Chiếc thuyền ngoài xa', vì sao nghệ sĩ Phùng chụp tấm ảnh con thuyền?",
+  "options": {
+   "A": "Để lấy giải thưởng ảnh đẹp",
+   "B": "Anh được thuyền trưởng mời chụp",
+   "C": "Cảnh tượng bình yên ấy làm anh xao xuyến, để rồi đối chiếu với sự thật đời thuyền chài",
+   "D": "Vì thuyền có màu sắc lạ"
+  },
+  "answer": "C",
+  "explanation": "Bức ảnh là 'điểm tựa' của cái đẹp để Phùng nhận ra sự thật hai tầng của cuộc sống."
+ },
+ {
+  "id": "VV-L3-08",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Thơ của Hồ Xuân Hương chủ yếu viết bằng chữ Hán.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "B",
+  "explanation": "Hồ Xuân Hương viết bằng chữ Nôm — tiếng nói dân tộc, nhờ đó thơ bà đến gần đời thường."
+ },
+ {
+  "id": "VV-L3-09",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "mcq",
+  "question": "Mở bài trực tiếp khác mở bài gián tiếp ở điểm nào?",
+  "options": {
+   "A": "Dùng câu ca dao, tục ngữ dẫn dắt",
+   "B": "Luôn dài hơn",
+   "C": "Đi thẳng vào vấn đề, nêu ngay luận đề cần bàn",
+   "D": "Không cần nêu luận điểm"
+  },
+  "answer": "C",
+  "explanation": "Mở bài trực tiếp chốt nhanh trọng tâm, phù hợp văn nghị luận chặt chẽ."
+ },
+ {
+  "id": "VV-L3-10",
+  "topic": "nguvan",
+  "level": 3,
+  "type": "short",
+  "question": "Bài thơ 'Đất nước' in trong SGK Văn 12 là của nhà thơ nào?",
+  "answer": "Nguyễn Đình Thi",
+  "explanation": "'Đất nước' của Nguyễn Đình Thi viết về đất nước từ góc nhìn hiện đại, tình yêu và trách nhiệm."
+ },
+ {
+  "id": "VV-L4-01",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "mcq",
+  "question": "Đề thi tốt nghiệp THPT yêu cầu nghị luận văn học bao nhiêu chữ?",
+  "options": {
+   "A": "1000 chữ",
+   "B": "100 chữ",
+   "C": "200 chữ",
+   "D": "600 chữ"
+  },
+  "answer": "C",
+  "explanation": "Nghị luận văn học 200 chữ; nghị luận xã hội 600 chữ."
+ },
+ {
+  "id": "VV-L4-02",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "short",
+  "question": "Nguyễn Trãi ở ẩn tại Côn Sơn và để lại tập thơ nào viết bằng chữ Nôm?",
+  "answer": "Quốc âm thi tập",
+  "explanation": "'Quốc âm thi tập' là tập thơ chữ Nôm sớm nhất còn lại, ca ngợi cảnh và tình Côn Sơn."
+ },
+ {
+  "id": "VV-L4-03",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "mcq",
+  "question": "Trong đoạn trích 'Trao duyên', việc Kiều nhường duyên cho Vân chủ yếu thể hiện điều gì?",
+  "options": {
+   "A": "Lòng ham muốn quyền lợi",
+   "B": "Sự đố kỵ giữa chị em",
+   "C": "Sự bất lực trước phận sự nhưng vẫn trọn tình chị em",
+   "D": "Tính vô cảm, dửng dưng"
+  },
+  "answer": "C",
+  "explanation": "Câu 'Cậy em, em có lời này' dịu dàng mà tuyệt vọng: Kiều gửi gắm trọn tình nghĩa và lời trăn trối cho em gái."
+ },
+ {
+  "id": "VV-L4-04",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "truefalse",
+  "question": "Nghị luận xã hội 600 chữ thường yêu cầu bàn về một tư tưởng, đạo lý hoặc hiện tượng đời sống.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Dạng này cần quan điểm rõ, dẫn chứng thực tiễn, thao tác phân tích — đánh giá và bài học hành động."
+ },
+ {
+  "id": "VV-L4-05",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "mcq",
+  "question": "Bút pháp hoang đường trong truyện truyền kỳ có tác dụng gì?",
+  "options": {
+   "A": "Tăng sức hấp dẫn và tô đậm sự thắng lợi của cái thiện",
+   "B": "Chỉ để giải trí trẻ em",
+   "C": "Để ghi lại đúng sự kiện lịch sử",
+   "D": "Làm câu chuyện khó hiểu hơn"
+  },
+  "answer": "A",
+  "explanation": "Yếu tố kỳ lạ (hồn Vũ Nương về chầu, cõi âm trong sáng) giúp khẳng định lẽ phải và niềm tin nhân gian."
+ },
+ {
+  "id": "VV-L4-06",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "short",
+  "question": "Ai là tác giả 'Chiếc thuyền ngoài xa'?",
+  "answer": "Nguyễn Minh Châu",
+  "explanation": "Nguyễn Minh Châu — nhà văn 'tiên phong' của văn học đổi mới, truyện in trong tập Bến quê."
+ },
+ {
+  "id": "VV-L4-07",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "mcq",
+  "question": "'Thu điếu' của Nguyễn Khuyến vẽ nên cảnh thu như thế nào?",
+  "options": {
+   "A": "Thanh đạm, tĩnh lặng, trong trẻo của làng quê đồng bằng Bắc Bộ",
+   "B": "Hung dữ, cuồng nộ của bão giông",
+   "C": "Náo nhiệt, sầm uất chợ quê",
+   "D": "Rực rỡ sắc màu đô thị"
+  },
+  "answer": "A",
+  "explanation": "Ao thu, làn nước xanh ngắt, cá đâu đớp động dưới chân bèo — bức tranh thu thanh sơ, tâm hồn dân tộc."
+ },
+ {
+  "id": "VV-L4-08",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "truefalse",
+  "question": "Thể thơ thất ngôn bát cú Đường luật có 8 câu, mỗi câu 7 chữ.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Kèm niêm luật, đối chỉnh và vần ở các câu 2, 4, 6, 8."
+ },
+ {
+  "id": "VV-L4-09",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "mcq",
+  "question": "Đoạn kết bài của bài nghị luận văn học tốt thường làm gì?",
+  "options": {
+   "A": "Khẳng định lại vấn đề và khái quát, mở rộng giá trị tác phẩm",
+   "B": "Đặt câu hỏi ngược lại người đọc",
+   "C": "Kể thêm một chi tiết mới",
+   "D": "Trích dẫn thêm một đoạn khác"
+  },
+  "answer": "A",
+  "explanation": "Kết bài chốt luận điểm, nâng tầm cảm nhận bằng liên hệ giá trị hiện tại."
+ },
+ {
+  "id": "VV-L4-10",
+  "topic": "nguvan",
+  "level": 4,
+  "type": "short",
+  "question": "'Nam quốc sơn hà' tương truyền là thơ của ai?",
+  "answer": "Lý Thường Kiệt",
+  "explanation": "Tương truyền Lý Thường Kiệt sáng tác để khích quân chống quân Tống (1077)."
+ },
+ {
+  "id": "TH-L1-01",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "1 byte bằng bao nhiêu bit?",
+  "options": {
+   "A": "8 bit",
+   "B": "16 bit",
+   "C": "1024 bit",
+   "D": "4 bit"
+  },
+  "answer": "A",
+  "explanation": "1 byte = 8 bit; 1 KB = 1024 byte."
+ },
+ {
+  "id": "TH-L1-02",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Bộ phận nào là 'bộ não' xử lý trung tâm của máy tính?",
+  "options": {
+   "A": "Máy in",
+   "B": "RAM",
+   "C": "Ổ cứng HDD",
+   "D": "CPU"
+  },
+  "answer": "D",
+  "explanation": "CPU (Central Processing Unit) thực hiện các phép tính và điều khiển máy."
+ },
+ {
+  "id": "TH-L1-03",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Tệp nào dưới đây là tệp bảng tính?",
+  "options": {
+   "A": "code.py",
+   "B": "nhac.mp3",
+   "C": "baicao.docx",
+   "D": "diemso.xlsx"
+  },
+  "answer": "D",
+  "explanation": ".xlsx là tệp của Excel; .docx là văn bản, .py là mã Python."
+ },
+ {
+  "id": "TH-L1-04",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "truefalse",
+  "question": "RAM là bộ nhớ tạm thời, dữ liệu bị mất khi tắt máy.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "RAM (bộ nhớ truy cập ngẫu nhiên) chỉ giữ dữ liệu khi có điện; dữ liệu lâu dài lưu trên ổ cứng."
+ },
+ {
+  "id": "TH-L1-05",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Hàm nào trong Excel dùng để tính tổng?",
+  "options": {
+   "A": "COUNT",
+   "B": "SUM",
+   "C": "AVERAGE",
+   "D": "MAX"
+  },
+  "answer": "B",
+  "explanation": "SUM cộng các giá trị; AVERAGE tính trung bình; COUNT đếm ô có số."
+ },
+ {
+  "id": "TH-L1-06",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Hệ thống DNS có nhiệm vụ gì?",
+  "options": {
+   "A": "Quét virus",
+   "B": "Mã hóa dữ liệu",
+   "C": "Phân giải tên miền thành địa chỉ IP",
+   "D": "Nén tệp tin"
+  },
+  "answer": "C",
+  "explanation": "Như 'danh bạ' của Internet: chuyển google.com thành địa chỉ IP máy chủ."
+ },
+ {
+  "id": "TH-L1-07",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "Trong Python, câu lệnh nào in dữ liệu ra màn hình?",
+  "options": {
+   "A": "write()",
+   "B": "echo",
+   "C": "printf()",
+   "D": "print()"
+  },
+  "answer": "D",
+  "explanation": "Trong Python dùng print(); echo/printf là của ngôn ngữ khác."
+ },
+ {
+  "id": "TH-L1-08",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "short",
+  "question": "Địa chỉ IPv4 (ví dụ 192.168.1.1) gồm bao nhiêu nhóm số (octet) 8 bit?",
+  "answer": "4 nhóm (octet)",
+  "explanation": "IPv4 gồm 4 octet, mỗi octet 8 bit, tổng 32 bit."
+ },
+ {
+  "id": "TH-L1-09",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "mcq",
+  "question": "HTTPS an toàn hơn HTTP ở điểm nào?",
+  "options": {
+   "A": "Trang web mở nhanh hơn",
+   "B": "Dữ liệu truyền bị mã hóa",
+   "C": "Không cần Internet",
+   "D": "Miễn phí hoàn toàn"
+  },
+  "answer": "B",
+  "explanation": "HTTPS mã hóa dữ liệu giữa trình duyệt và máy chủ, chống nghe lén, giả mạo."
+ },
+ {
+  "id": "TH-L1-10",
+  "topic": "tinhoc",
+  "level": 1,
+  "type": "truefalse",
+  "question": "Mật khẩu mạnh nên dùng chính ngày sinh của mình để dễ nhớ.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "A",
+  "explanation": "Ngày sinh dễ bị đoán; mật khẩu mạnh cần đủ dài, hỗn hợp chữ, số, ký tự và không chia sẻ."
+ },
+ {
+  "id": "TH-L2-01",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Trong Python, range(1, 5) sinh ra dãy số nào?",
+  "options": {
+   "A": "0, 1, 2, 3, 4",
+   "B": "1, 2, 3, 4",
+   "C": "1, 2, 3, 4, 5",
+   "D": "1 đến 5 bước 2"
+  },
+  "answer": "B",
+  "explanation": "Giới hạn cuối không được lấy nên range(1,5) cho 1, 2, 3, 4."
+ },
+ {
+  "id": "TH-L2-02",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "len(\"Python\") cho kết quả bao nhiêu?",
+  "options": {
+   "A": "7",
+   "B": "8",
+   "C": "5",
+   "D": "6"
+  },
+  "answer": "D",
+  "explanation": "Chuỗi 'Python' có 6 ký tự."
+ },
+ {
+  "id": "TH-L2-03",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Địa chỉ tuyệt đối của một ô trong Excel được viết như thế nào?",
+  "options": {
+   "A": "A1",
+   "B": "#A1",
+   "C": "$A$1",
+   "D": "A$"
+  },
+  "answer": "C",
+  "explanation": "Dấu $ cố định cột và hàng nên khi sao chép công thức, địa chỉ không đổi."
+ },
+ {
+  "id": "TH-L2-04",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "truefalse",
+  "question": "Trong Python, biểu thức \"3\" + \"4\" cho kết quả là chuỗi \"34\".",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Hai chuỗi cộng nhau là phép nối chuỗi, không phải phép cộng số."
+ },
+ {
+  "id": "TH-L2-05",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Phần mềm nào dùng để quản lý cơ sở dữ liệu quan hệ?",
+  "options": {
+   "A": "Audacity",
+   "B": "MySQL",
+   "C": "Premiere Pro",
+   "D": "Photoshop"
+  },
+  "answer": "B",
+  "explanation": "MySQL là hệ quản trị CSDL; các phần mềm còn lại thuộc đồ họa, dựng phim, âm thanh."
+ },
+ {
+  "id": "TH-L2-06",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Sau lệnh x = 5/2 trong Python 3, x có kiểu dữ liệu gì?",
+  "options": {
+   "A": "bool",
+   "B": "float",
+   "C": "str",
+   "D": "int"
+  },
+  "answer": "B",
+  "explanation": "Phép chia / luôn trả về số thực nên x = 2.5 kiểu float."
+ },
+ {
+  "id": "TH-L2-07",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "short",
+  "question": "Trong Excel, hàm nào đếm số ô thỏa mãn một điều kiện (viết tên hàm)?",
+  "answer": "COUNTIF",
+  "explanation": "COUNTIF đếm theo điều kiện; SUMIF tính tổng theo điều kiện."
+ },
+ {
+  "id": "TH-L2-08",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Hành vi nào an toàn khi dùng Internet?",
+  "options": {
+   "A": "Tắt phần mềm diệt virus cho máy nhẹ",
+   "B": "Kiểm tra đường link và không cung cấp mã OTP cho ai",
+   "C": "Dùng một mật khẩu cho mọi tài khoản",
+   "D": "Bấm ngay link lạ trong tin nhắn SMS"
+  },
+  "answer": "B",
+  "explanation": "Mã OTP là chốt chặn cuối cùng — không đưa cho bất kỳ ai, kể cả người tự xưng là nhân viên ngân hàng."
+ },
+ {
+  "id": "TH-L2-09",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "truefalse",
+  "question": "Ảnh định dạng .jpg là ảnh nén có mất dữ liệu.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "JPG nén có mất dữ liệu để giảm dung lượng; PNG nén không mất dữ liệu."
+ },
+ {
+  "id": "TH-L2-10",
+  "topic": "tinhoc",
+  "level": 2,
+  "type": "mcq",
+  "question": "Đoạn lệnh: if 5 > 3: print(\"A\") else: print(\"B\") — màn hình in ra gì?",
+  "options": {
+   "A": "B",
+   "B": "A",
+   "C": "Không in gì",
+   "D": "Báo lỗi"
+  },
+  "answer": "B",
+  "explanation": "Điều kiện 5 > 3 đúng nên nhánh if chạy, in chữ A."
+ },
+ {
+  "id": "TH-L3-01",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "short",
+  "question": "Cho x = 7; rồi lần lượt chạy x += 3 và x *= 2. Giá trị cuối của x là bao nhiêu?",
+  "answer": "20",
+  "explanation": "7 + 3 = 10; 10 × 2 = 20."
+ },
+ {
+  "id": "TH-L3-02",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "Cho a = [10, 20, 30]. a[1] có giá trị bao nhiêu?",
+  "options": {
+   "A": "30",
+   "B": "20",
+   "C": "10",
+   "D": "Báo lỗi"
+  },
+  "answer": "B",
+  "explanation": "Phần tử trong danh sách đánh số từ 0 nên a[1] là số 20."
+ },
+ {
+  "id": "TH-L3-03",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Thuật toán là dãy hữu hạn các thao tác được xác định rõ để giải một bài toán.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Thuật toán cần rõ ràng, hữu hạn, cho kết quả đúng sau số bước xác định."
+ },
+ {
+  "id": "TH-L3-04",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "s = 0; for i in range(1, 11): s += i. Giá trị s là bao nhiêu?",
+  "options": {
+   "A": "50",
+   "B": "55",
+   "C": "110",
+   "D": "45"
+  },
+  "answer": "B",
+  "explanation": "Tổng 1 + 2 + … + 10 = 55."
+ },
+ {
+  "id": "TH-L3-05",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "short",
+  "question": "Biểu thức logic not (True and False) cho kết quả gì?",
+  "answer": "True",
+  "explanation": "True and False = False; not False = True."
+ },
+ {
+  "id": "TH-L3-06",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "Định dạng nén nào KHÔNG làm mất dữ liệu gốc?",
+  "options": {
+   "A": ".jpg",
+   "B": ".mp3",
+   "C": ".mp4",
+   "D": ".zip"
+  },
+  "answer": "D",
+  "explanation": "ZIP là nén không mất dữ liệu, giải nén xong giữ nguyên bản gốc."
+ },
+ {
+  "id": "TH-L3-07",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "Câu lệnh SQL nào dùng để lấy dữ liệu từ bảng?",
+  "options": {
+   "A": "FIND … AT …",
+   "B": "GET … IN …",
+   "C": "MAKE … TO …",
+   "D": "SELECT … FROM …"
+  },
+  "answer": "D",
+  "explanation": "SELECT cột FROM bảng [WHERE điều kiện] là cấu trúc truy vấn cơ bản."
+ },
+ {
+  "id": "TH-L3-08",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Địa chỉ 192.168.1.100 là địa chỉ IPv4.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Có 4 nhóm số cách nhau bằng dấu chấm nên là IPv4; IPv6 viết bằng nhóm hexa và dấu hai chấm."
+ },
+ {
+  "id": "TH-L3-09",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "short",
+  "question": "print(2 ** 3) trong Python in ra số nào?",
+  "answer": "8",
+  "explanation": "** là phép lũy thừa: 2³ = 8."
+ },
+ {
+  "id": "TH-L3-10",
+  "topic": "tinhoc",
+  "level": 3,
+  "type": "mcq",
+  "question": "Vì sao cần cập nhật hệ điều hành thường xuyên?",
+  "options": {
+   "A": "Chỉ để thay đổi hình nền",
+   "B": "Để máy chạy chậm và ổn định",
+   "C": "Để vá các lỗ hổng bảo mật vừa phát hiện",
+   "D": "Để máy tiêu tốn pin hơn"
+  },
+  "answer": "C",
+  "explanation": "Các bản cập nhật quan trọng nhất thường vá lỗ hổng mà kẻ xấu có thể khai thác."
+ },
+ {
+  "id": "TH-L4-01",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "short",
+  "question": "s = 0; for i in range(3): s += i*2. Sau vòng lặp, s bằng bao nhiêu?",
+  "answer": "6",
+  "explanation": "i lần lượt là 0, 1, 2 nên s = 0 + 2 + 4 = 6."
+ },
+ {
+  "id": "TH-L4-02",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "\"3\" + \"4\" + \"5\" trong Python cho kết quả gì?",
+  "options": {
+   "A": "Chuỗi \"345\"",
+   "B": "Báo lỗi kiểu dữ liệu",
+   "C": "Chuỗi \"12\"",
+   "D": "Số 12"
+  },
+  "answer": "A",
+  "explanation": "Toàn bộ là chuỗi nên phép + nối tiếp nhau thành \"345\"."
+ },
+ {
+  "id": "TH-L4-03",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "truefalse",
+  "question": "while True: tạo vòng lặp vô hạn nếu trong thân vòng lặp không có lệnh break.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Điều kiện True luôn đúng; chỉ có break (hoặc lỗi chương trình) mới dừng vòng lặp."
+ },
+ {
+  "id": "TH-L4-04",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "Hàm IF(A1>=5, \"Đạt\", \"Chưa đạt\") với A1 = 7 trả về gì?",
+  "options": {
+   "A": "Báo lỗi",
+   "B": "7",
+   "C": "Đạt",
+   "D": "Chưa đạt"
+  },
+  "answer": "C",
+  "explanation": "7 ≥ 5 là đúng nên trả về giá trị thứ hai: \"Đạt\"."
+ },
+ {
+  "id": "TH-L4-05",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "short",
+  "question": "list(\"abc\") tạo ra danh sách gồm mấy phần tử?",
+  "answer": "3 phần tử",
+  "explanation": "Mỗi ký tự thành một phần tử: ['a', 'b', 'c']."
+ },
+ {
+  "id": "TH-L4-06",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "Ứng dụng nào là ví dụ điển hình của trí tuệ nhân tạo (TTNT)?",
+  "options": {
+   "A": "Máy in văn bản",
+   "B": "Đèn nhấp nháy theo hẹn giờ",
+   "C": "Máy tính bỏ túi bốn phép tính",
+   "D": "Chatbot trò chuyện và trả lời tự động"
+  },
+  "answer": "D",
+  "explanation": "TTNT mô phỏng năng lực nhận thức: hiểu ngôn ngữ, nhận diện ảnh, học từ dữ liệu…"
+ },
+ {
+  "id": "TH-L4-07",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "truefalse",
+  "question": "Trong Excel, =SUMIF(A1:A10, \">50\") cộng các giá trị trong dải lớn hơn 50.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "SUMIF cộng có điều kiện; điều kiện \">50\" chỉ chọn ô có số lớn hơn 50."
+ },
+ {
+  "id": "TH-L4-08",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "short",
+  "question": "x = 10; while x > 7: x -= 1. Khi vòng lặp dừng, x bằng bao nhiêu?",
+  "answer": "7",
+  "explanation": "x giảm dần 10 → 9 → 8 → 7; khi x = 7 thì điều kiện 7 > 7 sai nên dừng."
+ },
+ {
+  "id": "TH-L4-09",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "Phát hiện tài khoản bị đăng nhập lạ, việc cần làm đầu tiên là?",
+  "options": {
+   "A": "Đổi mật khẩu ngay từ thiết bị an toàn và bật xác thực hai lớp",
+   "B": "Xóa ứng dụng và thôi quan tâm",
+   "C": "Chờ vài ngày xem sao",
+   "D": "Gửi mật khẩu cũ cho bạn cùng xử lý"
+  },
+  "answer": "A",
+  "explanation": "Đổi mật khẩu nhanh + xác thực hai lớp khóa đường vào của kẻ xấu; nên báo cho nền tảng."
+ },
+ {
+  "id": "TH-L4-10",
+  "topic": "tinhoc",
+  "level": 4,
+  "type": "mcq",
+  "question": "Câu lệnh nào sắp xếp danh sách a tăng dần trong Python?",
+  "options": {
+   "A": "a.sort()",
+   "B": "len(a)",
+   "C": "a.append(1)",
+   "D": "print(a)"
+  },
+  "answer": "A",
+  "explanation": "a.sort() sắp xếp tại chỗ; a.append(1) thêm phần tử; len(a) đếm độ dài."
+ },
+ {
+  "id": "VN-L1-01",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "mcq",
+  "question": "Thủ đô của Việt Nam là thành phố nào?",
+  "options": {
+   "A": "Đà Nẵng",
+   "B": "Huế",
+   "C": "TP. Hồ Chí Minh",
+   "D": "Hà Nội"
+  },
+  "answer": "D",
+  "explanation": "Hà Nội là thủ đô; năm 1010 vua Lý Thái Tổ dời đô ra thành Đại La và đặt tên Thăng Long."
+ },
+ {
+  "id": "VN-L1-02",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "mcq",
+  "question": "Quần thể danh thắng Hạ Long nằm ở tỉnh nào?",
+  "options": {
+   "A": "Hải Phòng",
+   "B": "Thanh Hóa",
+   "C": "Khánh Hòa",
+   "D": "Quảng Ninh"
+  },
+  "answer": "D",
+  "explanation": "Vịnh Hạ Long thuộc Quảng Ninh, được UNESCO công nhận Di sản thiên nhiên thế giới."
+ },
+ {
+  "id": "VN-L1-03",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "mcq",
+  "question": "Đỉnh núi cao nhất Việt Nam là đỉnh nào?",
+  "options": {
+   "A": "Fansipan",
+   "B": "Bà Đen",
+   "C": "Ngọc Linh",
+   "D": "Bạch Mã"
+  },
+  "answer": "A",
+  "explanation": "Fansipan (Lào Cai) cao khoảng 3.147 m, được gọi là 'nóc nhà Đông Dương'."
+ },
+ {
+  "id": "VN-L1-04",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "mcq",
+  "question": "Quốc kỳ Việt Nam có ngôi sao mấy cánh?",
+  "options": {
+   "A": "6 cánh",
+   "B": "7 cánh",
+   "C": "4 cánh",
+   "D": "5 cánh"
+  },
+  "answer": "D",
+  "explanation": "Sao vàng 5 cánh trên nền đỏ, tượng trưng cho tinh thần cách mạng của nhân dân ta."
+ },
+ {
+  "id": "VN-L1-05",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "mcq",
+  "question": "Việt Nam có bao nhiêu dân tộc anh em cùng sinh sống?",
+  "options": {
+   "A": "54",
+   "B": "56",
+   "C": "52",
+   "D": "53"
+  },
+  "answer": "A",
+  "explanation": "54 dân tộc, trong đó dân tộc Kinh chiếm đa số."
+ },
+ {
+  "id": "VN-L1-06",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "mcq",
+  "question": "Món ăn nổi tiếng với bánh phở, nước dùng ngọt và thịt bò là món gì?",
+  "options": {
+   "A": "Cơm tấm",
+   "B": "Bánh xèo",
+   "C": "Phở",
+   "D": "Bún bò Huế"
+  },
+  "answer": "C",
+  "explanation": "Phở là món ăn nổi tiếng của Việt Nam, được bạn bè quốc tế yêu thích."
+ },
+ {
+  "id": "VN-L1-07",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "truefalse",
+  "question": "Tiền tệ chính thức của Việt Nam là đồng Việt Nam (VND).",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Đồng Việt Nam do Ngân hàng Nhà nước phát hành, là tiền tệ hợp pháp duy nhất trong nước."
+ },
+ {
+  "id": "VN-L1-08",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "mcq",
+  "question": "Thành phố đông dân nhất Việt Nam hiện nay là?",
+  "options": {
+   "A": "TP. Hồ Chí Minh",
+   "B": "Hà Nội",
+   "C": "Hải Phòng",
+   "D": "Đà Nẵng"
+  },
+  "answer": "A",
+  "explanation": "TP. Hồ Chí Minh là trung tâm kinh tế lớn nhất, dân số hơn 9 triệu người."
+ },
+ {
+  "id": "VN-L1-09",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "short",
+  "question": "Hồ nào nằm giữa trung tâm thủ đô Hà Nội, gắn với truyền thuyết vua Lê Lợi trả gươm?",
+  "answer": "Hồ Gươm (Hồ Hoàn Kiếm)",
+  "explanation": "Theo truyền thuyết, sau khi đánh thắng quân Minh, Lê Lợi trả gươm thần cho Rùa Vàng nên hồ gọi là Hồ Hoàn Kiếm."
+ },
+ {
+  "id": "VN-L1-10",
+  "topic": "vietnam",
+  "level": 1,
+  "type": "mcq",
+  "question": "Vườn quốc gia Phong Nha – Kẻ Bàng, nơi có động Sơn Đoòng, thuộc tỉnh nào?",
+  "options": {
+   "A": "Thừa Thiên Huế",
+   "B": "Quảng Bình",
+   "C": "Quảng Trị",
+   "D": "Hà Tĩnh"
+  },
+  "answer": "B",
+  "explanation": "Phong Nha – Kẻ Bàng (Quảng Bình) là Di sản thiên nhiên thế giới, có Sơn Đoòng – hang động khổng lồ."
+ },
+ {
+  "id": "VN-L2-01",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "mcq",
+  "question": "Chiến thắng Bạch Đằng năm 938 do ai chỉ huy?",
+  "options": {
+   "A": "Ngô Quyền",
+   "B": "Trần Hưng Đạo",
+   "C": "Lê Lợi",
+   "D": "Quang Trung"
+  },
+  "answer": "A",
+  "explanation": "Ngô Quyền dùng cọc gỗ đánh tan quân Nam Hán, chấm dứt hơn 1000 năm Bắc thuộc."
+ },
+ {
+  "id": "VN-L2-02",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "mcq",
+  "question": "Vịnh Hạ Long được UNESCO công nhận là Di sản thiên nhiên thế giới lần đầu vào năm nào?",
+  "options": {
+   "A": "2000",
+   "B": "2011",
+   "C": "1984",
+   "D": "1994"
+  },
+  "answer": "D",
+  "explanation": "Năm 1994 UNESCO ghi danh Hạ Long; năm 2000 công nhận mở rộng về giá trị địa chất."
+ },
+ {
+  "id": "VN-L2-03",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "mcq",
+  "question": "Bánh chưng là món không thể thiếu trong dịp nào?",
+  "options": {
+   "A": "Rằm tháng Bảy",
+   "B": "Quốc khánh 2/9",
+   "C": "Tết Nguyên đán",
+   "D": "Trung thu"
+  },
+  "answer": "C",
+  "explanation": "Bánh chưng gắn với truyền thuyết Lang Liêu đời Hùng Vương, tượng trưng cho đất trời."
+ },
+ {
+  "id": "VN-L2-04",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "mcq",
+  "question": "Con sông nào chảy qua thủ đô Hà Nội?",
+  "options": {
+   "A": "Sông Thu",
+   "B": "Sông Hàn",
+   "C": "Sông Mã",
+   "D": "Sông Hồng"
+  },
+  "answer": "D",
+  "explanation": "Sông Hồng mang phù sa bồi đắp nên đồng bằng Bắc Bộ trù phú."
+ },
+ {
+  "id": "VN-L2-05",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "truefalse",
+  "question": "Hai Bà Trưng phát động khởi nghĩa chống quân Đông Hán vào năm 40 sau Công nguyên.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Năm 40, Hai Bà Trưng dấy binh chống Thái thú Tô Định, giành lại độc lập."
+ },
+ {
+  "id": "VN-L2-06",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "mcq",
+  "question": "Chiến thắng Ngọc Hồi – Đống Đa năm 1789 do vị vua nào chỉ huy?",
+  "options": {
+   "A": "Lý Thường Kiệt",
+   "B": "Gia Long",
+   "C": "Minh Mạng",
+   "D": "Quang Trung (Nguyễn Huệ)"
+  },
+  "answer": "D",
+  "explanation": "Quang Trung đại phá quân Thanh đúng mùng 5 Tết Kỷ Dậu 1789, được ca ngợi là thần tốc."
+ },
+ {
+  "id": "VN-L2-07",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "mcq",
+  "question": "Việt Nam giáp biển ở phía nào của đất nước?",
+  "options": {
+   "A": "Bắc",
+   "B": "Đông và Nam",
+   "C": "Tây",
+   "D": "Tây Bắc"
+  },
+  "answer": "B",
+  "explanation": "Biển Đông ở phía Đông, vịnh Thái Lan ở phía Nam; bờ biển dài hơn 3.260 km."
+ },
+ {
+  "id": "VN-L2-08",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "short",
+  "question": "Trên đất liền, Việt Nam giáp ranh giới với bao nhiêu quốc gia?",
+  "answer": "3 quốc gia (Trung Quốc, Lào, Campuchia)",
+  "explanation": "Phía Bắc giáp Trung Quốc, phía Tây giáp Lào và Campuchia."
+ },
+ {
+  "id": "VN-L2-09",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "mcq",
+  "question": "Món 'cà phê trứng' nổi tiếng gắn với thành phố nào?",
+  "options": {
+   "A": "Hà Nội",
+   "B": "Đà Lạt",
+   "C": "Nha Trang",
+   "D": "TP. Hồ Chí Minh"
+  },
+  "answer": "A",
+  "explanation": "Cà phê trứng xuất hiện ở Hà Nội thập niên 1940 khi sữa tươi khan hiếm, dùng trứng đánh bông thay thế."
+ },
+ {
+  "id": "VN-L2-10",
+  "topic": "vietnam",
+  "level": 2,
+  "type": "truefalse",
+  "question": "Sơn Đoòng (Quảng Bình) được xem là hang động tự nhiên lớn nhất thế giới.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Sơn Đoòng được các nhà thám hiểm ghi nhận là hang động khổng lồ nhất thế giới hiện nay."
+ },
+ {
+  "id": "VN-L3-01",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "mcq",
+  "question": "Vì sao năm 1010 Lý Thái Tổ chọn Thăng Long làm kinh đô?",
+  "options": {
+   "A": "Vì khí hậu mát mẻ quanh năm",
+   "B": "Vì nằm giữa đồng bằng sông Hồng trù phú, địa thế rồng cuộn hổ ngồi",
+   "C": "Vì gần biển thuận lợi buôn bán",
+   "D": "Vì gần biên giới dễ phòng thủ"
+  },
+  "answer": "B",
+  "explanation": "Chiếu dời đô viết rõ: nơi đây ở giữa khu trung tâm đất nước, bằng phẳng rộng rãi, sông ngòi thuận lợi giao thông buôn bán."
+ },
+ {
+  "id": "VN-L3-02",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "short",
+  "question": "Tính đến năm 2026, chiến thắng Bạch Đằng (năm 938) đã tròn bao nhiêu năm?",
+  "answer": "1088 năm",
+  "explanation": "2026 − 938 = 1088 năm."
+ },
+ {
+  "id": "VN-L3-03",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "mcq",
+  "question": "Việt Nam là nước xuất khẩu số 1 thế giới về loại cà phê nào?",
+  "options": {
+   "A": "Excelsa",
+   "B": "Arabica",
+   "C": "Robusta",
+   "D": "Liberica"
+  },
+  "answer": "C",
+  "explanation": "Việt Nam là nước xuất khẩu cà phê Robusta hàng đầu thế giới, tổng sản lượng chỉ sau Brazil."
+ },
+ {
+  "id": "VN-L3-04",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Lễ hội Đền Hùng tổ chức vào mùng 10 tháng 3 âm lịch hằng năm.",
+  "options": {
+   "A": "Sai",
+   "B": "Đúng"
+  },
+  "answer": "B",
+  "explanation": "Giỗ Tổ Hùng Vương là ngày lễ lớn của dân tộc, mùng 10 tháng 3 âm lịch."
+ },
+ {
+  "id": "VN-L3-05",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "mcq",
+  "question": "Năm 1999, UNESCO trao danh hiệu 'Thành phố vì hòa bình' cho thành phố nào của Việt Nam?",
+  "options": {
+   "A": "Nha Trang",
+   "B": "Huế",
+   "C": "Đà Nẵng",
+   "D": "Hà Nội"
+  },
+  "answer": "D",
+  "explanation": "Hà Nội nhận danh hiệu này năm 1999 nhờ truyền thống văn hóa và lịch sử đấu tranh hòa bình."
+ },
+ {
+  "id": "VN-L3-06",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "short",
+  "question": "Hòn đảo lớn nhất của Việt Nam là đảo nào?",
+  "answer": "Phú Quốc",
+  "explanation": "Phú Quốc (Kiên Giang) là đảo lớn nhất nước, nổi tiếng với nước mắm và tiêu."
+ },
+ {
+  "id": "VN-L3-07",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "mcq",
+  "question": "Cố đô Huế nằm bên con sông nào?",
+  "options": {
+   "A": "Sông Thu Bồn",
+   "B": "Sông Mã",
+   "C": "Sông Hồng",
+   "D": "Sông Hương"
+  },
+  "answer": "D",
+  "explanation": "Sông Hương chảy qua Huế, gắn với quần thể di tích Cố đô được UNESCO ghi danh."
+ },
+ {
+  "id": "VN-L3-08",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "truefalse",
+  "question": "Từ 1/7/2025, Việt Nam có 63 tỉnh, thành phố trực thuộc trung ương.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "B",
+  "explanation": "Sau đợt sáp nhập áp dụng từ 1/7/2025, cả nước còn 34 tỉnh, thành phố trực thuộc trung ương."
+ },
+ {
+  "id": "VN-L3-09",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "mcq",
+  "question": "Chợ nổi gắn với văn hóa sông nước của vùng nào?",
+  "options": {
+   "A": "Duyên hải miền Trung",
+   "B": "Đồng bằng sông Cửu Long",
+   "C": "Đông Bắc",
+   "D": "Tây Nguyên"
+  },
+  "answer": "B",
+  "explanation": "Chợ nổi Cái Răng, Phụng Hiệp… phản ánh nếp sống buôn bán trên sông của miền Tây Nam Bộ."
+ },
+ {
+  "id": "VN-L3-10",
+  "topic": "vietnam",
+  "level": 3,
+  "type": "mcq",
+  "question": "Từ 'bánh mì' được bổ sung vào từ điển tiếng Anh Oxford năm 2011 vì lý do nào?",
+  "options": {
+   "A": "Vì nhỏ gọn dễ mang đi",
+   "B": "Vì món ăn quá phổ biến trên toàn thế giới",
+   "C": "Vì người Pháp đặt tên",
+   "D": "Vì giá rẻ"
+  },
+  "answer": "B",
+  "explanation": "Bánh mì Việt Nam nổi tiếng toàn cầu nên Oxford bổ sung 'banh mi' như một từ mượn."
+ },
+ {
+  "id": "VN-L4-01",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "short",
+  "question": "Hai nhóm 12 và 11 học sinh vào tham quan Vịnh Hạ Long, vé 20.000 đồng/người. Tổng tiền vé là bao nhiêu?",
+  "answer": "460.000 đồng",
+  "explanation": "23 người × 20.000 đồng = 460.000 đồng."
+ },
+ {
+  "id": "VN-L4-02",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "mcq",
+  "question": "Vì sao TP. Hồ Chí Minh trở thành trung tâm kinh tế lớn nhất nước?",
+  "options": {
+   "A": "Vì là đầu mối sông ngòi – biển của Nam Bộ, thuận lợi giao thương, tích lũy lịch sử phát triển",
+   "B": "Vì khí hậu mát mẻ",
+   "C": "Vì gần biên giới",
+   "D": "Vì có nhiều núi đẹp"
+  },
+  "answer": "A",
+  "explanation": "Vị trí cửa ngõ Nam Bộ, hệ thống cảng sông biển và tiềm lực tích tụ lâu dài khiến nơi đây dẫn dắt kinh tế."
+ },
+ {
+  "id": "VN-L4-03",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "truefalse",
+  "question": "Quốc hội khóa I của nước Việt Nam Dân chủ Cộng hòa họp phiên đầu tiên vào tháng 3/1946.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Quốc hội khóa I họp lần đầu ngày 2/3/1946, bầu Chính phủ liên hiệp kháng chiến."
+ },
+ {
+  "id": "VN-L4-04",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "mcq",
+  "question": "Vì sao mùa du lịch biển miền Trung thường rơi vào tháng 4 – 8?",
+  "options": {
+   "A": "Vì giá vé rẻ nhất năm",
+   "B": "Vì lúc này trời mưa nhiều",
+   "C": "Vì đây là giai đoạn ít bão, nắng đẹp, biển êm",
+   "D": "Vì học sinh nghỉ đông"
+  },
+  "answer": "C",
+  "explanation": "Từ tháng 9 đến 12 miền Trung thường vào mùa bão, mưa lớn nên mùa du lịch an toàn là 4–8."
+ },
+ {
+  "id": "VN-L4-05",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "short",
+  "question": "Việt Nam nằm trên bán đảo nào của châu Á?",
+  "answer": "Bán đảo Đông Dương",
+  "explanation": "Việt Nam ở rìa phía Đông của bán đảo Đông Dương, hướng ra Biển Đông."
+ },
+ {
+  "id": "VN-L4-06",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "mcq",
+  "question": "Không gian văn hóa cồng chiêng Tây Nguyên được UNESCO ghi danh năm nào?",
+  "options": {
+   "A": "2001",
+   "B": "2005",
+   "C": "2008",
+   "D": "2012"
+  },
+  "answer": "B",
+  "explanation": "Ngày 25/11/2005, UNESCO ghi danh Không gian văn hóa cồng chiêng Tây Nguyên là kiệt tác di sản phi vật thể."
+ },
+ {
+  "id": "VN-L4-07",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "truefalse",
+  "question": "Mũi Cà Mau là điểm cực Nam trên đất liền của Việt Nam.",
+  "options": {
+   "A": "Đúng",
+   "B": "Sai"
+  },
+  "answer": "A",
+  "explanation": "Cực Nam trên đất liền là Mũi Cà Mau; xa hơn ở biển là Đá Lát (Trường Sa) – điểm cực Nam của quần đảo."
+ },
+ {
+  "id": "VN-L4-08",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "mcq",
+  "question": "Vì sao cà phê phin trở thành nét văn hóa đặc trưng của người Việt?",
+  "options": {
+   "A": "Vì cà phê Việt đắng nhất thế giới",
+   "B": "Do cà phê du nhập thời Pháp thuộc kết hợp cách pha phin bản địa, phù hợp khẩu vị",
+   "C": "Vì mới xuất hiện từ 2010",
+   "D": "Do du khách nước ngoài đưa vào"
+  },
+  "answer": "B",
+  "explanation": "Cà phê vào Việt Nam cuối thế kỷ XIX; cách pha phin chậm rãi và cách uống với sữa đặc tạo nên văn hóa riêng."
+ },
+ {
+  "id": "VN-L4-09",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "short",
+  "question": "Lớp thuê trọn xe 40 chỗ đi dã ngoại, giá 250.000 đồng/chỗ. Tổng tiền thuê xe là bao nhiêu?",
+  "answer": "10.000.000 đồng",
+  "explanation": "40 × 250.000 = 10.000.000 đồng."
+ },
+ {
+  "id": "VN-L4-10",
+  "topic": "vietnam",
+  "level": 4,
+  "type": "mcq",
+  "question": "Cách gọi 'Đất nước hình chữ S' xuất phát từ điều gì?",
+  "options": {
+   "A": "Tuyến đường sắt Bắc – Nam",
+   "B": "Dáng dải đất trải dài theo hướng Bắc – Nam, uốn cong ven biển Đông",
+   "C": "Chữ S trong quốc hiệu",
+   "D": "Tên một con sông lớn"
+  },
+  "answer": "B",
+  "explanation": "Lãnh thổ Việt Nam kéo dài hơn 15 vĩ độ, hình dáng cong như chữ S trên bản đồ."
+ }
+]

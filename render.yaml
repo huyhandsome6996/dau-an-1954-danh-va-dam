@@ -1,7 +1,8 @@
 # Render Free: SQLite nằm trên filesystem tạm của web service (DATA_DIR=/tmp/dau-an-1954).
-# Quyết định của chủ dự án ngày 18/10/2026: chỉ dùng Free tier cho buổi thuyết trình 19/10/2026.
-# Chấp nhận mất phiên, điểm, tiến độ khi service restart/redeploy/ngủ; trong lúc chạy,
-# refresh trang vẫn đọc đúng SQLite hiện có. Không dùng disk, database ngoài hay cron né ngủ.
+# Dự án mới 13/11/2026: "Đường lên đỉnh 12/2" (service name giữ nguyên dau-an-1954, URL không đổi).
+# Điểm/phiên mất khi service restart/redeploy/ngủ — dùng "Xuất state / Nhập state" trong /host
+# để dự phòng. Không dùng disk, database ngoài hay cron né ngủ (quyết định chủ dự án giữ nguyên).
+# autoDeployTrigger=commit: merge vào main sẽ tự deploy (bản cũ tắt autodeploy).
 services:
   - type: web
     name: dau-an-1954
@@ -12,7 +13,7 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
     healthCheckPath: /healthz
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: 'commit'
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.12

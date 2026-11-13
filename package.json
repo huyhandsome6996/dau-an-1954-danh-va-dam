@@ -1,12 +1,8 @@
 {
-  "name": "dau-an-1954-dev-tools",
+  "name": "duong-len-dinh-12-2-dev-tools",
   "private": true,
-  "description": "Optional browser verification and PNG rendering; Python serves the game.",
+  "description": "Công cụ phát triển; Python (FastAPI) chạy game. Build preview tự chứa từ static/.",
   "scripts": {
-    "test:browser": "node tests/browser_smoke.cjs",
-    "render:previews": "node tools/render_previews.cjs"
-  },
-  "devDependencies": {
-    "playwright": "1.62.1"
+    "build:preview": "python3 tools/build_preview.py"
   }
 }

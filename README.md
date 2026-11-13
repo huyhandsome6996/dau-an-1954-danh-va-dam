@@ -1,30 +1,46 @@
-# Dấu ấn 1954 — Đánh và Đàm
+# Đường lên đỉnh 12/2
 
-Gói bàn giao cho trò chơi ôn tập Chủ đề 4: từ Điện Biên Phủ đến Hội nghị Giơnevơ, nghệ thuật kết hợp đấu tranh quân sự và ngoại giao của Đảng.
+Trò chơi lớp học cho **Lớp 12/2 – Bứt tốc về đích**: 4 đội quét QR cầm chuông trên điện thoại, MC mở chuông — đội được máy chủ ghi nhận **đầu tiên** giành quyền trả lời, MC chấm Đúng/Sai, điểm ghi trực tiếp lên máy chiếu.
 
-## Bạn cần mở gì trước?
+> Tên cũ của dự án là "Dấu ấn 1954 — Đánh và Đàm" (trò chơi ôn tập Lịch sử Đảng); toàn bộ nội dung cũ đã được lưu ở `data/legacy/` và thay bằng nội dung mới cho lớp 12/2.
 
-1. Dùng ngay `slides/01_Chuyen_sang_tro_choi_1920x1080.png` để kết thúc bài và chuyển trò chơi.
-2. Gửi **toàn bộ thư mục này** cùng nội dung `00_GUI_CHO_CODING_AGENT.md` cho coding agent.
-3. Xem thiết kế trong `preview/*.png`. Hình xem trước có ghi rõ trạng thái minh họa; mã QR thật chỉ sinh trong ứng dụng đang chạy.
-4. MC đọc `docs/LUAT_VA_LOI_DAN_MC.md`. Kho 64 câu (24 gốc + 40 mới Q25–Q64), đáp án, giải thích và trang nguồn: `questions/QUESTION_BANK.md`.
+## Cách chơi trong 30 giây
 
-## Đã có trong gói
+1. Máy chiếu mở `/screen` — sảnh chờ hiện **4 mã QR**, mỗi đội quét mã đội mình (vào muộn quét lại vẫn kịp; một đội dùng bao nhiêu điện thoại cũng được).
+2. Điện thoại chỉ hiện **một nút chuông khổng lồ**. Không có gì khác.
+3. MC mở `/host`, nhập mã MC: chọn **chủ đề** → chọn **mức** → câu chiếu lên máy chiếu → bấm **"MỞ CHUÔNG"**.
+4. Đội bấm nhanh nhất giành quyền, trả lời **miệng**; MC bấm **ĐÚNG / SAI** (sai có thể trừ điểm theo cài đặt và mở lại chuông cho các đội còn lại — đội sai bị khóa với câu đó).
+5. **Hiện đáp án** + giải thích → câu tiếp. Kết thúc bấm "Bục vinh danh".
 
-- Bản chạy mẫu FastAPI + SQLite + SSE, giao diện HTML/CSS/JS riêng cho màn hình chiếu, MC và điện thoại.
-- Năm tài khoản có sẵn `nhom1`, `nhom2`, `nhom3`, `nhom5`, `nhom6` (không có Nhóm 4 theo yêu cầu chủ dự án); mật khẩu riêng sinh ổn định theo secret ứng dụng. MC xem ở `/host`. Không có mật khẩu thật hay PAT được đóng gói.
-- Năm QR thật theo địa chỉ đang chạy.
-- MC điều hành trọn bộ: tạm dừng/tiếp tục đồng hồ 15 giây (điểm tie-break chỉ tính thời gian thật), cộng nhanh +1…+4, đặt lại tổng điểm bằng tay (có chống ghi đè khi điểm vừa đổi), chốt đáp án 2 bước.
-- Đúng/sai/hết giờ đều hiện **đáp án đúng + giải thích riêng của câu + trang nguồn** trên cả `/screen` và `/host`, giữ đến khi MC chuyển vòng.
-- Phím `K` bật/tắt toàn màn hình trên mọi trang (kèm nút bấm); `/host` dùng tốt trên điện thoại 360–430px.
-- Quốc ca MP3 gốc phát lặp trên điện thoại đã vào nhóm (`/play`), có nút Tắt/Bật tiếng; trình duyệt có thể chặn tự phát có tiếng — khi đó hiện nút “Chạm để bật nhạc”. Quét QR là vào thẳng tài khoản nhóm — quét lúc nào cũng được, một nhóm vào bao nhiêu điện thoại cũng được (giữa trận quét vẫn kịp). MC có thể thu hồi/cấp lại (đá mọi thiết bị của nhóm + đổi mã QR).
-- Kho tác giả **64 câu, 16 câu/mức** (24 gốc + 40 mới Q25–Q64, kèm giải thích từng câu). Trận vẫn 8 câu, 2 câu/mức rút từ **bộ bài xáo theo mức** trên server: 8 trận liên tiếp không lặp câu, hết chu kỳ tự xáo lại (ưu tiên tránh câu vừa chơi). Refresh, mở tab, quét muộn không đổi câu trận đang chơi; Reset không xáo lại bộ bài.
-- Slide PNG 1920×1080; tranh nền PNG; huy hiệu SVG/PNG trong suốt; nhạc `static/assets/quoc-ca-viet-nam.mp3` (bản gốc 2.221.915 byte của chủ dự án); bộ màu, phông có giấy phép, ảnh giao diện; prompt bổ sung đồ họa.
-- `render.yaml`, CI, bài kiểm tra, rules và skill riêng của dự án.
+| Mức | Tên | Điểm | Đồng hồ |
+|---|---|---|---|
+| 1 | Khởi động | 10 | 15s |
+| 2 | Vượt chướng ngại | 20 | 20s |
+| 3 | Tăng tốc | 30 | 30s |
+| 4 | Về đích | 40 | 40s |
 
-## Chạy tại máy để tập
+Điểm và đồng hồ đổi trong **một file duy nhất**: `data/config.json`.
 
-Yêu cầu Python 3.12+. Từ thư mục gốc:
+## 5 chủ đề (kho ≥ 200 câu, dữ liệu trong `data/questions.json`)
+
+- Đất nước Việt Nam · Hóa học · Tin học · Ngữ văn · Kinh tế & Pháp luật (CTGDPT 2018, lớp 10–12)
+- Mỗi chủ đề × 4 mức × 10 câu. Bộ bài xáo trên máy chủ: **không lặp câu trong một lần chơi**, hết kho tự xáo lại.
+- Máy chiếu tự đổi **theme màu/họa tiết theo chủ đề** (Việt Nam đỏ–vàng trống đồng, Hóa học teal–lục giác, Tin học terminal, Ngữ văn giấy dó, Kinh tế & PL xanh–vàng).
+
+## Các đường dẫn
+
+| Đường dẫn | Dành cho |
+|---|---|
+| `/` | Trang chủ |
+| `/screen` | Máy chiếu (sảnh QR, bảng chủ đề, bậc thang mức, câu hỏi, chuông, đáp án, bục vinh danh) |
+| `/host` | Bảng điều khiển MC (cần mã MC) |
+| `/play` | Điện thoại đội chơi (quét QR là vào thẳng) |
+| `/preview` | Bản thiết kế tĩnh mọi trạng thái — mở để xem trước giao diện |
+| `/health`, `/healthz` | Kiểm tra sống |
+
+## Chạy tại máy
+
+Python 3.12+:
 
 ```bash
 python -m venv .venv
@@ -34,45 +50,38 @@ export HOST_PIN='ma-mc-ban-tu-chon'
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1 --no-access-log
 ```
 
-PowerShell: `.venv\Scripts\Activate.ps1`, rồi `$env:HOST_PIN='ma-mc-ban-tu-chon'` thay cho lệnh `export`.
-
 - MC: `http://localhost:8000/host` → nhập HOST_PIN.
-- Màn chiếu: `http://localhost:8000/screen` trong **cùng trình duyệt đã đăng nhập MC** để hiện QR. Mở cửa sổ riêng, kéo sang máy chiếu.
-- Điện thoại: quét QR. Khi chơi LAN, đặt `PUBLIC_BASE_URL=http://DIA_CHI_IP_LAPTOP:8000` trước khi chạy; điện thoại và laptop cùng Wi-Fi/hotspot. `localhost` trên điện thoại không trỏ về laptop. Cần mở cổng 8000 qua tường lửa của máy.
-- Bấm nút toàn màn hình hoặc dùng F11 trên máy tính. Trình duyệt không cho tự vào fullscreen khi chưa có thao tác người dùng.
-- Không cần CDN, Google Fonts hay tài nguyên internet bên ngoài sau khi đã cài dependencies. Chơi LAN vẫn cần kết nối nội bộ; thiết bị hoàn toàn mất mạng không thể tranh quyền.
+- Máy chiếu: mở `/screen`, kéo cửa sổ sang máy chiếu, bấm "Toàn màn hình" (hoặc phím `K`).
+- Điện thoại quét QR trên màn hình. Khi chơi LAN: đặt `PUBLIC_BASE_URL=http://IP-LAPTOP:8000` trước khi chạy và mở cổng 8000 trên tường lửa.
+- Không cần CDN/Internet sau khi cài dependencies — font tự host trong `static/fonts/`.
 
-## Nhịp chơi mặc định (cập nhật 18/10/2026)
+## Deploy (Render)
 
-MC bốc vé và lập kho → công bố vé ưu tiên → mở nút (**không có đồng hồ**, ai được server ghi nhận trước là thắng) → MC chọn mức còn câu trên bảng điều khiển → câu chiếu lên máy chiếu, MC đọc câu rồi bấm “Bắt đầu 15 giây” → thí sinh trả lời **miệng**, MC chốt A/B/C/D thay nhóm trên máy tính → hiện giải thích → MC chuyển vòng. Đúng cộng 1/2/3/4; sai hoặc hết giờ được 0; không trừ điểm, không cướp đáp án. Điện thoại chỉ hiện nút tranh quyền, không hiện câu hỏi. Ước tính 4–6 phút, chưa tính quét QR và trao quà; không phải cam kết thời lượng cứng.
+`render.yaml` cấu hình 1 web service Python (Free, Singapore), SQLite trên filesystem tạm (`DATA_DIR=/tmp/dau-an-1954`), health check `/healthz`. Chi tiết + cách "đánh thức" service trước giờ chơi: `docs/DEPLOY_RENDER.md` và `docs/HUONG_DAN_MC.md`.
 
-**Điểm có thể bằng; hạng luôn khác.** Thứ tự: điểm giảm dần → số đúng giảm dần → tổng thời gian trả lời đúng tăng dần → vé ưu tiên 1…5 tăng dần, bốc công khai trước khi chơi. Vé khác nhau bảo đảm thứ tự toàn phần ngay cả khi năm nhóm đều 0 điểm. Luật không bảo đảm nhóm nào cũng giành được lượt vì đây là cơ chế tranh quyền.
+**Quan trọng (Render Free):** service ngủ sau ~15 phút không dùng. **Mở trang trước giờ chơi 5–10 phút** để khởi động; điểm lưu SQLite trong phiên — nếu service restart giữa trận, dùng **Xuất state** (file JSON) ở `/host` để khôi phục bằng **Nhập state**.
 
-## Render và GitHub
+## Thêm câu hỏi / chủ đề
 
-`render.yaml` cấu hình một Python web service ở Singapore trên **Render Free**, một instance, một worker; SQLite nằm trong `DATA_DIR=/tmp/dau-an-1954` trên filesystem tạm của service. **Điểm, phiên đăng nhập và tiến độ mất khi service restart, redeploy hoặc ngủ** — chủ dự án đã chấp nhận cho buổi thuyết trình 19/10/2026; trong lúc service đang chạy, mở lại/refresh trang vẫn đọc đúng dữ liệu SQLite hiện có. Không dùng static hosting/GitHub Pages để thay backend, không thêm database ngoài hay cron né ngủ. Chi tiết ở `docs/DEPLOY_RENDER.md`.
+1. Sửa `data/questions.json` (mỗi câu: `id` dạng `XX-Lm-NN`, `topic`, `level` 1–4, `type` `mcq|truefalse|short`, `question`, `options` A–D hoặc Đúng/Sai, `answer`, `explanation`).
+2. Chủ đề mới: thêm 1 dòng vào `data/config.json` → `topics` (kèm `id`, `name`, `color`, `ink`) và theme CSS tương ứng trong `static/style.css` nếu muốn màu riêng.
+3. Kiểm tra: `python3 scripts/validate-questions.py` (schema, trùng lặp, đủ ≥8 câu/cell, từ cấm…).
+4. Sau khi đổi ngân hàng câu hỏi, khởi động lại service là bộ bài tự lập lại.
 
-## Vận hành buổi chơi trên Render Free
-
-- Trước giờ chơi 5–10 phút: mở trang game để service khởi động, đăng nhập MC tại `/host`, mở `/screen`, thử sáu đại diện quét QR.
-- Sau khi thử, bấm "Đặt lại trận" để trận chính thức sạch; đọc lại vé ưu tiên được bốc mới công khai.
-- Trong trận: giữ tab MC và màn chiếu mở; không deploy, không reset thủ công. Mở tab không ngăn được mọi lần restart của nền tảng; nếu service khởi động lại giữa trận, đặt lại trận mới.
-- Khi hiện xếp hạng cuối, MC chụp/lưu kết quả ngay trước khi đóng trang.
-- Không tạo cron, bot hay dịch vụ ping bên ngoài để né cơ chế ngủ Free; không cần thêm hệ thống chống ngủ cho một buổi chơi ngắn.
-
-## Kiểm tra
+## Kiểm thử
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q
+python -m pytest -q                     # 32 test engine + API
+python3 tests/smoke_real_server.py      # vòng đời trên server uvicorn thật
+python3 scripts/validate-questions.py   # chất lượng ngân hàng câu hỏi
+python3 tools/build_preview.py          # dựng lại preview/index.html
 ```
 
-Đã kiểm tra luật lõi, cạnh tranh bấm nút, giới hạn giờ, dữ liệu câu hỏi và API. Đây là bản tham chiếu chạy được, chưa có báo cáo kiểm thử trên Render thực tế; coding agent phải kiểm tra lại sau khi deploy và thử sáu điện thoại thật trước giờ trình bày.
+Ảnh chụp mọi trạng thái giao diện (1280×720, 390×844): `docs/screens/`.
 
-## Xem bản thiết kế tĩnh
+## Bảo mật & riêng tư
 
-```bash
-python -m http.server 8765 --bind 127.0.0.1
-```
-
-Mở `/preview/index.html`, thêm `?view=lobby`, `?view=phone` hoặc `?view=results` để xem các trạng thái. Đây chỉ là bản minh họa. Bản chơi dùng uvicorn như ở trên.
+- Chỉ máy chủ chấm điểm và giữ khóa đáp án; đáp án chỉ trả về cho phiên MC, còn máy chiếu/điện thoại nhận khi MC "Hiện đáp án".
+- Endpoint chuông chỉ nhận phiên đội (cookie HttpOnly, SameSite) và giới hạn 6 lần bấm/5 giây mỗi thiết bị; bấm khi chuông chưa mở bị bỏ qua, không trừ điểm.
+- Mật khẩu nhóm không nằm trong mã QR; không token/PAT nào được commit vào repo.

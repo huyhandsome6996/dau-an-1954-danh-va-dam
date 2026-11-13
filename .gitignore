@@ -1,4 +1,7 @@
-data/
+# data/ chứa nội dung repo (questions.json, config.json, legacy/).
+# Chỉ ignore các tệp runtime được sinh khi chạy app (DATA_DIR mặc định = data/).
+data/.secret
+data/state-*.json
 .env
 .venv/
 __pycache__/
