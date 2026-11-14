@@ -1,0 +1,27 @@
+{
+  "preview": "preview/index.html",
+  "screenshots": 77,
+  "problems": [],
+  "metrics": [
+    {
+      "viewport": "1920x1080",
+      "console_errors": []
+    },
+    {
+      "viewport": "1280x720",
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844 phone",
+      "console_errors": []
+    },
+    {
+      "viewport": "1366x768 admin",
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844 admin",
+      "console_errors": []
+    }
+  ]
+}

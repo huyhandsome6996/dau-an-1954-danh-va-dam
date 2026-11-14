@@ -1,0 +1,29 @@
+{
+  "projector": {
+    "long_tasks_over_100ms": 0,
+    "max_long_task_ms": 0,
+    "layout_shift_score": 0.004226925012552076,
+    "nonfont_resource_bytes": 184052,
+    "resources": 24
+  },
+  "host": {
+    "long_tasks_over_100ms": 0,
+    "max_long_task_ms": 0,
+    "layout_shift_score": 0.6313702200335746,
+    "nonfont_resource_bytes": 151974,
+    "resources": 35
+  },
+  "phone": {
+    "long_tasks_over_100ms": 0,
+    "max_long_task_ms": 0,
+    "layout_shift_score": 0,
+    "nonfont_resource_bytes": 119796,
+    "resources": 18
+  },
+  "winner": 2,
+  "challenger": 1,
+  "console_errors": [],
+  "four_phone_sessions": true,
+  "topic_replayed": true,
+  "final_phase": "PODIUM"
+}
