@@ -115,12 +115,13 @@ function screenView(){let body='';switch(state.phase){
    ĐIỆN THOẠI /play — CHỈ 1 NÚT CHUÔNG
    ============================================================ */
 function phoneState(){const mine=state.winner===who.team;
- if(state.phase==='BUZZ')return{cls:'armed',main:'BẤM!',sub:'NHANH TAY LÊN',msg:'Chuông đã mở — đội bấm nhanh nhất được chọn chủ đề!'};
- if(mine&&(state.phase==='BOARD'||state.phase==='LEVEL'))return{cls:'winner',main:'ĐỘI MÌNH CHỌN!',sub:'MC ĐANG BẦU GIÚP',msg:'Giành quyền rồi! MC sẽ chọn chủ đề và mức giúp đội mình.'};
- if(mine&&state.phase==='QUESTION')return{cls:'winner',main:'TRẢ LỜI NGAY!',sub:'ĐỒNG HỒ ĐANG CHẠY',msg:'Câu hỏi đã chiếu — trả lời to, rõ nhé!'};
- if(state.phase==='BOARD'||state.phase==='LEVEL')return{cls:'late',main:'ĐỘI KHÁCH CHỌN',sub:'CHỜ LƯỢT SAU',msg:'Đội khác vừa giành quyền — lượt sau nhanh tay hơn nhé!'};
- if(state.phase==='QUESTION'||state.phase==='REVEAL')return{cls:'late',main:'ĐỘI KHÁC TRẢ LỜI',sub:'CHỜ LƯỢT SAU',msg:'Đội khác đang trả lời. Lượt sau nhanh tay hơn nhé!'};
- return{cls:'waiting',main:'CHỜ MC',sub:'CHƯA MỞ CHUÔNG',msg:'Chờ MC mở chuông rồi bấm giành quyền nhé…'}
+ // Presentation only: never fabricate a winner or alter button eligibility.
+ if((state.locked||[]).some(id=>Number(id)===Number(who.team)))return{cls:'locked',main:'TẠM KHÓA',sub:'CHỜ LƯỢT SAU',msg:'Đội bạn tạm bị khóa ở lượt này.'};
+ if(state.phase==='BUZZ')return{cls:'armed',main:'BẤM!',sub:'NHANH TAY',msg:'Bấm thật nhanh để giành quyền!'};
+ if(mine&&(state.phase==='BOARD'||state.phase==='LEVEL'))return{cls:'winner',main:'THẮNG RỒI!',sub:'CHỜ MC CHỌN',msg:'Đội bạn giành quyền trả lời!'};
+ if(mine&&state.phase==='QUESTION')return{cls:'winner',main:'TRẢ LỜI!',sub:'ĐỒNG HỒ CHẠY',msg:'Đội bạn đang có quyền trả lời!'};
+ if(state.winner&&['BOARD','LEVEL','QUESTION','REVEAL'].includes(state.phase))return{cls:'late',main:'CHỜ LƯỢT',sub:'ĐỘI KHÁC THẮNG',msg:'Đội khác nhanh hơn — sẵn sàng lượt kế tiếp!'};
+ return{cls:'waiting',main:'CHỜ MC',sub:'CHƯA MỞ CHUÔNG',msg:'Chờ MC mở chuông để bắt đầu.'}
 }
 function phoneView(){if(who.role!=='team')return loginBox(false);const me=state.teams.find(t=>t.id===who.team)||{name:'Đội?',color:'#FFD23F',score:0};const st=phoneState();
  return `<div class="phone-root ${st.cls}" style="--tc:${me.color};--tink:${inkFor(me.color)}">

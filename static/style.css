@@ -547,3 +547,33 @@ body[data-topic="kinhphap"] .deco::before{background-image:repeating-linear-grad
   header.top{padding:8px 12px}
   .admin-status{margin-left:0}
 }
+
+/* =====================================================================
+   UI UPGRADE / PHONE: design-reference colours, minimal animations.
+   This section is visual only. Buzz is still handled by pointerdown.
+   ===================================================================== */
+.phone-root{background:#E5E7EB;transition:background-color .18s ease}
+.phone-root:has(.buzzer.armed){background:color-mix(in srgb,var(--tc) 70%,#fff)}
+.phone-root:has(.buzzer.winner){background:#52E3A4}
+.phone-root:has(.buzzer.late){background:#CBD5E1}
+.phone-root:has(.buzzer.locked){background:#FCA5A5}
+.phone-head{padding:calc(14px + env(safe-area-inset-top)) 17px 9px}
+.phone-head .tn{font-size:clamp(19px,5.3vw,25px);line-height:1.25}
+.phone-head .tn .sw{width:19px;height:19px;border-radius:6px;border-width:3px}
+.phone-head .conn{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:#FFFFFFB8;color:#065F46;font-family:var(--body);font-size:11px;letter-spacing:0}
+.phone-head .conn .dot{animation:none}
+.buzzer-zone{gap:26px;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
+.buzzer{width:clamp(210px,61vw,236px);max-height:min(61vw,236px);border-width:6px;background:#FFD23F;color:#14213D;box-shadow:0 10px 0 var(--ink);transition:transform .08s ease;gap:8px}
+.buzzer .bell-ico{width:56px;height:56px}
+.buzzer .main{font-size:clamp(29px,9vw,46px);line-height:1.15;text-align:center}
+.buzzer .sub{font-family:var(--body);font-size:clamp(11px,3vw,13px);opacity:.9}
+.buzzer.pressed{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}
+.buzzer.armed{background:#FFD23F;animation:pulse 1.15s ease-in-out infinite}
+.buzzer.waiting{background:#CBD5E1;color:#64748B;filter:none;border-color:#94A3B8;box-shadow:0 10px 0 #94A3B8}
+.buzzer.winner{background:#FFFFFF;color:#065F46}
+.buzzer.late{background:#E2E8F0;color:#64748B;filter:none;border-color:#94A3B8;box-shadow:0 10px 0 #94A3B8}
+.buzzer.locked{background:#FEE2E2;color:#991B1B;border-color:#7F1D1D;box-shadow:0 10px 0 #7F1D1D}
+.buzzer.locked::after{content:"";display:none}
+.buzzer-msg{max-width:28ch;color:#14213D;font-family:var(--body);font-size:clamp(15px,4.4vw,19px);line-height:1.35}
+.phone-foot{display:none}
+@media(prefers-reduced-motion:reduce){.buzzer.armed{animation:none}}
