@@ -22,6 +22,8 @@ jobs:
           python3 tools/capture_ui.py --preview preview/qa-baseline.html --out docs/ui-before --baseline
       - name: Screenshots after UI upgrade
         run: python3 tools/capture_ui.py --preview preview/index.html --out docs/ui-after
+      - name: Live local browser check (4 phones, SSE, scores, lag)
+        run: python3 tools/qa_live_browser.py
       - name: Save before and after screenshots
         if: always()
         uses: actions/upload-artifact@v4
