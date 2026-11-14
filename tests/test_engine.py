@@ -363,6 +363,16 @@ def test_flow_topic_played_flag_and_remaining(game):
     assert tp['remaining_total'] == 39  # 40 - 1 câu đã rút
 
 
+def test_idle_timer_check_does_not_mutate_game(game):
+    e, now = game
+    v = e.snapshot()['version']
+    assert e.tick() is False
+    assert e.snapshot()['version'] == v
+    e.start()
+    assert e.tick() is False
+    assert e.snapshot()['phase'] == 'WAIT'
+
+
 def test_played_topic_can_be_reselected(game):
     # Chủ đề đã chơi vẫn chọn lại được — bởi chính đội đó hoặc đội khác giành quyền.
     e, now = game

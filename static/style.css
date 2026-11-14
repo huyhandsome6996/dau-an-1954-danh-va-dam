@@ -442,3 +442,20 @@ body[data-topic="kinhphap"] .deco::before{background-image:url("data:image/svg+x
   .score-strip .strip-card .nm{max-width:26vw}
   header.top{padding:8px 12px}
 }
+
+/* Team winner and all five subject cards remain on-screen at 720p. */
+.pick-view{gap:clamp(6px,1.1vh,12px)}
+.pick-view .winner-strip{width:min(100%,1100px);max-width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:2px 14px;padding:9px 18px;border-radius:18px;box-shadow:6px 6px 0 var(--ink);animation:none}
+.pick-view .winner-strip .ws-ico{grid-row:1/3;width:44px;height:44px}
+.pick-view .winner-strip .ws-name{font-size:clamp(24px,3vw,42px);text-align:left}
+.pick-view .winner-strip .ws-tag{font-size:clamp(10px,1vw,13px);letter-spacing:.07em;padding:6px 12px;white-space:nowrap}
+.pick-view .winner-strip .ws-sub{grid-column:2/4;text-align:left;font-size:clamp(11px,1.1vw,15px)}
+.pick-view .lobby-head h1{font-size:clamp(26px,3.2vw,46px)}
+.pick-view .topic-board{width:100%;gap:clamp(6px,1.1vh,12px)}
+.pick-view .topic-grid{gap:clamp(9px,1.2vw,16px)}
+.pick-view .topic-tile{min-height:clamp(110px,17vh,160px);padding:clamp(12px,1.3vw,18px)}
+.pick-view .stairs{height:min(32vh,270px)}
+.topic-tile.played:not(.exhausted){opacity:1;filter:none}
+.topic-tile.exhausted{opacity:.52;filter:grayscale(.8)}
+.owner-chip{background:var(--tc,#FFD23F);color:#fff;font-weight:800;font-size:clamp(12px,1.1vw,16px)}
+@media(max-width:700px){.pick-view .winner-strip{grid-template-columns:40px minmax(0,1fr)}.pick-view .winner-strip .ws-tag{grid-column:2;justify-self:start;white-space:normal}.pick-view .winner-strip .ws-sub{grid-column:1/-1}.pick-view .winner-strip .ws-name{font-size:clamp(20px,6vw,34px)}}
