@@ -659,6 +659,12 @@ body.route-screen .stage .score-strip .strip-card .tag{font-size:47px}
 /* Keep controls comfortably tappable on an actual host phone. */
 .admin-wrap .sa-card .adj button{min-height:48px}
 .admin-wrap .btn{min-height:48px}
+
+/* Four-step difficulty view: labels must remain inside the shorter stairs. */
+body.route-screen[data-phase="LEVEL"] .stage .lv-scr .stair .sec,
+body.route-screen[data-phase="LEVEL"] .stage .lv-scr .stair .remain{display:none}
+body.route-screen[data-phase="LEVEL"] .stage .pick-view .stair:nth-child(1){height:max(44%,295px)}
+body.route-screen[data-phase="LEVEL"] .stage .pick-view .stair:nth-child(2){height:max(56%,325px)}
 </style>
 <style>/* Preview-only overrides: khung điện thoại, switcher, nhãn bản thiết kế */
 .pv-bar{position:fixed;left:0;top:0;bottom:0;z-index:200;width:210px;overflow:auto;background:#14213D;color:#fff;padding:14px 12px 24px;font-family:'JetBrains Mono',monospace;border-right:3px solid #000}
