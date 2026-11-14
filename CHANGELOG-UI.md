@@ -113,3 +113,40 @@ Branch: `ui-upgrade-12-2` — tag mốc rollback: `pre-ui-upgrade` (commit cuố
 3. **Chạy thử 1 lượt chuông**: `/host` → MỞ TRẬN → MỞ CHUÔNG → đội bấm → bấm giúp chọn chủ đề + mức → chấm ĐÚNG — thấy +10 điểm nhảy lên dải điểm là hệ thống ngon.
 4. **Bật toàn màn hình máy chiếu**: mở `/screen` và bấm phím **K** (hoặc nút "Toàn màn hình" ở trang chủ trước khi vào `/screen`).
 5. Giữ **`/host` trên điện thoại/laptop của MC**; nếu service bị restart giữa trận, dùng **Xuất state / Nhập state** trong mục "Khác" để khôi phục điểm.
+
+
+---
+
+## Final report — 14 Nov 2026: UI branch QA / parallel-main safety
+
+### Completed on `ui-upgrade-12-2`
+- Reference: owner's attached `duong-len-dinh-12-2-thiet-ke.html` and `DUONG-LEN-DINH-12-2_UI-UPGRADE_PROMPT.md`.
+- Team phone: bold yellow single buzzer, clearer colours for waiting/armed/winner/late/locked, immediate pointer interaction unchanged, only one armed pulse. No heavy dependencies.
+- Projector: winning team visibly present alongside the 3+2 topic board and difficulty picker; previously used subjects visibly **remain selectable** until their question pools are exhausted.
+- 1920×1080 stage typography upgraded so 1280×720 screens do not shrink typography twice; 5 topic themes and longest questions inspected.
+- Difficulty stairs: detected baseline labels poking beyond the first step; revised stage CSS fixes that overflow.
+- Host and projector performance: preserve unchanged DOM portions and embedded iframe, retain real-time SSE/auth/buzzer arbitration; no backend or question-bank edits.
+- Preview regenerated with relative self-hosted font paths and accurate winning-team mock; full responsive captures can be reproduced from `tools/capture_ui.py`.
+- Feature-side baseline-test correction: test fixture already starts the game; removed redundant second start from `tests/test_engine.py`. Engine untouched.
+- New CI: `.github/workflows/ui-visual.yml` and `tools/qa_live_browser.py` provide a real temporary-Uvicorn 4-phone run, strict after-image validation, and committed before/after screenshots.
+
+### Verification evidence
+- `Verify quiz` GitHub Actions green on the UI branch (pytest + JavaScript syntax + Python server concurrency smoke + question validator).
+- `UI screenshot QA` run **43547461194** green. Stored **103 PNGs before and 103 PNGs after** under `docs/ui-before/` and `docs/ui-after/`, including projector 1280×720, 1366×768, 1920×1080; team phone 360×640, 390×844, 412×915; admin 1366×768 and 390×844.
+- `docs/ui-before/qa-report.json` records pre-existing first-stair text overflow; `docs/ui-after/qa-report.json` records **zero issues** (text overflow, stair overflow, console errors).
+- Real Chromium/Uvicorn 4-client run: four authenticated phone sessions competed concurrently; server produced exactly one buzz winner; second team reselected the same subject; judging/score/reveal/podium succeeded; phone reload restored its session; **zero JavaScript console errors**.
+- `docs/ui-after/live-qa-report.json`: **zero browser long tasks >100 ms** on screen, host, or phone; projector CLS ≈ 0.004, phone CLS = 0. Host CLS ≈ 0.63 includes intentional login/state panel transitions, so it must not be misreported as a font-only shift.
+- Captured nonfont resources over the **entire simulated play session**: projector ≈184 KB, host ≈152 KB, phone ≈120 KB; this is not initial-page transfer (phone was reloaded and multiple API calls occurred). No claim of measured sub-100KB initial phone transfer.
+- Revert marker `pre-ui-upgrade` points to starting commit `799e24530cb4068b0a94cc5e696c9ce7bea2d0cb`.
+
+### Concurrent-main conflict — **NOT merged into main**
+During work, `main` advanced independently to `f231923b5e46705f48877a28fec82783484aa196` with **10 commits since the base** and changes to the same `static/app.js`, `static/style.css`, `preview/index.html`, `preview/pv.js`, and even `data/config.json` team colours. Its own `CHANGELOG-UI.md` reports that a separate agent already completed a full UI redesign and deployed it.
+
+**Do not fast-forward or force-update main with this branch:** that would undo or conflict with this newer work. Keep this tested branch as a reviewable source of additional performance/typography/QA improvements. An integration agent should rebase/diff on the newer main and cherry-pick only conflict-free UI changes, then rerun the QA and verify the deployed Render service before merging. Do not claim this branch deployed.
+
+### 5-line host checklist
+1. Open `https://dau-an-1954.onrender.com/` 5–10 minutes early to wake the service.
+2. Confirm four teams appear and each joins with its own live QR.
+3. Simulate one full MC open-buzzer → select topic/difficulty → judge sequence.
+4. Press **K** for fullscreen on the projector; keep `/host` on the MC's laptop/phone.
+5. Export a copy of game state at `/host` before class so a Render restart cannot destroy the only record of scores.
