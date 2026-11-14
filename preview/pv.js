@@ -65,7 +65,7 @@ function pvBase(phase, o = {}) {
 const PV_VIEWS = [
   {g:'MÀN CHIẾU', id:'lobby', label:'Sảnh chờ + QR', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC=null; state=pvBase('LOBBY'); }},
   {g:'MÀN CHIẾU', id:'board', label:'Bảng chủ đề', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC=null; state=pvBase('BOARD', {winner:2, buzz_queue:[2], remaining:{vietnam:{1:10,2:10,3:10,4:10,total:40}}}); }},
-  {g:'MÀN CHIẾU', id:'level', label:'Chọn mức (bậc thang)', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC='vietnam'; state=pvBase('LEVEL', {topic:'vietnam', remaining:{vietnam:{1:10,2:10,3:10,4:10,total:40}}}); }},
+  {g:'MÀN CHIẾU', id:'level', label:'Chọn mức (bậc thang)', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC='vietnam'; state=pvBase('LEVEL', {topic:'vietnam', winner:2, buzz_queue:[2], remaining:{vietnam:{1:10,2:10,3:10,4:10,total:40}}}); }},
   {g:'MÀN CHIẾU · 5 THEME', id:'q-vietnam', label:'Câu hỏi — Việt Nam', run(){ pvQuestion('vietnam'); }},
   {g:'MÀN CHIẾU · 5 THEME', id:'q-hoahoc', label:'Câu hỏi — Hóa học', run(){ pvQuestion('hoahoc'); }},
   {g:'MÀN CHIẾU · 5 THEME', id:'q-tinhoc', label:'Câu hỏi — Tin học', run(){ pvQuestion('tinhoc'); }},
@@ -85,7 +85,7 @@ const PV_VIEWS = [
 function pvQuestion(topic) {
   who = {role:'viewer', team:null}; ROUTE_OVERRIDE = 'screen'; window.PV_TOPIC = topic;
   const q = PV_Q[topic];
-  state = pvBase('QUESTION', {topic, level:q.level, question:q, deadline:null});
+  state = pvBase('QUESTION', {topic, level:q.level, question:q, winner:2, buzz_queue:[2], deadline:null});
 }
 function pvPhone(team, st) {
   who = {role:'team', team}; ROUTE_OVERRIDE = 'phone';

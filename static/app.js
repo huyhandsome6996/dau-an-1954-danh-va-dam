@@ -192,7 +192,7 @@ function render(){if(!state)return;
  const t=window.PV_TOPIC??(themed?(state.question?.topic||state.topic||''):'');
  document.body.dataset.topic=t||'';
  document.body.dataset.phase=state.phase||'';
- document.body.classList.toggle('pv-nohead',cur()==='/play');
+ document.body.classList.toggle('pv-nohead',cur()==='/play'||(window.PV_MODE&&cur()==='phone'));
  document.body.classList.toggle('route-screen',cur()==='/screen'||cur()==='screen');
  renderDeco(themed?t:'');
  const r=cur();

@@ -613,6 +613,52 @@ body.route-screen[data-topic="nguvan"] .deco::before{background-image:repeating-
 .proj .opts .opt{overflow-wrap:anywhere}
 .proj .qcard{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.deco .motif{animation:none!important}.reveal-word{animation:none!important}}
+
+/* ===================================================================
+   1920x1080 STAGE TYPOGRAPHY
+   The stage itself scales to 1280x720 / 1366x768. Viewport-relative
+   text units would be scaled twice, producing tiny unreadable labels.
+   These font sizes are authored in native 1920x1080 stage pixels.
+   =================================================================== */
+.proj{z-index:2}
+.stage .pick-view .winner-strip .ws-name{font-size:54px;line-height:1.22}
+.stage .pick-view .winner-strip .ws-tag{font-size:17px}
+.stage .pick-view .winner-strip .ws-sub{font-size:21px}
+.stage .pick-view .winner-strip .ws-ico{width:62px;height:62px}
+.stage .topic-board .topic-badge,.stage .topic-board .chip{font-size:22px}
+.stage .topic-board .topic-badge svg{width:24px;height:24px}
+body.route-screen[data-phase="BOARD"] .stage .topic-board .lobby-head h1{font-size:78px;line-height:1.2}
+body.route-screen[data-phase="BOARD"] .stage .topic-board .lobby-head p{font-size:23px;line-height:1.4}
+body.route-screen[data-phase="BOARD"] .stage .pick-view .topic-tile{min-height:235px;padding:20px 28px;gap:5px}
+body.route-screen[data-phase="BOARD"] .stage .topic-tile .t-ico{width:66px;height:66px}
+body.route-screen[data-phase="BOARD"] .stage .topic-tile h3{font-size:40px;line-height:1.19}
+body.route-screen[data-phase="BOARD"] .stage .topic-tile small{font-size:17px;line-height:1.35}
+body.route-screen[data-phase="BOARD"] .stage .topic-tile .remain{font-size:16px;line-height:1.25}
+body.route-screen[data-phase="LEVEL"] .stage .lv-scr .lv-title{font-size:84px;line-height:1.2}
+body.route-screen[data-phase="LEVEL"] .stage .stair .n{font-size:102px;line-height:1}
+body.route-screen[data-phase="LEVEL"] .stage .stair h3{font-size:31px;line-height:1.2}
+body.route-screen[data-phase="LEVEL"] .stage .stair .pts{font-size:25px}
+body.route-screen[data-phase="LEVEL"] .stage .stair .sec,
+body.route-screen[data-phase="LEVEL"] .stage .stair .remain{font-size:16px;line-height:1.35}
+body.route-screen[data-phase="LEVEL"] .stage .stair{padding:26px 24px;gap:9px}
+body.route-screen[data-phase="QUESTION"] .stage .qa-main .q-text,
+body.route-screen[data-phase="REVEAL"] .stage .qa-main .q-text{font-size:60px;line-height:1.24}
+body.route-screen[data-phase="QUESTION"] .stage .qa-main .q-text.q-fit1,
+body.route-screen[data-phase="REVEAL"] .stage .qa-main .q-text.q-fit1{font-size:50px}
+body.route-screen[data-phase="QUESTION"] .stage .qa-main .q-text.q-fit2,
+body.route-screen[data-phase="REVEAL"] .stage .qa-main .q-text.q-fit2{font-size:42px}
+body.route-screen .stage .qa-main .opt{font-size:34px;min-height:126px;padding:18px 26px;line-height:1.23}
+body.route-screen .stage .qa-main .opt.o-fit1{font-size:29px}
+body.route-screen .stage .qa-main .opt.o-fit2{font-size:25px}
+body.route-screen .stage .qa-main .opt .letter{width:75px;height:75px;font-size:40px}
+body.route-screen .stage .q-head .topic-badge,
+body.route-screen .stage .q-head .level-badge{font-size:23px;line-height:1.2}
+body.route-screen .stage .q-head .owner-chip{font-size:19px;line-height:1.22}
+body.route-screen .stage .score-strip .strip-card .nm{font-size:27px;line-height:1.2}
+body.route-screen .stage .score-strip .strip-card .tag{font-size:47px}
+/* Keep controls comfortably tappable on an actual host phone. */
+.admin-wrap .sa-card .adj button{min-height:48px}
+.admin-wrap .btn{min-height:48px}
 </style>
 <style>/* Preview-only overrides: khung điện thoại, switcher, nhãn bản thiết kế */
 .pv-bar{position:fixed;left:0;top:0;bottom:0;z-index:200;width:210px;overflow:auto;background:#14213D;color:#fff;padding:14px 12px 24px;font-family:'JetBrains Mono',monospace;border-right:3px solid #000}
@@ -834,7 +880,7 @@ function render(){if(!state)return;
  const t=window.PV_TOPIC??(themed?(state.question?.topic||state.topic||''):'');
  document.body.dataset.topic=t||'';
  document.body.dataset.phase=state.phase||'';
- document.body.classList.toggle('pv-nohead',cur()==='/play');
+ document.body.classList.toggle('pv-nohead',cur()==='/play'||(window.PV_MODE&&cur()==='phone'));
  document.body.classList.toggle('route-screen',cur()==='/screen'||cur()==='screen');
  renderDeco(themed?t:'');
  const r=cur();
@@ -1032,7 +1078,7 @@ function pvBase(phase, o = {}) {
 const PV_VIEWS = [
   {g:'MÀN CHIẾU', id:'lobby', label:'Sảnh chờ + QR', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC=null; state=pvBase('LOBBY'); }},
   {g:'MÀN CHIẾU', id:'board', label:'Bảng chủ đề', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC=null; state=pvBase('BOARD', {winner:2, buzz_queue:[2], remaining:{vietnam:{1:10,2:10,3:10,4:10,total:40}}}); }},
-  {g:'MÀN CHIẾU', id:'level', label:'Chọn mức (bậc thang)', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC='vietnam'; state=pvBase('LEVEL', {topic:'vietnam', remaining:{vietnam:{1:10,2:10,3:10,4:10,total:40}}}); }},
+  {g:'MÀN CHIẾU', id:'level', label:'Chọn mức (bậc thang)', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC='vietnam'; state=pvBase('LEVEL', {topic:'vietnam', winner:2, buzz_queue:[2], remaining:{vietnam:{1:10,2:10,3:10,4:10,total:40}}}); }},
   {g:'MÀN CHIẾU · 5 THEME', id:'q-vietnam', label:'Câu hỏi — Việt Nam', run(){ pvQuestion('vietnam'); }},
   {g:'MÀN CHIẾU · 5 THEME', id:'q-hoahoc', label:'Câu hỏi — Hóa học', run(){ pvQuestion('hoahoc'); }},
   {g:'MÀN CHIẾU · 5 THEME', id:'q-tinhoc', label:'Câu hỏi — Tin học', run(){ pvQuestion('tinhoc'); }},
@@ -1052,7 +1098,7 @@ const PV_VIEWS = [
 function pvQuestion(topic) {
   who = {role:'viewer', team:null}; ROUTE_OVERRIDE = 'screen'; window.PV_TOPIC = topic;
   const q = PV_Q[topic];
-  state = pvBase('QUESTION', {topic, level:q.level, question:q, deadline:null});
+  state = pvBase('QUESTION', {topic, level:q.level, question:q, winner:2, buzz_queue:[2], deadline:null});
 }
 function pvPhone(team, st) {
   who = {role:'team', team}; ROUTE_OVERRIDE = 'phone';
