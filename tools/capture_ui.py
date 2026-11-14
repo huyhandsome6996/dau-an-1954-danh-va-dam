@@ -53,6 +53,17 @@ def run(preview, outdir):
                     page.evaluate('(v) => document.querySelector("[data-pv="+JSON.stringify(v)+"]").click()', view)
                     page.wait_for_timeout(60)
                     capture(page, '.proj', outdir / f'projector_{width}x{height}_{view}.png')
+                    if view == 'level':
+                        # Exclude decorative flag, intentionally outside step 4.
+                        staircase_overflow = page.evaluate('''() => [...document.querySelectorAll(".stair")].flatMap((el,i) => {
+                            const p = el.getBoundingClientRect();
+                            return [...el.querySelectorAll(".n,h3,.pts")].filter(n => {
+                                const r = n.getBoundingClientRect();
+                                return r.top < p.top - 2 || r.bottom > p.bottom + 2;
+                            }).map(n => [i+1,n.className,n.textContent.trim()]);
+                        })''')
+                        if staircase_overflow:
+                            problems.append(f'{width}x{height} / stairs outside cards: {staircase_overflow}')
                     if view.startswith('q-') and view[2:] in longest:
                         q = longest[view[2:]]
                         page.evaluate('q => { state.question = q; state.level = q.level; render(); }', q)
