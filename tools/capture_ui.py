@@ -39,7 +39,7 @@ def run(preview, outdir, strict=True):
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=['--no-sandbox'])
-            for width, height in ((1920, 1080), (1280, 720)):
+            for width, height in ((1920, 1080), (1366, 768), (1280, 720)):
                 context = browser.new_context(viewport={'width':width,'height':height}, reduced_motion='reduce')
                 page = context.new_page()
                 errors = []
@@ -76,19 +76,20 @@ def run(preview, outdir, strict=True):
                 problems.extend(f'{width}x{height} JS: {e}' for e in errors)
                 context.close()
 
-            context = browser.new_context(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True, reduced_motion='reduce')
-            page = context.new_page()
-            errors = []
-            page.on('pageerror', lambda exc: errors.append(str(exc)))
-            page.goto(url, wait_until='domcontentloaded')
-            page.add_style_tag(content=".pv-bar{display:none!important}.pv-phone-stage{inset:0!important}.pv-phone-frame{width:100vw!important;height:100dvh!important;border:0!important;border-radius:0!important;box-shadow:none!important}")
-            for view in PHONES:
-                page.evaluate('(v) => document.querySelector("[data-pv="+JSON.stringify(v)+"]").click()', view)
-                page.wait_for_timeout(50)
-                capture(page, '.phone-root', outdir / f'phone_390x844_{view}.png')
-            metrics.append({'viewport':'390x844 phone','console_errors':errors})
-            problems.extend(f'phone JS: {e}' for e in errors)
-            context.close()
+            for width, height in ((360,640),(390,844),(412,915)):
+                context = browser.new_context(viewport={'width':width,'height':height}, is_mobile=True, has_touch=True, reduced_motion='reduce')
+                page = context.new_page()
+                errors = []
+                page.on('pageerror', lambda exc: errors.append(str(exc)))
+                page.goto(url, wait_until='domcontentloaded')
+                page.add_style_tag(content=".pv-bar{display:none!important}.pv-phone-stage{inset:0!important}.pv-phone-frame{width:100vw!important;height:100dvh!important;border:0!important;border-radius:0!important;box-shadow:none!important}")
+                for view in PHONES:
+                    page.evaluate('(v) => document.querySelector("[data-pv="+JSON.stringify(v)+"]").click()', view)
+                    page.wait_for_timeout(50)
+                    capture(page, '.phone-root', outdir / f'phone_{width}x{height}_{view}.png')
+                metrics.append({'viewport':f'{width}x{height} phone','console_errors':errors})
+                problems.extend(f'{width}x{height} phone JS: {e}' for e in errors)
+                context.close()
 
             for width, height in ((1366,768),(390,844)):
                 context = browser.new_context(viewport={'width':width,'height':height}, reduced_motion='reduce')
