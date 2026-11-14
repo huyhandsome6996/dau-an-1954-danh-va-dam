@@ -113,3 +113,16 @@ Branch: `ui-upgrade-12-2` — tag mốc rollback: `pre-ui-upgrade` (commit cuố
 3. **Chạy thử 1 lượt chuông**: `/host` → MỞ TRẬN → MỞ CHUÔNG → đội bấm → bấm giúp chọn chủ đề + mức → chấm ĐÚNG — thấy +10 điểm nhảy lên dải điểm là hệ thống ngon.
 4. **Bật toàn màn hình máy chiếu**: mở `/screen` và bấm phím **K** (hoặc nút "Toàn màn hình" ở trang chủ trước khi vào `/screen`).
 5. Giữ **`/host` trên điện thoại/laptop của MC**; nếu service bị restart giữa trận, dùng **Xuất state / Nhập state** trong mục "Khác" để khôi phục điểm.
+
+ 
+---
+
+## Bổ sung: Tích hợp nhánh `ui-upgrade-12-2` vào `main` ngày 14/11/2026
+
+- Gộp theo yêu cầu chủ dự án để kiểm tra trên Render sau khi triển khai tự động.
+- Dùng merge commit với cả hai lịch sử làm cha; bảo toàn các thay đổi độc lập của `main`. Xử lý xung đột duy nhất ở tài liệu nhật ký bằng cách giữ nội dung gốc và thêm mục này.
+- Giao diện bổ sung: các trạng thái nút chuông điện thoại; điều chỉnh cỡ chữ cho khung máy chiếu 1920×1080; bảng chủ đề và bậc mức độ; cập nhật màn hình theo trạng thái mà không dựng lại câu hỏi không cần thiết; đồng bộ preview.
+- Quy trình test bổ sung: `tools/capture_ui.py`, `tools/qa_live_browser.py`, `.github/workflows/ui-visual.yml`, kiểm thử JavaScript và Python trong `.github/workflows/test.yml`. Bài kiểm thử timer có lệnh `start()` thừa đã được chỉnh mà không sửa engine.
+- Kiểm thử nhánh: GitHub Actions `43547461194` đạt; kiểm tra 103 ảnh trước + 103 ảnh sau ở 3 cỡ máy chiếu và 3 cỡ điện thoại, không có lỗi tràn chữ ở bản sau. Kịch bản Chromium thực tế trên máy chủ Uvicorn tạm: 4 điện thoại, 1 đội thắng, chọn lại chủ đề, cập nhật điểm, tải lại phiên, kết thúc: đạt; 0 lỗi console, 0 long task >100ms.
+- Tham chiếu `pre-ui-upgrade` đã tồn tại và trỏ đến `799e24530cb4068b0a94cc5e696c9ce7bea2d0cb`. Sau gộp, hãy dùng commit merge ngay trước đó làm mốc nếu cần rollback riêng lần tích hợp này.
+- Thông tin tự triển khai Render chỉ được xác nhận khi GitHub `main` và Render hoàn thành build; việc tạo merge commit không tự chứng minh deployment đã xong.

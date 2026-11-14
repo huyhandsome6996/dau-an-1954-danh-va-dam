@@ -109,18 +109,20 @@ function screenView(){let body='';switch(state.phase){
  case 'PODIUM':body=podiumView();break;
  default:body=`<div class="center-scr"><h1 class="disp">Đang chuẩn bị…</h1></div>`}
  const big=window.__bb?'<div class="bigboard" data-close-bb="1"><div class="panel"><h3 style="margin-bottom:10px">'+ico('trophy')+' Bảng xếp hạng</h3><div class="rank-list">'+state.teams.map(t=>rankRow(t)).join('')+'</div><p class="muted" style="font-size:13px;margin:8px 0 0">Chạm để đóng.</p></div></div>':'';
- return `<div class="proj"><div class="stage"><div class="scr">${body}</div>${scoreStrip()}</div></div>${big}`}
+ return `<div class="proj"><div class="stage" data-topic="${({vietnam:'vn',hoahoc:'hoa',tinhoc:'tin',nguvan:'van',kinhphap:'kt'})[state.question?.topic||state.topic]||'neutral'}"><div class="scr">${body}</div>${scoreStrip()}</div></div>${big}`}
 
 /* ============================================================
    ĐIỆN THOẠI /play — CHỈ 1 NÚT CHUÔNG
    ============================================================ */
 function phoneState(){const mine=state.winner===who.team;
- if(state.phase==='BUZZ')return{cls:'armed',main:'BẤM!',sub:'NHANH TAY LÊN',msg:'Chuông đã mở — đội bấm nhanh nhất được chọn chủ đề!'};
- if(mine&&(state.phase==='BOARD'||state.phase==='LEVEL'))return{cls:'winner',main:'ĐỘI MÌNH CHỌN!',sub:'MC ĐANG BẦU GIÚP',msg:'Giành quyền rồi! MC sẽ chọn chủ đề và mức giúp đội mình.'};
- if(mine&&state.phase==='QUESTION')return{cls:'winner',main:'TRẢ LỜI NGAY!',sub:'ĐỒNG HỒ ĐANG CHẠY',msg:'Câu hỏi đã chiếu — trả lời to, rõ nhé!'};
- if(state.phase==='BOARD'||state.phase==='LEVEL')return{cls:'late',main:'ĐỘI KHÁCH CHỌN',sub:'CHỜ LƯỢT SAU',msg:'Đội khác vừa giành quyền — lượt sau nhanh tay hơn nhé!'};
- if(state.phase==='QUESTION'||state.phase==='REVEAL')return{cls:'late',main:'ĐỘI KHÁC TRẢ LỜI',sub:'CHỜ LƯỢT SAU',msg:'Đội khác đang trả lời. Lượt sau nhanh tay hơn nhé!'};
- return{cls:'waiting',main:'CHỜ MC',sub:'CHƯA MỞ CHUÔNG',msg:'Chờ MC mở chuông rồi bấm giành quyền nhé…'}
+ // Presentation only: never fabricate a winner or alter button eligibility.
+ if((state.locked||[]).some(id=>Number(id)===Number(who.team)))return{cls:'locked',main:'TẠM KHÓA',sub:'CHỜ LƯỢT SAU',msg:'Đội bạn tạm bị khóa ở lượt này.'};
+ if(state.phase==='BUZZ')return{cls:'armed',main:'BẤM!',sub:'NHANH TAY',msg:'Bấm thật nhanh để giành quyền!'};
+ if(mine&&(state.phase==='BOARD'||state.phase==='LEVEL'))return{cls:'winner',main:'THẮNG RỒI!',sub:'CHỜ MC CHỌN',msg:'Đội bạn giành quyền trả lời!'};
+ if(mine&&state.phase==='QUESTION')return{cls:'winner',main:'TRẢ LỜI!',sub:'ĐỒNG HỒ CHẠY',msg:'Đội bạn đang có quyền trả lời!'};
+ if(mine&&state.phase==='REVEAL')return{cls:'winner',main:'XONG RỒI!',sub:'ĐỢI LƯỢT MỚI',msg:'Đội bạn vừa hoàn thành lượt trả lời.'};
+ if(state.winner&&['BOARD','LEVEL','QUESTION','REVEAL'].includes(state.phase))return{cls:'late',main:'CHỜ LƯỢT',sub:'ĐỘI KHÁC THẮNG',msg:'Đội khác nhanh hơn — sẵn sàng lượt kế tiếp!'};
+ return{cls:'waiting',main:'CHỜ MC',sub:'CHƯA MỞ CHUÔNG',msg:'Chờ MC mở chuông để bắt đầu.'}
 }
 function phoneView(){if(who.role!=='team')return loginBox(false);const me=state.teams.find(t=>t.id===who.team)||{name:'Đội?',color:'#FFD23F',score:0};const st=phoneState();
  return `<div class="phone-root ${st.cls}" style="--tc:${me.color};--tink:${inkFor(me.color)}">
@@ -183,15 +185,43 @@ function landingView(){return `<div class="proj landing"><main style="justify-co
 /* ============================================================
    Render chính
    ============================================================ */
+/* Cache only presentation nodes; SSE, API, score and buzzer logic are untouched. */
+let lastProjectorKey=null,lastProjectorStrip='';
 function render(){if(!state)return;
  const themed=state.phase==='QUESTION'||state.phase==='REVEAL';
  const t=window.PV_TOPIC??(themed?(state.question?.topic||state.topic||''):'');
  document.body.dataset.topic=t||'';
  document.body.dataset.phase=state.phase||'';
- document.body.classList.toggle('pv-nohead',cur()==='/play');
+ document.body.classList.toggle('pv-nohead',cur()==='/play'||(window.PV_MODE&&cur()==='phone'));
  document.body.classList.toggle('route-screen',cur()==='/screen'||cur()==='screen');
  renderDeco(themed?t:'');
- const r=cur();let html;
+ const r=cur();
+ // If question/topic/phase are unchanged, preserve their DOM and entrance
+ // animations. Score changes update the bottom strip; timer is updated in place.
+ if(r==='/screen'&&!window.PV_MODE&&app.querySelector('.proj')){
+  const stable=JSON.stringify([
+   state.phase,state.topic,state.winner,state.question?.id,state.verdict,state.awarded,
+   state.topics?.map(t=>[t.id,t.played,t.remaining_total]),
+   state.remaining,
+   state.teams?.map(t=>[t.id,t.name,t.color,t.connected])
+  ]);
+  if(stable===lastProjectorKey&&!window.__bb&&!app.querySelector('.bigboard')){
+   const newStrip=scoreStrip();
+   if(newStrip!==lastProjectorStrip){
+    const old=app.querySelector('.score-strip');
+    if(old){const holder=document.createElement('template');holder.innerHTML=newStrip;old.replaceWith(holder.content.firstElementChild)}
+    lastProjectorStrip=newStrip;
+   }
+   updateTimers();flashScores();
+   return;
+  }
+  lastProjectorKey=stable;
+ }else if(r==='/screen'){
+  lastProjectorKey=null;
+ }else{
+  lastProjectorKey=null;
+ }
+ let html;
  if(r==='/host')html=adminView();
  else if(r==='/play'||(window.PV_MODE&&r==='phone'))html=phoneView();
  else if(r==='/screen'||window.PV_MODE&&r==='screen')html=screenView();
@@ -206,6 +236,7 @@ function render(){if(!state)return;
    if(oldNode&&newNode&&oldNode.innerHTML!==newNode.innerHTML)oldNode.innerHTML=newNode.innerHTML;
   }
  }else app.innerHTML=html;
+ if(r==='/screen')lastProjectorStrip=scoreStrip();
  fitStage();fitQText();updateTimers();flashScores();
 }
 let drawnDecoTopic=null;

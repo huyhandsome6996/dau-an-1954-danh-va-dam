@@ -18,7 +18,7 @@ def inline_js(js):
 
 style = read('static/style.css')
 fonts = read('static/fonts.css')
-fonts_for_file = fonts.replace("url('/static/fonts/", "url('static/fonts/")  # file:// vẫn nạp được
+fonts_for_file = fonts.replace("url('/static/fonts/", "url('../static/fonts/")  # file:// vẫn nạp được
 app_js = read('static/app.js')
 pv_css = read('preview/pv.css')
 pv_js = read('preview/pv.js')

@@ -368,7 +368,7 @@ def test_idle_timer_check_does_not_mutate_game(game):
     v = e.snapshot()['version']
     assert e.tick() is False
     assert e.snapshot()['version'] == v
-    e.start()
+    # The fixture already called start(); repeat start() is a test error.
     assert e.tick() is False
     assert e.snapshot()['phase'] == 'WAIT'
 

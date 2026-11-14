@@ -547,3 +547,97 @@ body[data-topic="kinhphap"] .deco::before{background-image:repeating-linear-grad
   header.top{padding:8px 12px}
   .admin-status{margin-left:0}
 }
+
+/* =====================================================================
+   UI UPGRADE / PHONE: design-reference colours, minimal animations.
+   This section is visual only. Buzz is still handled by pointerdown.
+   ===================================================================== */
+.phone-root{background:#E5E7EB;transition:background-color .18s ease}
+.phone-root:has(.buzzer.armed){background:color-mix(in srgb,var(--tc) 70%,#fff)}
+.phone-root:has(.buzzer.winner){background:#52E3A4}
+.phone-root:has(.buzzer.late){background:#CBD5E1}
+.phone-root:has(.buzzer.locked){background:#FCA5A5}
+.phone-head{padding:calc(14px + env(safe-area-inset-top)) 17px 9px}
+.phone-head .tn{font-size:clamp(19px,5.3vw,25px);line-height:1.25}
+.phone-head .tn .sw{width:19px;height:19px;border-radius:6px;border-width:3px}
+.phone-head .conn{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:#FFFFFFB8;color:#065F46;font-family:var(--body);font-size:11px;letter-spacing:0}
+.phone-head .conn .dot{animation:none}
+.buzzer-zone{gap:26px;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
+.buzzer{width:clamp(210px,61vw,236px);max-height:min(61vw,236px);border-width:6px;background:#FFD23F;color:#14213D;box-shadow:0 10px 0 var(--ink);transition:transform .08s ease;gap:8px}
+.buzzer .bell-ico{width:56px;height:56px}
+.buzzer .main{font-size:clamp(29px,9vw,46px);line-height:1.15;text-align:center}
+.buzzer .sub{font-family:var(--body);font-size:clamp(11px,3vw,13px);opacity:.9}
+.buzzer.pressed{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}
+.buzzer.armed{background:#FFD23F;animation:pulse 1.15s ease-in-out infinite}
+.buzzer.waiting{background:#CBD5E1;color:#64748B;filter:none;border-color:#94A3B8;box-shadow:0 10px 0 #94A3B8}
+.buzzer.winner{background:#FFFFFF;color:#065F46}
+.buzzer.late{background:#E2E8F0;color:#64748B;filter:none;border-color:#94A3B8;box-shadow:0 10px 0 #94A3B8}
+.buzzer.locked{background:#FEE2E2;color:#991B1B;border-color:#7F1D1D;box-shadow:0 10px 0 #7F1D1D}
+.buzzer.locked::after{content:"";display:none}
+.buzzer-msg{max-width:28ch;color:#14213D;font-family:var(--body);font-size:clamp(15px,4.4vw,19px);line-height:1.35}
+.phone-foot{display:none}
+@media(prefers-reduced-motion:reduce){.buzzer.armed{animation:none}}
+
+/* UI UPGRADE / PERFORMANCE. Avoid expensive paint & needless animations. */
+.bigboard{backdrop-filter:none}
+.deco .motif{animation:none}
+.deco::before{animation:none!important}
+body.route-screen[data-topic="nguvan"] .deco::before{background-image:repeating-linear-gradient(0deg,rgba(43,26,18,.045) 0 2px,transparent 2px 7px),radial-gradient(ellipse at 15% 10%,rgba(194,64,43,.12),transparent 50%)}
+.timer.urgent{animation:none}
+.phone-root .phone-head .conn .dot{animation:none}
+.proj .q-text,.proj .disp{line-height:1.2}
+.proj .opts .opt{overflow-wrap:anywhere}
+.proj .qcard{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.deco .motif{animation:none!important}.reveal-word{animation:none!important}}
+
+/* ===================================================================
+   1920x1080 STAGE TYPOGRAPHY
+   The stage itself scales to 1280x720 / 1366x768. Viewport-relative
+   text units would be scaled twice, producing tiny unreadable labels.
+   These font sizes are authored in native 1920x1080 stage pixels.
+   =================================================================== */
+.proj{z-index:2}
+.stage .pick-view .winner-strip .ws-name{font-size:54px;line-height:1.22}
+.stage .pick-view .winner-strip .ws-tag{font-size:17px}
+.stage .pick-view .winner-strip .ws-sub{font-size:21px}
+.stage .pick-view .winner-strip .ws-ico{width:62px;height:62px}
+.stage .topic-board .topic-badge,.stage .topic-board .chip{font-size:22px}
+.stage .topic-board .topic-badge svg{width:24px;height:24px}
+body.route-screen[data-phase="BOARD"] .stage .topic-board .lobby-head h1{font-size:78px;line-height:1.2}
+body.route-screen[data-phase="BOARD"] .stage .topic-board .lobby-head p{font-size:23px;line-height:1.4}
+body.route-screen[data-phase="BOARD"] .stage .pick-view .topic-tile{min-height:235px;padding:20px 28px;gap:5px}
+body.route-screen[data-phase="BOARD"] .stage .topic-tile .t-ico{width:66px;height:66px}
+body.route-screen[data-phase="BOARD"] .stage .topic-tile h3{font-size:40px;line-height:1.19}
+body.route-screen[data-phase="BOARD"] .stage .topic-tile small{font-size:17px;line-height:1.35}
+body.route-screen[data-phase="BOARD"] .stage .topic-tile .remain{font-size:16px;line-height:1.25}
+body.route-screen[data-phase="LEVEL"] .stage .lv-scr .lv-title{font-size:84px;line-height:1.2}
+body.route-screen[data-phase="LEVEL"] .stage .stair .n{font-size:102px;line-height:1}
+body.route-screen[data-phase="LEVEL"] .stage .stair h3{font-size:31px;line-height:1.2}
+body.route-screen[data-phase="LEVEL"] .stage .stair .pts{font-size:25px}
+body.route-screen[data-phase="LEVEL"] .stage .stair .sec,
+body.route-screen[data-phase="LEVEL"] .stage .stair .remain{font-size:16px;line-height:1.35}
+body.route-screen[data-phase="LEVEL"] .stage .stair{padding:26px 24px;gap:9px}
+body.route-screen[data-phase="QUESTION"] .stage .qa-main .q-text,
+body.route-screen[data-phase="REVEAL"] .stage .qa-main .q-text{font-size:60px;line-height:1.24}
+body.route-screen[data-phase="QUESTION"] .stage .qa-main .q-text.q-fit1,
+body.route-screen[data-phase="REVEAL"] .stage .qa-main .q-text.q-fit1{font-size:50px}
+body.route-screen[data-phase="QUESTION"] .stage .qa-main .q-text.q-fit2,
+body.route-screen[data-phase="REVEAL"] .stage .qa-main .q-text.q-fit2{font-size:42px}
+body.route-screen .stage .qa-main .opt{font-size:34px;min-height:126px;padding:18px 26px;line-height:1.23}
+body.route-screen .stage .qa-main .opt.o-fit1{font-size:29px}
+body.route-screen .stage .qa-main .opt.o-fit2{font-size:25px}
+body.route-screen .stage .qa-main .opt .letter{width:75px;height:75px;font-size:40px}
+body.route-screen .stage .q-head .topic-badge,
+body.route-screen .stage .q-head .level-badge{font-size:23px;line-height:1.2}
+body.route-screen .stage .q-head .owner-chip{font-size:19px;line-height:1.22}
+body.route-screen .stage .score-strip .strip-card .nm{font-size:27px;line-height:1.2}
+body.route-screen .stage .score-strip .strip-card .tag{font-size:47px}
+/* Keep controls comfortably tappable on an actual host phone. */
+.admin-wrap .sa-card .adj button{min-height:48px}
+.admin-wrap .btn{min-height:48px}
+
+/* Four-step difficulty view: labels must remain inside the shorter stairs. */
+body.route-screen[data-phase="LEVEL"] .stage .lv-scr .stair .sec,
+body.route-screen[data-phase="LEVEL"] .stage .lv-scr .stair .remain{display:none}
+body.route-screen[data-phase="LEVEL"] .stage .pick-view .stair:nth-child(1){height:max(44%,295px)}
+body.route-screen[data-phase="LEVEL"] .stage .pick-view .stair:nth-child(2){height:max(56%,325px)}
