@@ -4,8 +4,8 @@
   "teams": [
     {"id": 1, "name": "Đội 1", "color": "#FF5D8F"},
     {"id": 2, "name": "Đội 2", "color": "#2563EB"},
-    {"id": 3, "name": "Đội 3", "color": "#52E3A4"},
-    {"id": 4, "name": "Đội 4", "color": "#FF8A3D"}
+    {"id": 3, "name": "Đội 3", "color": "#FFD23F"},
+    {"id": 4, "name": "Đội 4", "color": "#52E3A4"}
   ],
   "levels": [
     {"level": 1, "name": "Khởi động", "points": 10, "timer": 15},
