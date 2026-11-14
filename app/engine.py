@@ -50,6 +50,11 @@ class Engine:
         self.levels = {l['level']: l for l in self.config['levels']}
         self.topics = {t['id']: t for t in self.config['topics']}
         self.lock = threading.RLock()
+        setup = sqlite3.connect(self.path)
+        try:
+            setup.execute('PRAGMA journal_mode=WAL')
+        finally:
+            setup.close()
         with self.tx() as c:
             c.executescript('''
             CREATE TABLE IF NOT EXISTS state(id INTEGER PRIMARY KEY CHECK(id=1), data TEXT NOT NULL);
@@ -78,8 +83,6 @@ class Engine:
         with self.lock:
             c = sqlite3.connect(self.path, timeout=5, isolation_level=None)
             c.row_factory = sqlite3.Row
-            c.execute('PRAGMA journal_mode=WAL')
-            c.execute('PRAGMA busy_timeout=5000')
             c.execute('BEGIN IMMEDIATE')
             try:
                 yield c
@@ -87,6 +90,17 @@ class Engine:
             except Exception:
                 c.rollback()
                 raise
+            finally:
+                c.close()
+
+    @contextmanager
+    def read(self):
+        """Read snapshot/session data without reserving a write lock."""
+        with self.lock:
+            c = sqlite3.connect(self.path, timeout=5, isolation_level=None)
+            c.row_factory = sqlite3.Row
+            try:
+                yield c
             finally:
                 c.close()
 
@@ -427,7 +441,7 @@ class Engine:
 
     # ---------- xuất/nhập ----------
     def export(self):
-        with self.tx() as c:
+        with self.read() as c:
             s = self.get(c)
             teams = [dict(r) for r in c.execute('SELECT id,name,color,score,correct FROM teams')]
         return {'app': 'duong-len-dinh-12-2', 'exported_at': self.clock(), 'state': s, 'teams': teams}
@@ -459,15 +473,21 @@ class Engine:
 
     # ---------- tick & snapshot ----------
     def tick(self):
+        # Ordinary deadline checks are reads, not write transactions.
+        with self.read() as c:
+            s = self.get(c)
+        if s['phase'] != 'QUESTION' or not s['deadline'] or self.clock() < s['deadline']:
+            return False
         with self.tx() as c:
             s = self.get(c)
             if s['phase'] != 'QUESTION' or not s['deadline'] or self.clock() < s['deadline']:
-                return
+                return False
             s.update(phase='REVEAL', verdict='timeout', deadline=None, paused=False, frozen_ms=None)
             self.audit(c, s, None, 'TIMEOUT'); self.save(c, s)
+        return True
 
     def snapshot(self, role=None):
-        with self.tx() as c:
+        with self.read() as c:
             s = self.get(c)
             teams = [dict(r) for r in c.execute(
                 'SELECT id,name,color,score,correct,qr_version FROM teams ORDER BY id')]

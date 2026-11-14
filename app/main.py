@@ -81,11 +81,11 @@ async def broadcast():
         queue.put_nowait(True)
 
 async def timer():
-    previous = -1
+    # Commands broadcast their changes; only timeout transitions need a push.
     while True:
-        engine.tick(); version = engine.snapshot()['version']
-        if previous != version: await broadcast(); previous = version
-        await asyncio.sleep(.1)
+        if engine.tick():
+            await broadcast()
+        await asyncio.sleep(.15)
 
 @asynccontextmanager
 async def lifespan(app):
@@ -131,7 +131,7 @@ async def rule_error(request, exc): return JSONResponse({'error': str(exc)}, sta
 
 def identity(request):
     token = request.cookies.get('quiz_session', '')
-    with engine.tx() as c:
+    with engine.read() as c:
         row = c.execute('SELECT role,team FROM sessions WHERE token=? AND expires>?',
                         (digest(token), int(time.time()))).fetchone()
     return dict(row) if row else {'role': 'viewer', 'team': None}
