@@ -109,7 +109,7 @@ function screenView(){let body='';switch(state.phase){
  case 'PODIUM':body=podiumView();break;
  default:body=`<div class="center-scr"><h1 class="disp">Đang chuẩn bị…</h1></div>`}
  const big=window.__bb?'<div class="bigboard" data-close-bb="1"><div class="panel"><h3 style="margin-bottom:10px">'+ico('trophy')+' Bảng xếp hạng</h3><div class="rank-list">'+state.teams.map(t=>rankRow(t)).join('')+'</div><p class="muted" style="font-size:13px;margin:8px 0 0">Chạm để đóng.</p></div></div>':'';
- return `<div class="proj"><div class="stage"><div class="scr">${body}</div>${scoreStrip()}</div></div>${big}`}
+ return `<div class="proj"><div class="stage" data-topic="${({vietnam:'vn',hoahoc:'hoa',tinhoc:'tin',nguvan:'van',kinhphap:'kt'})[state.question?.topic||state.topic]||'neutral'}"><div class="scr">${body}</div>${scoreStrip()}</div></div>${big}`}
 
 /* ============================================================
    ĐIỆN THOẠI /play — CHỈ 1 NÚT CHUÔNG

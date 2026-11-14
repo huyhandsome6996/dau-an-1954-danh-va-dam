@@ -78,7 +78,7 @@ const PV_VIEWS = [
   {g:'ĐIỆN THOẠI', id:'p-armed', label:'CHUÔNG MỞ — BẤM!', run(){ pvPhone(1, pvBase('BUZZ', {topic:'hoahoc', question:PV_Q.hoahoc, deadline:Date.now()+9000})); }},
   {g:'ĐIỆN THOẠI', id:'p-winner', label:'Đội mình được trả lời', run(){ pvPhone(1, pvBase('BOARD', {topic:'hoahoc', question:PV_Q.hoahoc, winner:1, buzz_queue:[1]})); }},
   {g:'ĐIỆN THOẠI', id:'p-late', label:'Đội khác nhanh hơn', run(){ pvPhone(3, pvBase('BOARD', {topic:'hoahoc', question:PV_Q.hoahoc, winner:2, buzz_queue:[2]})); }},
-  {g:'ĐIỆN THOẠI', id:'p-locked', label:'Đội khác đang trả lời', run(){ pvPhone(3, pvBase('QUESTION', {topic:'hoahoc', question:PV_Q.hoahoc, winner:1})); }},
+  {g:'ĐIỆN THOẠI', id:'p-locked', label:'Đội bị khóa (demo)', run(){ pvPhone(3, pvBase('QUESTION', {topic:'hoahoc', question:PV_Q.hoahoc, winner:1, locked:[3]})); }},
   {g:'MC', id:'admin', label:'Bảng điều khiển', run(){ who={role:'host', team:null}; ROUTE_OVERRIDE='/host'; window.PV_TOPIC='hoahoc'; state=pvBase('BOARD', {topic:'hoahoc', level:3, question:PV_Q.hoahoc, winner:2, buzz_queue:[2], last_score:null}); invites=[{id:1,name:'Đội 1',username:'doi1',password:'XK42-PQ7Z',connected:true,url:'#'},{id:2,name:'Đội 2',username:'doi2',password:'MN89-AB1C',connected:true,url:'#'},{id:3,name:'Đội 3',username:'doi3',password:'TT55-DE9F',connected:true,url:'#'},{id:4,name:'Đội 4',username:'doi4',password:'GH13-IK2L',connected:false,url:'#'}]; }}
 ];
 
