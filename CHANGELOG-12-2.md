@@ -4,6 +4,23 @@ Nhật ký làm việc tự động qua đêm cho trò chơi lớp 12/2. Mọi q
 
 ---
 
+## 14/11/2026 (buổi 2) — Banner đội thắng to rõ · chủ đề chơi rồi vẫn chọn lại · chống lag bấm nút
+
+Phản hồi trực tiếp khi chạy thử lớp:
+
+1. **Máy chiếu hiện rõ đội vừa giành quyền**: khi có đội bấm chuông thắng, màn `/screen` hiện ngay băng rôn lớn màu của đội (tên đội chữ khổng lồ + nhãn "GIÀNH QUYỀN TRẢ LỜI" + dòng "MC đang bấm giúp…") nằm chung với bảng chọn chủ đề/bậc chọn mức — không còn dải chữ nhỏ dễ bỏ sót.
+2. **Chủ đề đã chơi vẫn chọn lại được**: engine vốn không cấm (chỉ hết chọn khi hết câu), nhưng CSS cũ làm mờ tile "ĐÃ CHƠI" trông như bị khóa → đã bỏ làm mờ, giữ dải chữ nhỏ; nhãn đổi thành "Đã chơi · vẫn chọn lại được"; bảng MC ghi rõ luật. Thêm test `test_played_topic_can_be_reselected` chốt hành vi này.
+3. **Chống lag (bấm nút êm hơn hẳn)**:
+   - `/api/host/action` & `/api/team/action` trả kèm snapshot mới (local echo) — UI cập nhật sau **1** lượt mạng thay vì 3 (POST → SSE → GET `/api/state`).
+   - SSE gởi đúng vai trò từng máy (host nhận cả đáp án) → bỏ bước fetch lại sau 250ms của bảng MC.
+   - Client bỏ qua snapshot trùng `version` và gộp vẽ theo `requestAnimationFrame` — không vẽ lại DOM thừa.
+   - Rớt mạng có polling dự phòng 2s/lần đến khi SSE nối lại.
+   - Lưu ý vật lý: máy chủ Render đang ở region xa (mặc định); tạo lại service ở **Singapore** sẽ giảm ~200ms mỗi lần bấm.
+
+Máy chiếu giờ chỉ hiển thị (không bấm được chọn chủ đề/mức trên màn lớn — chọn trên điện thoại MC). `?v=20261114-5`.
+
+---
+
 ## 14/11/2026 — Đổi luồng chơi theo yêu cầu chủ dự án: giành quyền TRƯỚC, chọn chủ đề SAU
 
 Chủ dự án yêu cầu đảo trình tự mỗi lượt. Luồng mới (engine + 3 client + tests):

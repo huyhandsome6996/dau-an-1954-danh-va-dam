@@ -115,6 +115,9 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 /* ---------- Khung máy chiếu: full màn hình, không cuộn ---------- */
 .proj{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
 .proj main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2vh,26px) clamp(16px,3vw,44px);position:relative;z-index:2}
+/* Màn có banner đội thắng (BOARD/LEVEL) nội dung cao: căn lên đỉnh + cuộn được,
+   tránh banner tràn lên đè mất header của trang. */
+.proj main:has(.pick-view){justify-content:flex-start;overflow-y:auto}
 .deco{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;transition:opacity .6s var(--ease)}
 .deco svg{position:absolute}
 
@@ -162,6 +165,11 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 @media (max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* --- Bảng chủ đề --- */
+.pick-view{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,22px);width:100%}
+.pick-view .lobby-head h1{font-size:clamp(26px,3.6vw,54px)}
+.pick-view .lobby-head p{font-size:clamp(13px,1.4vw,18px)}
+.pick-view .topic-tile{min-height:clamp(110px,19vh,170px)}
+.pick-view .stairs{height:min(34vh,300px)}
 .topic-board{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3vh,30px)}
 .topic-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,22px);width:100%}
 .topic-tile{
@@ -180,8 +188,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .topic-tile h3{font-size:clamp(16px,1.75vw,26px)}
 .topic-tile small{font-family:var(--mono);font-weight:700;font-size:clamp(10px,.9vw,12px);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .topic-tile .remain{margin-top:auto;font-family:var(--mono);font-size:clamp(11px,1vw,13px);font-weight:700;border:2px solid currentColor;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.25)}
-.topic-tile:not(:disabled):hover{transform:translate(-3px,-3px) rotate(0deg);box-shadow:10px 10px 0 var(--ink)}
-.topic-tile.played{opacity:.42;filter:saturate(.4)}
+/* Chủ đề đã chơi: giữ nguyên màu sắc — vẫn chọn lại được; chỉ dải chữ "ĐÃ CHƠI" nhỏ ở góc để phân biệt. */
 .topic-tile.played::after{content:"ĐÃ CHƠI";position:absolute;top:12px;right:-34px;transform:rotate(35deg);background:var(--ink);color:#fff;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.1em;padding:5px 40px}
 @media (max-width:900px){.topic-grid{grid-template-columns:repeat(2,1fr)}.topic-tile:last-child{grid-column:1/-1}}
 
@@ -202,9 +209,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .stair:nth-child(2){height:58%;background:var(--cyan)}
 .stair:nth-child(3){height:72%;background:var(--orange)}
 .stair:nth-child(4){height:86%;background:var(--pink)}
-.stair:not(:disabled):hover{transform:translateY(-8px);box-shadow:10px 10px 0 var(--ink)}
-.stair:disabled{opacity:.4}
-.stair.empty::after{content:"HẾT CÂU";font-family:var(--mono);font-weight:700;font-size:11px;color:var(--red)}
 .peak-flag{align-self:flex-end;margin-left:-6px;margin-bottom:2px;display:flex;flex-direction:column;align-items:center}
 .peak-flag .peak{width:clamp(90px,9vw,150px)}
 .peak-label{font-family:var(--head);font-weight:800;font-size:clamp(12px,1.2vw,16px);background:var(--yellow);border:3px solid var(--ink);border-radius:10px;padding:4px 12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
@@ -254,14 +258,15 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 @media (max-width:760px){.opts{grid-template-columns:1fr}}
 .short-hint{font-family:var(--mono);font-weight:700;font-size:clamp(12px,1.2vw,16px);text-align:center;color:var(--ink-soft)}
 
-/* --- Kết quả chuông --- */
-.buzz-result{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,20px)}
+/* --- Đội vừa giành quyền: băng rôn to, rõ, màu đội --- */
 .flood{position:fixed;inset:0;z-index:0;background:var(--win-color);opacity:.16;transition:background-color .6s var(--ease)}
-.buzz-result .win-name{
-  font-family:var(--head);font-weight:800;font-size:clamp(38px,7vw,96px);line-height:1.02;color:var(--win-color);
-  text-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);animation:pop .6s var(--ease) both;
-}
-.buzz-result .win-tag{font-family:var(--mono);font-weight:700;letter-spacing:.18em;font-size:clamp(13px,1.4vw,18px);text-transform:uppercase}
+.winner-strip{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2vh,12px);background:var(--tc);color:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink);padding:clamp(14px,2.6vh,30px) clamp(22px,4vw,54px);animation:pop .5s var(--ease) both;max-width:min(92vw,900px)}
+.winner-strip .ws-ico{width:clamp(32px,3.6vw,50px);height:clamp(32px,3.6vw,50px);display:grid;place-items:center;background:rgba(255,255,255,.24);border-radius:14px}
+.winner-strip .ws-ico svg{width:68%;height:68%}
+.winner-strip .ws-name{font-family:var(--head);font-weight:800;font-size:clamp(34px,6vw,76px);line-height:1.04;text-shadow:3px 3px 0 rgba(0,0,0,.22);text-align:center}
+.winner-strip .ws-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;letter-spacing:.18em;font-size:clamp(12px,1.3vw,17px);text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:7px 20px}
+.winner-strip .ws-tag svg{width:16px;height:16px}
+.winner-strip .ws-sub{font-weight:700;font-size:clamp(13px,1.5vw,19px);color:rgba(255,255,255,.94);text-align:center;margin:0}
 .queue-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .queue-chip{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:999px;background:var(--topic-panel);box-shadow:var(--shadow-sm);padding:7px 16px;font-family:var(--head);font-weight:800;font-size:clamp(12px,1.2vw,16px)}
 .queue-chip .n{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:12px;background:var(--yellow)}
@@ -544,8 +549,15 @@ function topicObj(id){return (state?.topics||[]).find(t=>t.id===id)||null}
 
 /* ---------- phép lệnh MC (xếp hàng để không gửi chồng) ---------- */
 let actQ=Promise.resolve();
-function act(url,body,onDone){const job=async()=>{pending=true;render();try{await api(url,{...body,round:state?.round??undefined});await resync();if(onDone)onDone(true)}catch(e){toast(e.message);if(onDone)onDone(false)}finally{pending=false;render()}};actQ=actQ.then(job,job);return actQ}
-async function resync(){try{state=await api('/api/state')}catch(e){}}
+function act(url,body,onDone){const job=async()=>{pending=true;render();try{const r=await api(url,{...body,round:state?.round??undefined});if(r&&r.phase)applyState(r);else await resync();if(onDone)onDone(true)}catch(e){toast(e.message);if(onDone)onDone(false)}finally{pending=false;scheduleRender()}};actQ=actQ.then(job,job);return actQ}
+async function resync(){try{applyState(await api('/api/state'))}catch(e){}}
+/* Chống lag: response của chính nút vừa bấm mang theo state mới → hiển thị ngay
+   (1 lượt mạng thay vì 3). Snapshot SSE trùng version thì bỏ qua; nhiều cập nhật
+   trong cùng một khung hình chỉ vẽ 1 lần qua requestAnimationFrame. */
+let renderedVersion=-1;
+function applyState(next){if(!next||!next.phase)return;offset=next.server_now-Date.now();if(next.version===renderedVersion)return;renderedVersion=next.version;state=next;scheduleRender()}
+let rafQ=false;
+function scheduleRender(){if(rafQ)return;rafQ=true;requestAnimationFrame(()=>{rafQ=false;render()})}
 
 /* ============================================================
    MÁY CHIẾU /screen
@@ -559,22 +571,22 @@ function timerHtml(rem){if(rem==null)return '';const total=((state.levels||[]).f
 function pctRemaining(){if(!state.deadline&&!state.frozen_ms)return null;if(state.paused||state.frozen_ms)return state.frozen_ms??state.remaining_ms??0;return Math.max(0,state.deadline-(Date.now()+offset))}
 function optionsGrid(q,mark){if(!q.options)return `<p class="short-hint">✏️ ĐỘI TRẢ LỜI MIỆNG — MC CHẤM ĐÚNG / SAI</p>`;const showKey=state.phase==='REVEAL';return `<div class="opts">${Object.entries(q.options).map(([k,v])=>{let cls='';if(showKey){if(q.answer===k)cls='good';else cls='dim'}return `<div class="opt ${cls}"><span class="letter">${k}</span><span>${esc(v)}</span></div>`}).join('')}</div>`}
 function questionView(){const q=state.question;return `<div>${qHead()}<p class="q-text ${state.topics?.find(t=>t.id===q.topic)?.id==='tinhoc'?'':''}">${esc(q.question)}${topicObj(q.topic)?.id==='tinhoc'?'<span class="cursor"></span>':''}</p>${optionsGrid(q)}</div>`}
-function winnerBanner(sub){const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="buzz-result" style="min-height:0"><div class="flood" style="--win-color:${w.color}"></div><p class="win-tag">${ico('bell')} ${esc(w.name||'')} GIÀNH QUYỀN CHỌN</p><p class="muted" style="font-weight:600;margin:0">${sub||''}</p></div>`}
+function winnerBanner(sub){const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="flood" style="--win-color:${w.color}"></div><div class="winner-strip" style="--tc:${w.color||'#FFD23F'}"><span class="ws-ico">${ico('trophy')}</span><span class="ws-name">${esc(w.name||'…')}</span><span class="ws-tag">${ico('bell')} GIÀNH QUYỀN TRẢ LỜI</span>${sub?`<span class="ws-sub">${sub}</span>`:''}</div>`}
 function waitView(){return `<div class="lobby-head" style="margin:0"><p class="eyebrow" style="justify-content:center">LƯỢT ${(state.round||0)+1}</p><h1>${words('Sẵn sàng…')}</h1><p class="muted" style="font-weight:600">MC sắp mở chuông — đội bấm nhanh nhất sẽ giành quyền chọn chủ đề!</p></div>`}
 function buzzOpenView(){return `<div class="lobby-head" style="margin:0"><p class="eyebrow" style="justify-content:center">LƯỢT ${(state.round||0)+1}</p><h1>${words('CHUÔNG ĐÃ MỞ!')}</h1><p class="muted" style="font-weight:600">Đội bấm nhanh nhất trên điện thoại sẽ giành quyền chọn chủ đề — bấm ngay!</p></div>`}
 function revealView(){const q=state.question;const v=state.verdict;const head=v==='correct'?`${words('CHÍNH XÁC!')} +${state.awarded??''}đ`:v==='wrong'?`${words('CHƯA ĐÚNG')}`:`${words('HẾT GIỜ')}`;
  const ansText=q.options?q.options[q.answer]:q.answer;const tp=topicObj(q.topic);
  return `<div class="reveal-wrap"><p class="eyebrow" style="justify-content:center">${head}</p><div class="reveal-key"><span class="k">${q.options?q.answer:'✎'}</span><span>${esc(ansText)}</span></div>${q.options?optionsGrid(q):''}<div class="reveal-explain">${ico('sparkles')} ${esc(q.explanation||'')}</div></div>`}
-function stairsView(){const tp=topicObj(state.topic);const rem=state.remaining?.[state.topic]||{};return `<div class="topic-board" style="gap:clamp(8px,2vh,18px)"><div style="display:flex;align-items:center;gap:12px"><span class="topic-badge">${ico(topicIcon(tp))} ${esc(tp?.name||'')}</span><span class="chip">CHỌN MỨC ĐỘ</span></div><div class="stairs">${(state.levels||[]).map(l=>{const n=rem[l.level]??0;return `<button class="stair" data-level="${l.level}" ${n?'':'disabled'}><span class="lv">MỨC ${l.level}</span><h3>${esc(l.name)}</h3><span class="pts">+${l.points}</span><span class="sec">${ico('timer')} ${l.timer}s</span><span class="remain">${n?`${n} câu còn lại`:'Hết câu'}</span></button>`}).join('')}<div class="peak-flag">${ico('mountain')}<span class="peak-label">ĐỈNH 12/2</span></div></div></div>`}
-function topicBoard(){return `<div class="topic-board"><div class="lobby-head" style="margin:0"><h1>${words('Chọn chủ đề')}</h1><p>Nhấn vào một chủ đề — mỗi chủ đề có 4 mức độ, càng cao càng nhiều điểm.</p></div><div class="topic-grid">${(state.topics||[]).map(t=>`<button class="topic-tile ${t.played?'played':''}" data-topic="${t.id}" style="--tt:${t.color};--tt-ink:${t.ink||'#fff'}" ${t.remaining_total?'':'disabled'}><span class="t-ico">${ico(topicIcon(t))}</span><h3>${esc(t.name)}</h3><small>${t.remaining_total} câu còn lại</small><span class="remain">${t.played?'Đã chơi · vào lại được':'Chưa chơi'}</span></button>`).join('')}</div></div>`}
+function stairsView(){const tp=topicObj(state.topic);const rem=state.remaining?.[state.topic]||{};return `<div class="topic-board" style="gap:clamp(8px,2vh,18px)"><div style="display:flex;align-items:center;gap:12px"><span class="topic-badge">${ico(topicIcon(tp))} ${esc(tp?.name||'')}</span><span class="chip">CHỌN MỨC ĐỘ</span></div><div class="stairs">${(state.levels||[]).map(l=>{const n=rem[l.level]??0;return `<div class="stair"><span class="lv">MỨC ${l.level}</span><h3>${esc(l.name)}</h3><span class="pts">+${l.points}</span><span class="sec">${ico('timer')} ${l.timer}s</span><span class="remain">${n?`${n} câu còn lại`:'Hết câu'}</span></div>`}).join('')}<div class="peak-flag">${ico('mountain')}<span class="peak-label">ĐỈNH 12/2</span></div></div></div>`}
+function topicBoard(){return `<div class="topic-board"><div class="lobby-head" style="margin:0"><h1>${words('Chọn chủ đề')}</h1><p>Đội giành quyền hãy hô to chủ đề muốn chọn — MC đang bấm giúp trên máy điều khiển!</p></div><div class="topic-grid">${(state.topics||[]).map(t=>`<div class="topic-tile ${t.played?'played':''}" style="--tt:${t.color};--tt-ink:${t.ink||'#fff'}"><span class="t-ico">${ico(topicIcon(t))}</span><h3>${esc(t.name)}</h3><small>${t.remaining_total} câu còn lại</small><span class="remain">${t.played?'Đã chơi · vẫn chọn lại được':'Chưa chơi'}</span></div>`).join('')}</div></div>`}
 function lobby(){return `<div><div class="lobby-head"><h1>${words('ĐƯỜNG LÊN ĐỈNH 12/2')}</h1><p>${words('Lớp 12/2 – Bứt tốc về đích')}</p><p class="muted" style="font-weight:600">Quét mã QR của đội mình để cầm chuông. Mỗi đội một mã — điện thoại nào quét mã đội nào sẽ cầm chuông cho đội đó.</p></div><div class="team-grid">${(state.teams||[]).map(t=>{const inv=joinLinks.find(i=>i.id===t.id);return `<article class="team-card" style="--tc:${t.color}"><h3>${esc(t.name)}</h3><div class="qr">${inv?`<img src="/api/qr/${t.id}.svg" alt="QR vào đội ${esc(t.name)}">`:`<span class="muted" style="font-size:11px;padding:8px">Đang nạp mã QR…</span>`}</div><span class="joined ${t.connected?'':'off'}">${t.connected?'✓ ĐÃ CÓ NGƯỜI CẦM CHUÔNG':'CHƯA CÓ AI'}</span><span class="hint">Vào muộn? Quét lại là vào được ngay.</span></article>`}).join('')}</div></div>`}
 function podiumView(){const [a,b,c]=state.teams;const step=(t,cls,medal,crownIco)=>t?`<div class="step ${cls}" style="--tc:${t.color}">${crownIco?`<span class="crown">${crownIco}</span>`:''}<span class="medal">${medal}</span><span class="nm">${esc(t.name)}</span><span class="pt">${t.score}đ</span></div>`:'';return `<div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="lobby-head" style="margin:0"><h1>${words('BỤC VINH DANH 12/2')}</h1></div><div class="podium">${step(state.teams[1],'p2','🥈')}${step(state.teams[0],'p1','🥇',ico('crown'))}${step(state.teams[2],'p3','🥉')}</div><div class="rank-list" style="max-width:700px">${state.teams.slice(3).map(t=>rankRow(t)).join('')}</div><p class="muted mono" style="font-size:13px">Cảm ơn các đội — chúc lớp 12/2 bứt tốc về đích!</p></div>`}
 function screenView(){let body='';switch(state.phase){
  case 'LOBBY':body=lobby();break;
  case 'WAIT':body=waitView();break;
  case 'BUZZ':body=buzzOpenView();break;
- case 'BOARD':body=winnerBanner('MC đang chọn chủ đề giúp đội này…')+topicBoard();break;
- case 'LEVEL':body=winnerBanner('Đang chọn mức độ giúp đội này…')+stairsView();break;
+ case 'BOARD':body=`<div class="pick-view">${winnerBanner('MC đang bấm giúp đội này chọn chủ đề…')}${topicBoard()}</div>`;break;
+ case 'LEVEL':body=`<div class="pick-view">${winnerBanner('MC đang bấm giúp đội này chọn mức độ…')}${stairsView()}</div>`;break;
  case 'QUESTION':body=questionView();break;
  case 'REVEAL':body=revealView();break;
  case 'PODIUM':body=podiumView();break;
@@ -614,7 +626,7 @@ function questionCtl(){const q=state.question;if(state.phase!=='QUESTION'||!q)re
  const w=state.teams.find(t=>t.id===state.winner)||{};
  return `<div class="panel"><h3>${ico('bell')} Câu đang chiếu <span class="tag">CÂU ${state.round} · ${esc(w.name||'')} TRẢ LỜI</span></h3><p style="font-weight:700;font-size:16px;margin:0">${esc(q.question)}</p>${key}<div class="judge-row"><button class="btn good" data-judge="correct">${ico('check')} ĐÚNG +${lvPoints(q.level)}đ</button><button class="btn danger" data-judge="wrong">${ico('x')} SAI ${state.settings?.deduct_on_wrong?`−${state.settings.deduct_points}đ`:''}</button></div><div class="ctl-row"><button class="btn ghost" data-host="${state.paused?'resume':'pause'}">${state.paused?ico('play')+' Tiếp tục giờ':ico('pause')+' Tạm dừng giờ'}</button><button class="btn ghost" data-host="reset_timer">${ico('timer')} Đặt lại đồng hồ</button><button class="btn ghost" data-host="skip">${ico('rotate')} Bỏ câu này</button><button class="btn ghost" data-host="reveal">${ico('eye')} Hiện đáp án</button>${state.wrong_shown&&state.settings?.rearm_after_wrong!==false?`<button class="btn ghost" data-host="rearm">${ico('bell')} Mở lại chuông (lượt bấm mới)</button>`:''}</div><p class="muted" style="font-size:12.5px;margin:0">Nghe ${esc(w.name||'đội')} trả lời miệng rồi bấm Đúng/Sai. Sai: mở lại chuông (đội khác giành quyền, chọn chủ đề mới) hoặc hiện đáp án.</p></div>`}
 function levelCtl(){if(state.phase!=='LEVEL')return '';const rem=state.remaining?.[state.topic]||{};const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="panel"><h3>${ico('mountain')} Chọn mức độ <span class="tag">${esc(topicObj(state.topic)?.name||'')} · ${esc(w.name||'')} CHỌN</span></h3><div class="ctl-row">${(state.levels||[]).map(l=>`<button class="btn ghost" data-level="${l.level}" ${(rem[l.level]??0)?'':'disabled'}>${esc(l.name)} · +${l.points}đ · ${l.timer}s ${(rem[l.level]??0)?`(${rem[l.level]})`:'(hết)'}</button>`).join('')}</div><p class="muted" style="font-size:12.5px;margin:0">Chọn mức xong câu hỏi chiếu ngay và đồng hồ chạy — đội phải trả lời trong thời gian đó.</p></div>`}
-function boardCtl(){if(state.phase!=='BOARD')return '';const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="panel"><h3>${ico('sliders')} Chọn chủ đề <span class="tag">${esc(w.name||'')} CHỌN</span></h3><div class="ctl-row">${(state.topics||[]).map(t=>`<button class="btn ghost" data-topic="${t.id}" ${t.remaining_total?'':'disabled'}>${ico(topicIcon(t))} ${esc(t.name)} (${t.remaining_total})</button>`).join('')}</div><p class="muted" style="font-size:12.5px;margin:0">Đội này giành quyền bằng chuông — bạn bấm giúp chủ đề họ chọn, rồi chọn mức độ.</p></div>`}
+function boardCtl(){if(state.phase!=='BOARD')return '';const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="panel"><h3>${ico('sliders')} Chọn chủ đề <span class="tag">${esc(w.name||'')} CHỌN</span></h3><div class="ctl-row">${(state.topics||[]).map(t=>`<button class="btn ghost" data-topic="${t.id}" ${t.remaining_total?'':'disabled'}>${ico(topicIcon(t))} ${esc(t.name)} · còn ${t.remaining_total}${t.played?' · đã chơi':''}</button>`).join('')}</div><p class="muted" style="font-size:12.5px;margin:0">Bạn bấm giúp đội này. Chủ đề ĐÃ CHƠI vẫn chọn lại được bình thường — chỉ hết chọn khi hết câu (còn 0).</p></div>`}
 function buzzerCtl(){const queue=state.buzz_queue||[];const w=state.teams.find(t=>t.id===state.winner);
  const status=state.phase==='BUZZ'?'Chuông đang mở — các đội đang giành nhau bấm trên điện thoại.':state.phase==='WAIT'?'Chờ MC bấm MỞ CHUÔNG để bắt đầu lượt.':w?`${esc(w.name)} đang giữ quyền lượt này.`:'Chưa có lượt nào.';
  const qHtml=queue.length?`<ol>${queue.map((id,i)=>{const t=state.teams.find(x=>x.id===id);return `<li style="--tc:${t?.color}"><span class="n">${i+1}</span> ${esc(t?.name||'')} ${i===0?'<span class="chip" style="margin-left:auto">GIÀNH QUYỀN</span>':''}</li>`}).join('')}</ol>`:`<p class="muted" style="margin:0">${status}</p>`;
@@ -690,7 +702,6 @@ app.addEventListener('click',async e=>{
  if(e.target.closest('[data-close-bb]')){window.__bb=false;render();return}
  if(e.target.closest('[data-expand]')){window.__bb=true;render();return}
  const b=e.target.closest('button,label');if(!b)return;
- if(b.dataset.topic&&cur()!=='/host'&&who.role!=='host'){act('/api/host/action',{action:'select_topic',topic:b.dataset.topic});return}
  if(b.dataset.topic){act('/api/host/action',{action:'select_topic',topic:b.dataset.topic});return}
  if(b.dataset.level){act('/api/host/action',{action:'select_level',level:Number(b.dataset.level)});return}
  if(b.dataset.judge){act('/api/host/action',{action:'judge',verdict:b.dataset.judge},
@@ -715,9 +726,11 @@ function flyPoints(){const q=state.question;const strip=document.querySelector(`
 /* ---------- kết nối trực tiếp (SSE) ---------- */
 let es=null,esTimer=null;
 function connect(){if(window.PV_MODE)return;es=new EventSource('/api/events');
- es.onopen=async()=>{connected=true;setConn(true);await resync();render()};
- es.onmessage=e=>{const next=JSON.parse(e.data);offset=next.server_now-Date.now();state=next;if(who.role==='host'){clearTimeout(esTimer);esTimer=setTimeout(async()=>{try{state=await api('/api/state');render()}catch(_){}},250)}else render()};
- es.onerror=()=>{connected=false;setConn(false);render()}}
+ es.onopen=async()=>{connected=true;setConn(true);clearTimeout(esTimer);await resync();render()};
+ // SSE gởi đúng vai trò của máy này (host nhận cả đáp án) → áp dụng ngay, không fetch lại.
+ es.onmessage=e=>{try{applyState(JSON.parse(e.data))}catch(_){}};
+ // Rợt mạng: EventSource tự nối lại; poll nhẹ 2s/lần để UI không đứng im chờ reconnect.
+ es.onerror=()=>{if(connected){connected=false;setConn(false);render()}clearTimeout(esTimer);esTimer=setTimeout(async()=>{if(connected)return;await resync();render()},2000)}}
 function setConn(on){const el=document.querySelector('#connection');if(!el)return;el.classList.toggle('on',on);el.classList.toggle('off',!on);el.innerHTML=`<span class="dot"></span>${on?'ĐÃ KẾT NỐI':'ĐANG KẾT NỐI…'}`}
 
 /* ---------- toàn màn hình: nút #fullscreen + phím K ---------- */
@@ -737,7 +750,7 @@ async function init(){
    if(!team||!code){try{const saved=JSON.parse(localStorage.getItem('dinh-12-2-claim')||'null');if(saved){team=saved.team;code=saved.code}}catch(_){}}
    if(team&&code){try{await api('/api/claim',{team:Number(team),code});localStorage.setItem('dinh-12-2-claim',JSON.stringify({team,code}))}catch(e){toast(e.message);localStorage.removeItem('dinh-12-2-claim')}history.replaceState(null,'','/play')}
   }
-  who=await api('/api/me');state=await api('/api/state');offset=state.server_now-Date.now();
+  who=await api('/api/me');state=await api('/api/state');offset=state.server_now-Date.now();renderedVersion=state.version;
   if(who.role==='host')try{invites=await api('/api/host/invitations')}catch(_){}
   render();connect();
  }catch(e){toast(e.message);state=state||{phase:'LOBBY',teams:[],topics:[],levels:[],remaining:{},settings:{}};render();setTimeout(init,2500)}

@@ -91,6 +91,9 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 /* ---------- Khung máy chiếu: full màn hình, không cuộn ---------- */
 .proj{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
 .proj main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2vh,26px) clamp(16px,3vw,44px);position:relative;z-index:2}
+/* Màn có banner đội thắng (BOARD/LEVEL) nội dung cao: căn lên đỉnh + cuộn được,
+   tránh banner tràn lên đè mất header của trang. */
+.proj main:has(.pick-view){justify-content:flex-start;overflow-y:auto}
 .deco{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;transition:opacity .6s var(--ease)}
 .deco svg{position:absolute}
 
@@ -138,6 +141,11 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 @media (max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* --- Bảng chủ đề --- */
+.pick-view{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,22px);width:100%}
+.pick-view .lobby-head h1{font-size:clamp(26px,3.6vw,54px)}
+.pick-view .lobby-head p{font-size:clamp(13px,1.4vw,18px)}
+.pick-view .topic-tile{min-height:clamp(110px,19vh,170px)}
+.pick-view .stairs{height:min(34vh,300px)}
 .topic-board{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3vh,30px)}
 .topic-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,22px);width:100%}
 .topic-tile{
@@ -156,8 +164,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .topic-tile h3{font-size:clamp(16px,1.75vw,26px)}
 .topic-tile small{font-family:var(--mono);font-weight:700;font-size:clamp(10px,.9vw,12px);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .topic-tile .remain{margin-top:auto;font-family:var(--mono);font-size:clamp(11px,1vw,13px);font-weight:700;border:2px solid currentColor;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.25)}
-.topic-tile:not(:disabled):hover{transform:translate(-3px,-3px) rotate(0deg);box-shadow:10px 10px 0 var(--ink)}
-.topic-tile.played{opacity:.42;filter:saturate(.4)}
+/* Chủ đề đã chơi: giữ nguyên màu sắc — vẫn chọn lại được; chỉ dải chữ "ĐÃ CHƠI" nhỏ ở góc để phân biệt. */
 .topic-tile.played::after{content:"ĐÃ CHƠI";position:absolute;top:12px;right:-34px;transform:rotate(35deg);background:var(--ink);color:#fff;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.1em;padding:5px 40px}
 @media (max-width:900px){.topic-grid{grid-template-columns:repeat(2,1fr)}.topic-tile:last-child{grid-column:1/-1}}
 
@@ -178,9 +185,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .stair:nth-child(2){height:58%;background:var(--cyan)}
 .stair:nth-child(3){height:72%;background:var(--orange)}
 .stair:nth-child(4){height:86%;background:var(--pink)}
-.stair:not(:disabled):hover{transform:translateY(-8px);box-shadow:10px 10px 0 var(--ink)}
-.stair:disabled{opacity:.4}
-.stair.empty::after{content:"HẾT CÂU";font-family:var(--mono);font-weight:700;font-size:11px;color:var(--red)}
 .peak-flag{align-self:flex-end;margin-left:-6px;margin-bottom:2px;display:flex;flex-direction:column;align-items:center}
 .peak-flag .peak{width:clamp(90px,9vw,150px)}
 .peak-label{font-family:var(--head);font-weight:800;font-size:clamp(12px,1.2vw,16px);background:var(--yellow);border:3px solid var(--ink);border-radius:10px;padding:4px 12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
@@ -230,14 +234,15 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 @media (max-width:760px){.opts{grid-template-columns:1fr}}
 .short-hint{font-family:var(--mono);font-weight:700;font-size:clamp(12px,1.2vw,16px);text-align:center;color:var(--ink-soft)}
 
-/* --- Kết quả chuông --- */
-.buzz-result{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,20px)}
+/* --- Đội vừa giành quyền: băng rôn to, rõ, màu đội --- */
 .flood{position:fixed;inset:0;z-index:0;background:var(--win-color);opacity:.16;transition:background-color .6s var(--ease)}
-.buzz-result .win-name{
-  font-family:var(--head);font-weight:800;font-size:clamp(38px,7vw,96px);line-height:1.02;color:var(--win-color);
-  text-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);animation:pop .6s var(--ease) both;
-}
-.buzz-result .win-tag{font-family:var(--mono);font-weight:700;letter-spacing:.18em;font-size:clamp(13px,1.4vw,18px);text-transform:uppercase}
+.winner-strip{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2vh,12px);background:var(--tc);color:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink);padding:clamp(14px,2.6vh,30px) clamp(22px,4vw,54px);animation:pop .5s var(--ease) both;max-width:min(92vw,900px)}
+.winner-strip .ws-ico{width:clamp(32px,3.6vw,50px);height:clamp(32px,3.6vw,50px);display:grid;place-items:center;background:rgba(255,255,255,.24);border-radius:14px}
+.winner-strip .ws-ico svg{width:68%;height:68%}
+.winner-strip .ws-name{font-family:var(--head);font-weight:800;font-size:clamp(34px,6vw,76px);line-height:1.04;text-shadow:3px 3px 0 rgba(0,0,0,.22);text-align:center}
+.winner-strip .ws-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;letter-spacing:.18em;font-size:clamp(12px,1.3vw,17px);text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:7px 20px}
+.winner-strip .ws-tag svg{width:16px;height:16px}
+.winner-strip .ws-sub{font-weight:700;font-size:clamp(13px,1.5vw,19px);color:rgba(255,255,255,.94);text-align:center;margin:0}
 .queue-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .queue-chip{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:999px;background:var(--topic-panel);box-shadow:var(--shadow-sm);padding:7px 16px;font-family:var(--head);font-weight:800;font-size:clamp(12px,1.2vw,16px)}
 .queue-chip .n{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:12px;background:var(--yellow)}

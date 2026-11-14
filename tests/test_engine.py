@@ -361,3 +361,22 @@ def test_flow_topic_played_flag_and_remaining(game):
     tp = next(t for t in s['topics'] if t['id'] == 'kinhphap')
     assert tp['played'] is True
     assert tp['remaining_total'] == 39  # 40 - 1 câu đã rút
+
+
+def test_played_topic_can_be_reselected(game):
+    # Chủ đề đã chơi vẫn chọn lại được — bởi chính đội đó hoặc đội khác giành quyền.
+    e, now = game
+    ask(e, team=1, topic='hoahoc')
+    e.judge('correct')
+    e.next()                       # hết lượt → WAIT
+    ask(e, team=2, topic='hoahoc')  # đội khác giành quyền, chọn lại chủ đề đã chơi
+    s = e.snapshot()
+    assert s['phase'] == 'QUESTION'
+    assert s['winner'] == 2
+    e.judge('correct')
+    e.next()
+    ask(e, team=1, topic='hoahoc')  # chính đội cũ cũng chọn lại được
+    s = e.snapshot()
+    assert s['phase'] == 'QUESTION' and s['winner'] == 1
+    tp = next(t for t in s['topics'] if t['id'] == 'hoahoc')
+    assert tp['played'] is True and tp['remaining_total'] == 37

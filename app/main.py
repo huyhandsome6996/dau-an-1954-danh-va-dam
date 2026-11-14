@@ -28,7 +28,7 @@ if not SECRET:
 HOST_PIN = os.getenv('HOST_PIN', '')
 if not HOST_PIN: raise RuntimeError('Set HOST_PIN before starting. See README.md.')
 engine = Engine(DATA / 'quiz.sqlite3')
-subscribers = set()
+subscribers = set()  # (queue, role): mỗi máy nhận snapshot đúng vai trò của mình
 login_failures = {}
 buzz_times = {}  # token -> [ms...] chống bấm liên tục
 
@@ -73,10 +73,12 @@ def team_password(n): return digest(f'password:{n}')[:10].upper()
 def invite_code(n, version): return digest(f'invite:{n}:{version}')[:40]
 
 async def broadcast():
-    s = engine.snapshot()  # snapshot công khai: KHÔNG chứa đáp án trước reveal
-    for queue in tuple(subscribers):
+    # Chỉ gởi tín hiệu — mỗi máy tự dựng snapshot theo vai trò ngay lúc gởi
+    # (host nhận cả đáp án, màn chiếu/điện thoại nhận bản công khai). Queue 1 chỗ:
+    # nếu kịp nhận nhiều sự kiện thì gộp lại, luôn gởi bản mới nhất.
+    for queue, _role in tuple(subscribers):
         if queue.full(): queue.get_nowait()
-        queue.put_nowait(s)
+        queue.put_nowait(True)
 
 async def timer():
     previous = -1
@@ -191,17 +193,19 @@ def state(request: Request):
 
 @app.get('/api/events')
 async def events(request: Request):
+    role = identity(request).get('role') or 'viewer'
     async def stream():
-        queue = asyncio.Queue(maxsize=1); subscribers.add(queue)
+        queue = asyncio.Queue(maxsize=1); subscribers.add((queue, role))
         try:
-            yield 'data: ' + json.dumps(engine.snapshot(), ensure_ascii=False) + '\n\n'
+            yield 'data: ' + json.dumps(engine.snapshot(role=role), ensure_ascii=False) + '\n\n'
             while not await request.is_disconnected():
                 try:
-                    snap = await asyncio.wait_for(queue.get(), timeout=10)
-                    yield 'data: ' + json.dumps(snap, ensure_ascii=False) + '\n\n'
+                    await asyncio.wait_for(queue.get(), timeout=10)
+                    yield 'data: ' + json.dumps(engine.snapshot(role=role), ensure_ascii=False) + '\n\n'
                 except asyncio.TimeoutError: yield ': heartbeat\n\n'
-        finally: subscribers.discard(queue)
-    return StreamingResponse(stream(), media_type='text/event-stream', headers={'X-Accel-Buffering': 'no'})
+        finally: subscribers.discard((queue, role))
+    return StreamingResponse(stream(), media_type='text/event-stream',
+                             headers={'X-Accel-Buffering': 'no', 'Cache-Control': 'no-cache'})
 
 @app.post('/api/login')
 async def login(request: Request):
@@ -320,7 +324,9 @@ async def host_action(request: Request):
         if b.get('confirm') != 'RESET': raise RuleError('Thiếu xác nhận đặt lại trận.')
         engine.reset()
     else: raise HTTPException(400, 'Lệnh không hợp lệ.')
-    await broadcast(); return {'ok': True}
+    # Local echo: trả ngay snapshot mới về chính máy vừa bấm — UI cập nhật sau
+    # đúng 1 lượt mạng thay vì chờ SSE rồi GET /api/state thêm 2 lượt.
+    await broadcast(); return {**engine.snapshot(role='host'), 'ok': True}
 
 @app.post('/api/team/action')
 async def team_action(request: Request):
@@ -331,7 +337,8 @@ async def team_action(request: Request):
     except (ValueError, TypeError): raise HTTPException(400, 'Thiếu câu hiện tại.')
     if b.get('action') == 'buzz': engine.buzz(who['team'], round_no)
     else: raise HTTPException(400, 'Lệnh không hợp lệ.')
-    await broadcast(); return {'ok': True}
+    # Local echo cho chuông: điện thoại biết ngay mình giành quyền hay chưa.
+    await broadcast(); return {**engine.snapshot(role='team'), 'ok': True}
 
 @app.get('/api/host/export')
 def export(request: Request):
