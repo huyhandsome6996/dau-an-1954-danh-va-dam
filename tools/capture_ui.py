@@ -46,15 +46,18 @@ def run(preview, outdir):
                 page.on('pageerror', lambda exc: errors.append(str(exc)))
                 page.goto(url, wait_until='domcontentloaded', timeout=30000)
                 page.evaluate('document.fonts.ready')
+                # The preview switcher takes 210 px; screenshots should show
+                # the real full-width projector without the design sidebar.
+                page.add_style_tag(content=".pv-bar{display:none!important}.pv-preview .proj{left:0!important}")
                 for view in SCREENS:
-                    page.locator(f'[data-pv="{view}"]').first.click(timeout=8000)
+                    page.evaluate('(v) => document.querySelector("[data-pv="+JSON.stringify(v)+"]").click()', view)
                     page.wait_for_timeout(60)
                     capture(page, '.proj', outdir / f'projector_{width}x{height}_{view}.png')
                     if view.startswith('q-') and view[2:] in longest:
                         q = longest[view[2:]]
                         page.evaluate('q => { state.question = q; state.level = q.level; render(); }', q)
                         page.wait_for_timeout(40)
-                        overflow = page.evaluate('''() => [...document.querySelectorAll(".q-text,.opts .opt")].filter(n => n.scrollHeight > n.clientHeight + 3).map(n => [n.className,n.scrollHeight,n.clientHeight])''')
+                        overflow = page.evaluate('''() => [...document.querySelectorAll(".q-text,.opts .opt,.qcard")].filter(n => n.scrollHeight > n.clientHeight + 3 || n.scrollWidth > n.clientWidth + 3).map(n => [n.className,n.scrollHeight,n.clientHeight,n.scrollWidth,n.clientWidth])''')
                         if overflow:
                             problems.append(f'{width}x{height} / {view} longest text: {overflow}')
                         capture(page, '.proj', outdir / f'projector_{width}x{height}_{view}_longest.png')
@@ -67,10 +70,11 @@ def run(preview, outdir):
             errors = []
             page.on('pageerror', lambda exc: errors.append(str(exc)))
             page.goto(url, wait_until='domcontentloaded')
+            page.add_style_tag(content=".pv-bar{display:none!important}.pv-phone-stage{inset:0!important}.pv-phone-frame{width:100vw!important;height:100dvh!important;border:0!important;border-radius:0!important;box-shadow:none!important}")
             for view in PHONES:
-                page.locator(f'[data-pv="{view}"]').first.click()
+                page.evaluate('(v) => document.querySelector("[data-pv="+JSON.stringify(v)+"]").click()', view)
                 page.wait_for_timeout(50)
-                capture(page, '.pv-phone-frame', outdir / f'phone_390x844_{view}.png')
+                capture(page, '.phone-root', outdir / f'phone_390x844_{view}.png')
             metrics.append({'viewport':'390x844 phone','console_errors':errors})
             problems.extend(f'phone JS: {e}' for e in errors)
             context.close()
@@ -81,7 +85,8 @@ def run(preview, outdir):
                 errors = []
                 page.on('pageerror', lambda exc: errors.append(str(exc)))
                 page.goto(url, wait_until='domcontentloaded')
-                page.locator('[data-pv="admin"]').first.click()
+                page.add_style_tag(content=".pv-bar{display:none!important}.pv-preview .admin-wrap{margin-left:auto!important}")
+                page.evaluate('document.querySelector(\'[data-pv="admin"]\').click()')
                 page.wait_for_timeout(100)
                 capture(page, '.admin-wrap', outdir / f'admin_{width}x{height}.png')
                 metrics.append({'viewport':f'{width}x{height} admin','console_errors':errors})
