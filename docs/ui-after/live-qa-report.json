@@ -2,26 +2,26 @@
   "projector": {
     "long_tasks_over_100ms": 0,
     "max_long_task_ms": 0,
-    "layout_shift_score": 0.004226925012552076,
+    "layout_shift_score": 0.00351727800231634,
     "nonfont_resource_bytes": 184052,
     "resources": 24
   },
   "host": {
     "long_tasks_over_100ms": 0,
     "max_long_task_ms": 0,
-    "layout_shift_score": 0.6313702200335746,
-    "nonfont_resource_bytes": 151974,
+    "layout_shift_score": 0.6310562698328506,
+    "nonfont_resource_bytes": 152026,
     "resources": 35
   },
   "phone": {
     "long_tasks_over_100ms": 0,
     "max_long_task_ms": 0,
     "layout_shift_score": 0,
-    "nonfont_resource_bytes": 119796,
+    "nonfont_resource_bytes": 119862,
     "resources": 18
   },
-  "winner": 2,
-  "challenger": 1,
+  "winner": 1,
+  "challenger": 2,
   "console_errors": [],
   "four_phone_sessions": true,
   "topic_replayed": true,

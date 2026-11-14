@@ -1,6 +1,6 @@
 {
   "preview": "preview/index.html",
-  "screenshots": 77,
+  "screenshots": 103,
   "problems": [],
   "metrics": [
     {
@@ -8,11 +8,23 @@
       "console_errors": []
     },
     {
+      "viewport": "1366x768",
+      "console_errors": []
+    },
+    {
       "viewport": "1280x720",
       "console_errors": []
     },
     {
+      "viewport": "360x640 phone",
+      "console_errors": []
+    },
+    {
       "viewport": "390x844 phone",
+      "console_errors": []
+    },
+    {
+      "viewport": "412x915 phone",
       "console_errors": []
     },
     {
