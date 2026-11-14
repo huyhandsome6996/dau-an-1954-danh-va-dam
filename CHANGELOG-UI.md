@@ -1,35 +1,97 @@
-# CHANGELOG-UI — Đường lên đỉnh 12/2
+# CHANGELOG-UI — Nâng cấp giao diện "Đường lên đỉnh 12/2" theo bản thiết kế
 
-## Code map (before UI modifications)
-- `static/index.html`: shared HTML shell, header, stylesheet and script links.
-- `static/style.css`, `static/fonts.css`: projector, team phone and host styling; fonts are already self-hosted.
-- `static/app.js`: UI templates and DOM rendering: `screenView` / `lobby` / `topicBoard` / `stairsView` / `questionView` / `revealView` / `podiumView`, `phoneView`, `adminView`. It also contains action handlers and SSE connection logic, **which are out of scope**.
-- `preview/index.html`: generated snapshot of front-end via `tools/build_preview.py`; `preview/pv.js` supplies mock game states.
-- `app/main.py`, `app/engine.py`: auth, FastAPI actions, SQLite, arbitration, timer, SSE; unchanged for this UI task.
-- `data/config.json`, `data/questions.json`: live teams, rules and question bank; unchanged.
-- `render.yaml`: live deployment from main; unchanged.
-- `tests/test_engine.py`, `tests/test_api.py`, `tests/smoke_real_server.py`: existing tests; no gameplay changes planned.
+Bản ghi toàn bộ công việc UI cho đợt nâng cấp này (tài liệu tham chiếu: `duong-len-dinh-12-2-thiet-ke.html`,
+đề bài: `DUONG-LEN-DINH-12-2_UI-UPGRADE_PROMPT.md`). Quy ước: **chỉ thay đổi lớp trình bày** —
+không đụng server logic, realtime (SSE), auth, route, payload, id/data-attribute mà JS dùng, dữ liệu câu hỏi.
 
-## Baseline status
-- Based on main commit `799e24530cb4068b0a94cc5e696c9ce7bea2d0cb`.
-- Existing GitHub Actions run 43539540511 is **red** before this UI work: 34 tests passed, one new test `test_idle_timer_check_does_not_mutate_game` failed because the fixture already starts the game and the test calls `e.start()` again. This is a baseline **test defect**, not an observed engine defect. Must not claim all tests pass until corrected/reverified.
-- The source reference is `duong-len-dinh-12-2-thiet-ke.html` supplied by the owner. Never copy its fake QR codes, sample questions, or mock click actions into the live app.
+Ngày làm việc: 14/11/2026 (đêm) — deadline: sáng 15/11/2026 (lớp 12/2 chơi thật).
+Branch: `ui-upgrade-12-2` — tag mốc rollback: `pre-ui-upgrade` (commit cuối của `main` trước khi sửa UI).
 
-## Work log
-- Created `ui-upgrade-12-2` for reversible, isolated UI work; main will remain unchanged until QA acceptance.
-- Before/after Chromium coverage and a 4-phone end-to-end game are **not yet verified**. No release claim before those checks pass.
+---
 
-## Found but not touched
-- Baseline GitHub test failure noted above.
-- Reference preview's "Thứ tự bấm" timings and "Khóa" example are visual mockups; current backend snapshot has one authoritative winner (not a complete timing queue). Do not manufacture timings or a new lock state.
+## 0. Bản đồ repo (viết TRƯỚC khi chỉnh sửa — theo quy trình an toàn)
 
-## Known issues / needs owner decision
-- The design prompt asks for used topic desaturation, but the already-fixed game allows reselecting used topics. Used topics must stay visibly selectable; only exhausted topics should appear disabled.
-- GitHub connection provides branch commits; creation of a repository tag may be unavailable.
+| Thành phần | File | Vai trò | Có bị UI đụng tới? |
+|---|---|---|---|
+| Server routes | `app/main.py` (358 dòng) | FastAPI: `/`, `/screen`, `/host`, `/play`, `/preview`, `/api/*`, SSE `/api/events`, QR SVG công khai `/api/qr/{n}.svg`, CSP header | KHÔNG |
+| Game engine | `app/engine.py` (523 dòng) | State machine SQLite: LOBBY→WAIT→BUZZ→BOARD→LEVEL→QUESTION→REVEAL→PODIUM; server là trọng tài bấm chuông | KHÔNG |
+| Trang HTML | `static/index.html` | 1 trang dùng chung 3 route, nạp fonts.css + style.css + app.js, header mỏng, #app, #toast | CHỈ bump `?v=` cache-bust |
+| CSS | `static/style.css` (461 dòng) | Design system sticker hiện có (ink navy, viền 3px, bóng lệch), theme `body[data-topic]` | **VIẾT LẠI** (giữ nguyên mọi class JS dùng) |
+| JS client | `static/app.js` (276 dòng) | Render template-string cho /screen, /host, /play; SSE + local-echo + rAF batch; data-* hooks | **SỬA PHẦN TRÌNH BÀY** (markup trong template, helper stage-fit, class state điện thoại) — giữ mọi id/data-attribute |
+| Fonts | `static/fonts.css` + `static/fonts/*.woff2` (20 file, ~420KB) | Tự host đủ 4 họ: Bricolage 700/800, Be Vietnam Pro 400/700/800, JetBrains Mono 400/700, Lora italic 500/600 (latin + vietnamese) | Giữ nguyên (đã đúng spec) |
+| Preview | `preview/index.html` (sinh bởi `tools/build_preview.py`) + `preview/pv.js`, `pv.css` | Bản thiết kế tĩnh tự chứa tại `/preview` | pv.js sửa phase cũ (`PICKED`/`ARMED` → `BOARD`/`BUZZ`); build lại bằng tool |
+| Câu hỏi | `data/questions.json` | ~200 câu, 5 chủ đề × 4 mức | KHÔNG |
+| Cấu hình | `data/config.json` | Tên game, 4 đội (tên/màu), 4 mức (điểm/giờ), 5 chủ đề (màu), settings | CHỈ màu đội 3/4 cho khớp bản thiết kế (Đ3 vàng `#FFD23F`, Đ4 xanh lá `#52E3A4`) — điểm/giờ/settings giữ nguyên |
+| Tests | `tests/test_engine.py`, `tests/test_api.py`, `tests/smoke_real_server.py`; CI `.github/workflows/test.yml` | 35 pytest + smoke server thật | KHÔNG (chạy trước/sau) |
+| Deploy | `render.yaml` | 1 web service Python Render Free, Singapore, autodeploy từ `main`, health `/healthz` | KHÔNG |
+| Ảnh giao diện | `docs/screens/` (cũ), `docs/ui-before/`, `docs/ui-after/` (mới) | Before/after cho lần nâng cấp này | Thêm mới |
 
-## Host checklist — 15/11/2026
-1. Open Render `/healthz` and `/screen` 5–10 minutes before the classroom activity.
-2. Open `/host`, confirm the MC session and all four phone connections.
-3. Test one buzzer round, check the winning team is correct.
-4. Make the projector fullscreen with the existing K key.
-5. Export state from `/host` before the event as a backup.
+### Hooks JS → markup mà UI mới PHẢI giữ nguyên (đã grep toàn bộ `app.js`)
+- DOM id: `#app`, `#toast`, `#connection`, `#fullscreen`
+- Data attributes (click delegation): `data-buzz`, `data-host`, `data-topic`, `data-level`, `data-judge`,
+  `data-adj` + `data-d`, `data-set`, `data-rename`, `data-color`, `data-release`, `data-export`,
+  `data-import`, `data-setting`, `data-numsetting`, `data-fk` (`score-*`, `name-*`), `data-expand`, `data-close-bb`
+- Node được JS cập nhật chỗ: `[data-strip]` (flash điểm), `[data-timer-rem]` + `[data-timer-num]` + `--pct` (đồng hồ)
+- Cấu trúc admin mà `render()` diff từng phần: `.admin-wrap` > `.admin-head` + `.admin-grid`
+- Class state điện thoại: `.buzzer.waiting|armed|winner|late|locked`, `.pressed`, `.pv-nohead`
+- Preview shim đọc: biến `state/who/joinLinks/invites/connected/ROUTE_OVERRIDE`, hàm `render/setConn`, `#app`, `.qr img`
+- Phím tắt & event hiện có: `pointerdown` cho buzz (giữ nguyên — không đổi sang click), phím `K` fullscreen
+
+---
+
+## 1. Trạng thái ban đầu (trước khi sửa)
+
+- `pytest -q`: **34 passed, 1 failed** — failure có SỰN TỪ TRƯỚC khi đụng vào UI:
+  `tests/test_engine.py::test_idle_timer_check_does_not_mutate_game` — fixture `game` đã gọi `e.start()`
+  (LOBBY→WAIT) rồi test gọi `e.start()` lần nữa → `RuleError('Trận đã bắt đầu rồi.')`. Đây là lỗi của chính
+  test (không phải engine), có từ commit luồng chơi mới. Chi tiết ở mục "Found but not touched".
+- Smoke server thật + validator câu hỏi: chạy sạch (kết quả chi tiết ở mục 4).
+- 39 ảnh "before" chụp Playwright (1920×1080, 1280×720, 390×844, 1366×768) lưu tại `docs/ui-before/`.
+- Ghi nhận tốt: fonts đã tự host, palette sticker đã có, chống lag (local-echo + rAF + version-guard) đã có.
+
+## 2. Khoảng cách thiết kế (thiết kế tham chiếu ↔ hiện trạng) → việc đã làm
+
+| Màn hình | Bản thiết kế | Trước khi sửa | Việc làm |
+|---|---|---|---|
+| Máy chiếu — khung | Stage cố định 1920×1080 scale vừa viewport | Layout responsive `clamp()`, chữ nhỏ, nhiều khoảng chết | Thêm `.stage` 1920×1080 + `transform:scale()` (JS fit), `body[data-phase]` tô nền full-bleed |
+| Sảnh QR | Nền vàng, title 128px, chip "12/2" xoay, tip pill, thẻ đội có dải màu đầu + URL mono + pill kết nối nhấp nháy | Nền giấy kem, title ~64px, thẻ đội nhạt | Làm lại markup + CSS theo thiết kế, QR thật `/api/qr/N.svg` |
+| Chờ / Chuông mở | (thiết kế không có riêng — tự thiết kế theo ngôn ngữ chung) | Text nhỏ giữa màn | Nền navy, display khổng lồ, chuông nhấp nháy khi BUZZ |
+| Bảng chủ đề | Nền hồng, "Chọn chủ đề nào?", lưới 3+2, tile màu chủ đề + icon lớn mờ | Nền kem, 5 cột đều nhau | Lưới 3+2 (span 2/6 cột), tile xoay nhẹ, watermark icon |
+| Chọn mức | Gradient trời + núi, "Leo lên đỉnh 12/2", 4 bậc cao dần, số to, cờ đỉnh | Bậc thang có sẵn nhưng không số to/không núi | Thêm SVG núi + số 120px + cờ trên bậc 4 |
+| Câu hỏi | Header brand + chip "Chủ đề · Cấp N · điểm" + đồng hồ ring; thẻ câu hỏi + badge số câu; 2×2 lựa chọn chữ tròn to | Badge nhỏ, câu hỏi không có thẻ, lựa chọn nhỏ | Thẻ câu hỏi sticker + badge số câu (`state.round`), chữ 64px, lựa chọn 40px chữ tròn |
+| Theme chủ đề | 5 theme đầy đủ chi tiết riêng | Đã có nền/pattern + mono/serif từng phần | Bổ sung: VN viền đôi card; HH badge "nguyên tố"; TH thanh tiêu đề terminal + `>` + con nháy; VV Lora nghiêng + gạch cọ; KP tab hồ sơ trên card |
+| Giành quyền | Full màu đội, "ĐỘI N" khổng lồ, pill "Giành quyền trả lời!", card thứ tự bấm | Banner màu đội có sẵn | Banner to hơn theo thiết kế; **không hiện mốc +0.000s** vì server không lưu timestamp bấm (chỉ có `buzz_queue` = đội thắng) — không bịa số |
+| Đáp án | Đáp án xanh + check, phương án khác mờ, thanh giải thích +N và tên đội | Đã gần đúng | Thêm badge "+N" + "→ Đội" vào thanh giải thích, check icon vào lựa chọn đúng |
+| Bảng xếp hạng | Nền tím, "Bảng xếp hạng", cột 2-1-3-4 cao theo hạng, crown đội 1, màu đội | Podium 3 cột màu cố định + list đội 4 | Podium 4 cột đúng thứ tự 2-1-3-4, màu đội, crown SVG, thay emoji huy chương bằng nhãn mono |
+| Dải điểm | 4 chip: khối màu đội + tên + điểm to, leader có crown + viền highlight, đội thắng được nâng | Chip nhỏ, điểm vừa | Làm lại theo thiết kế (khối màu, Bricolage 62px, crown, `.win`/`.dim`) |
+| Điện thoại | Nút tròn 216px, shadow đáy 10px, nhấn chìm 8px; nền theo trạng thái; pill kết nối | Nút đã gần đúng; nền luôn pha 16% màu đội | Nền theo trạng thái (xám/­màu đội/xanh/đỏ nhạt), pill "Đã kết nối", bỏ emoji 🔒 |
+| MC | Thẻ sticker đánh số 1–4, nút MỞ/ĐÓNG CHUÔNG to xanh/hồng, ĐÚNG/SAI to, hàng "Khác" + nút đỏ reset, thanh trạng thái trên cùng | Panels theo phase, không đánh số | Đánh số section, sắp xếp 2 cột, giữ 100% hành động cũ (pause/resume/skip/rearm/set score/đổi tên & màu/thu hồi QR/cài đặt/xuất-nhập state) |
+| Điểm cộng bay | `fly-points` giữ nguyên | — | Giữ nguyên logic, chỉ CSS |
+| Motion | Chỉ transform/opacity, ease `cubic-bezier(.16,1,.3,1)`, stagger 80–140ms | Có animation background-position (drift/rain) | Chuyển pattern về tĩnh (đúng luật perf), giữ 1 pulse nút điện thoại, timer đổi số mỗi giây (không animation liên tục) |
+| Reduced-motion | Bắt buộc | Đã có | Giữ + kiểm tra |
+
+## 3. Quyết định & lý do (viết rõ để chủ dự án kiểm lại)
+
+1. **Stage 1920×1080 chỉ cho `/screen`** — `/`, `/host`, `/play` giữ layout responsive (điện thoại/MC cần co giãn theo nội dung). `.proj` tô nền theo phase để màn 4:3 không lộ viền đen; 16:9 chiếm trọn màn.
+2. **Không hiện "thứ tự bấm + độ trễ" như bản thiết kế**: engine chỉ lưu đội thắng (`buzz_queue` dài tối đa 1, không có timestamp từng đội). Hiện số bịa là vi phạm nghiêm trọng hơn là thiếu chi tiết — thay bằng dòng "Các đội còn lại: chưa bấm". Nếu chủ dự án muốn đủ thứ tự + độ trễ, cần engine ghi nhận (ngoài phạm vi UI).
+3. **Không làm ticker "Bạn có biết?" chạy chữ ở theme Kinh tế & PL**: nội dung ticker phải là kiến thức thật, không có nguồn trong dữ liệu; thay bằng tab hồ sơ "CÂU N · KINH TẾ & PHÁP LUẬT" + nền sọc chéo. (Nếu muốn ticker, chủ dự án cung cấp list câu "bạn có biết?".)
+4. **Màu đội 3/4 đổi trong `data/config.json`** (vàng/xanh lá theo bản thiết kế). Đây là dữ liệu cấu hình hiển thị, không phải dữ liệu câu hỏi; MC vẫn đổi được màu trực tiếp trên `/host`. Điểm, đồng hồ, settings giữ nguyên.
+5. **Đồng hồ đếm từng giây trên máy chiếu**: trước đây số giây chỉ nhảy khi có sự kiện mạng mới (không có interval 1s) — thêm `setInterval` 1s gọi `updateTimers()` (JS trình bày, không đụng engine; hết giờ vẫn do server quyết định).
+6. **Emoji bỏ hết** trong UI (🔒, 🥇🥈🥉…) — thay bằng SVG inline theo spec "no emoji".
+7. **`pv.js` (preview) sửa phase** `PICKED`→`BOARD`, `ARMED`→`BUZZ` cho khớp engine hiện tại — `/preview` trước đó hiển thị sai một số view ("Đang chuẩn bị…"). Bản preview build lại bằng `tools/build_preview.py`.
+8. **Màu chữ trên nền màu đội** tự tính bằng luminance (JS `inkFor()`), vì engine không có trường `ink` cho đội; đảm bảo contrast cho mọi màu MC tự chọn.
+
+## Found but not touched (lỗi/điểm chưa rõ — không sửa trong đợt UI)
+
+1. **`tests/test_engine.py::test_idle_timer_check_does_not_mutate_game` fail sẵn** (34/35 pass từ trước khi sửa UI): fixture `game` gọi `e.start()`, rồi thân test gọi `e.start()` lần nữa → luôn `RuleError`. Lỗi của test, không phải engine; sửa test nằm ngoài phạm vi "chỉ UI" nên để nguyên, cần chủ dự án duyệt. (Nếu sửa: bỏ `e.start()` trong test hoặc reset fixture.)
+2. **Server không lưu timestamp từng đội bấm chuông** → không hiển thị được "+0.183s" như bản thiết kế (xem quyết định 2).
+3. **Render Free ngủ sau ~15 phút** không có ai truy cập — mở trang trước giờ chơi 5–10 phút (đã có trong checklist chủ nhà của README).
+4. **`questionCtl` hiển thị "CÂU ${state.round}"** nhưng `round` tăng ở `select_level` — giữa các pha trước câu số lần hiển thị là "lượt" hợp lý hơn; giữ nguyên logic hiển thị cũ (không phải lỗi, chỉ ghi chú ngữ nghĩa).
+
+## 4. Kiểm chứng (điền số liệu thật sau khi chạy — xem mục cập nhật cuối file)
+
+_(điền sau khi hoàn tất: pytest, smoke 4 đội, reconnect, perf, screenshot diff, grep branding cũ)_
+
+## 5. Checklist cho chủ nhà sáng mai (5 dòng)
+
+_(điền ở bản cuối)_
