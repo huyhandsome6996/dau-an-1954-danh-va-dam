@@ -43,7 +43,7 @@ class ClaimPayload(Payload):
     code: str = Field(min_length=1, max_length=128)
 class HostPayload(Payload):
     action: Literal['start', 'select_topic', 'select_level', 'arm', 'disarm', 'judge',
-                    'reveal', 'rearm', 'clear_press', 'next', 'board', 'finish', 'skip',
+                    'reveal', 'rearm', 'next', 'finish', 'skip',
                     'pause', 'resume', 'reset_timer', 'adjust_score', 'set_score', 'undo',
                     'rename_team', 'release', 'set_settings', 'reset']
     team: int | None = Field(default=None, ge=1, le=4, strict=True)
@@ -299,9 +299,7 @@ async def host_action(request: Request):
     elif action == 'judge': engine.judge(b['verdict'], r)
     elif action == 'reveal': engine.reveal(r)
     elif action == 'rearm': engine.rearm(r)
-    elif action == 'clear_press': engine.clear_press(r)
     elif action == 'next': engine.next()
-    elif action == 'board': engine.board()
     elif action == 'finish': engine.finish()
     elif action == 'skip': engine.skip(r)
     elif action == 'pause': engine.pause(r)

@@ -1,6 +1,6 @@
 # Đường lên đỉnh 12/2
 
-Trò chơi lớp học cho **Lớp 12/2 – Bứt tốc về đích**: 4 đội quét QR cầm chuông trên điện thoại, MC mở chuông — đội được máy chủ ghi nhận **đầu tiên** giành quyền trả lời, MC chấm Đúng/Sai, điểm ghi trực tiếp lên máy chiếu.
+Trò chơi lớp học cho **Lớp 12/2 – Bứt tốc về đích**: 4 đội quét QR cầm chuông trên điện thoại, MC mở chuông — đội được máy chủ ghi nhận **đầu tiên** giành quyền **chọn chủ đề rồi chọn mức độ** (MC bấm giúp), câu chiếu kèm đồng hồ, trả lời miệng, MC chấm Đúng/Sai, điểm ghi trực tiếp lên máy chiếu.
 
 > Tên cũ của dự án là "Dấu ấn 1954 — Đánh và Đàm" (trò chơi ôn tập Lịch sử Đảng); toàn bộ nội dung cũ đã được lưu ở `data/legacy/` và thay bằng nội dung mới cho lớp 12/2.
 
@@ -8,9 +8,9 @@ Trò chơi lớp học cho **Lớp 12/2 – Bứt tốc về đích**: 4 đội 
 
 1. Máy chiếu mở `/screen` — sảnh chờ hiện **4 mã QR**, mỗi đội quét mã đội mình (vào muộn quét lại vẫn kịp; một đội dùng bao nhiêu điện thoại cũng được).
 2. Điện thoại chỉ hiện **một nút chuông khổng lồ**. Không có gì khác.
-3. MC mở `/host`, nhập mã MC: chọn **chủ đề** → chọn **mức** → câu chiếu lên máy chiếu → bấm **"MỞ CHUÔNG"**.
-4. Đội bấm nhanh nhất giành quyền, trả lời **miệng**; MC bấm **ĐÚNG / SAI** (sai có thể trừ điểm theo cài đặt và mở lại chuông cho các đội còn lại — đội sai bị khóa với câu đó).
-5. **Hiện đáp án** + giải thích → câu tiếp. Kết thúc bấm "Bục vinh danh".
+3. MC mở `/host`, nhập mã MC: mỗi lượt bấm **"MỞ CHUÔNG"** → các đội giành nhau bấm trên điện thoại.
+4. Đội bấm nhanh nhất giành quyền **chọn chủ đề** (MC bấm giúp) → **chọn mức** → câu chiếu, đồng hồ chạy ngay; đội trả lời **miệng**; MC bấm **ĐÚNG / SAI** (sai có thể trừ điểm theo cài đặt, hoặc mở lại chuông — đội khác giành quyền và được chọn chủ đề mới).
+5. **Hiện đáp án** + giải thích → CHỐT lượt, mở chuông lượt tiếp. Kết thúc bấm "Bục vinh danh".
 
 | Mức | Tên | Điểm | Đồng hồ |
 |---|---|---|---|

@@ -18,10 +18,14 @@ def claim_team(client, team_id, code):
     assert client.post('/api/claim', json={'team': team_id, 'code': code}).status_code == 200
 
 
-def open_question(client, topic='hoahoc', level=1):
+def open_question(client, phone, topic='hoahoc', level=1):
+    """Luồng mới: reset → start → mở chuông → đội giành quyền → chọn chủ đề → chọn mức."""
     login_host(client)
     client.post('/api/host/action', json={'action': 'reset', 'confirm': 'RESET'})
     client.post('/api/host/action', json={'action': 'start'})
+    client.post('/api/host/action', json={'action': 'arm'})
+    r = phone.post('/api/team/action', json={'action': 'buzz', 'round': 0})
+    assert r.status_code == 200, 'đội phải giành quyền trước khi chọn chủ đề'
     client.post('/api/host/action', json={'action': 'select_topic', 'topic': topic})
     client.post('/api/host/action', json={'action': 'select_level', 'level': level})
 
@@ -59,6 +63,8 @@ def test_auth_qr_claim_and_private_assets():
         assert host.post('/api/host/action', json={'action': 'judge', 'verdict': 'maybe'}).status_code == 422
         assert host.post('/api/host/action', json={'action': 'adjust_score', 'team': 1}).status_code == 422
         assert player.post('/api/host/action', json={'action': 'start'}).status_code == 401
+        # Luồng mới: chưa mở trận thì không chọn chủ đề được
+        assert host.post('/api/host/action', json={'action': 'select_topic', 'topic': 'hoahoc'}).json()['error']
 
 
 def test_public_qr_no_auth_unique_per_team():
@@ -73,18 +79,14 @@ def test_public_qr_no_auth_unique_per_team():
 
 def test_answer_key_not_leaked_to_viewer_or_phone():
     with TestClient(app) as host, TestClient(app) as phone:
-        open_question(host)
-        login_host(host)
-        inv = host.get('/api/host/invitations').json()
+        inv = host.get('/api/join').json()
         claim_team(phone, 1, inv[0]['url'].split('code=')[1])
+        open_question(host, phone)
         pub = host.get('/api/state').json()  # host thấy khóa đáp án ngay
         assert 'answer' in pub['question'] and 'explanation' in pub['question']
         viewer = TestClient(app).get('/api/state').json()
         assert 'answer' not in viewer['question'] and 'explanation' not in viewer['question']
-        host.post('/api/host/action', json={'action': 'arm'})
-        assert phone.post('/api/team/action', json={'action': 'buzz', 'round': pub['round']}).status_code == 200
-        s = host.get('/api/state').json()
-        assert s['phase'] == 'PICKED' and s['winner'] == 1
+        assert pub['phase'] == 'QUESTION' and pub['winner'] == 1
         # REVEAL mới trả đáp án cho mọi client
         host.post('/api/host/action', json={'action': 'judge', 'verdict': 'correct'})
         viewer2 = TestClient(app).get('/api/state').json()
@@ -93,36 +95,42 @@ def test_answer_key_not_leaked_to_viewer_or_phone():
 
 def test_buzz_rate_limit_per_device():
     with TestClient(app) as host, TestClient(app) as phone:
-        open_question(host)
         login_host(host)
-        inv = host.get('/api/host/invitations').json()
+        host.post('/api/host/action', json={'action': 'reset', 'confirm': 'RESET'})
+        host.post('/api/host/action', json={'action': 'start'})
+        inv = host.get('/api/join').json()
         claim_team(phone, 1, inv[0]['url'].split('code=')[1])
         host.post('/api/host/action', json={'action': 'arm'})
-        codes = [phone.post('/api/team/action', json={'action': 'buzz', 'round': 1}) for _ in range(8)]
+        codes = [phone.post('/api/team/action', json={'action': 'buzz', 'round': 0}) for _ in range(8)]
         assert codes[-1].status_code == 429
         assert codes[0].status_code == 200
 
 
 def test_full_game_flow_via_api():
     with TestClient(app) as host, TestClient(app) as phone1, TestClient(app) as phone2:
-        open_question(host, 'vietnam', 2)
-        login_host(host)
-        inv = host.get('/api/host/invitations').json()
+        inv = host.get('/api/join').json()
         claim_team(phone1, 1, inv[0]['url'].split('code=')[1])
         claim_team(phone2, 2, inv[1]['url'].split('code=')[1])
-        host.post('/api/host/action', json={'action': 'arm'})
-        phone1.post('/api/team/action', json={'action': 'buzz', 'round': 1})
+        open_question(host, phone1, 'vietnam', 2)
+        # Đội 1 giành quyền chọn trước đó; chấm sai → mở lại chuông
         host.post('/api/host/action', json={'action': 'judge', 'verdict': 'wrong'})
         s = host.get('/api/state').json()
-        assert s['wrong_shown'] and s['phase'] == 'PICKED' and 1 in s['locked']
+        assert s['wrong_shown'] and s['phase'] == 'QUESTION'
         host.post('/api/host/action', json={'action': 'rearm'})
-        phone2.post('/api/team/action', json={'action': 'buzz', 'round': 1})
-        assert host.get('/api/state').json()['winner'] == 2
+        s = host.get('/api/state').json()
+        assert s['phase'] == 'BUZZ' and s['winner'] is None
+        phone2.post('/api/team/action', json={'action': 'buzz', 'round': s['round']})
+        s = host.get('/api/state').json()
+        assert s['phase'] == 'BOARD' and s['winner'] == 2
+        host.post('/api/host/action', json={'action': 'select_topic', 'topic': 'hoahoc'})
+        host.post('/api/host/action', json={'action': 'select_level', 'level': 1})
+        s = host.get('/api/state').json()
+        assert s['phase'] == 'QUESTION' and s['topic'] == 'hoahoc' and s['winner'] == 2
         host.post('/api/host/action', json={'action': 'judge', 'verdict': 'wrong'})
         host.post('/api/host/action', json={'action': 'reveal'})
         assert host.get('/api/state').json()['phase'] == 'REVEAL'
         host.post('/api/host/action', json={'action': 'next'})
-        assert host.get('/api/state').json()['phase'] == 'LEVEL'
+        assert host.get('/api/state').json()['phase'] == 'WAIT'  # chờ MC mở chuông lượt mới
         host.post('/api/host/action', json={'action': 'finish'})
         assert host.get('/api/state').json()['phase'] == 'PODIUM'
         # Xuất / nhập

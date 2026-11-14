@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Smoke test trên server UVICORN THẬT (khác với pytest dùng TestClient).
 
-Kiểm tra trọn vòng đời: health → đăng nhập MC → 4 điện thoại quét QR (claim)
-→ mở câu → mở chuông → 4 đội bấm gần như đồng thời (đúng 1 đội thắng)
+Kiểm tra trọn vòng đời luồng mới: health → đăng nhập MC → 4 điện thoại quét QR (claim)
+→ MC MỞ CHUÔNG → 4 đội giành nhau bấm gần như đồng thời (đúng 1 đội thắng quyền)
+→ MC chọn chủ đề giúp đội thắng → chọn mức → câu chiếu (đồng hồ chạy ngay)
 → chấm đúng +30 → máy chiếu nhận đáp án qua SSE → xuất/nhập state.
 
 Chạy: python3 tests/smoke_real_server.py
@@ -73,15 +74,12 @@ def main():
 
             host.req('/api/host/action', {'action': 'reset', 'confirm': 'RESET'})
             host.req('/api/host/action', {'action': 'start'})
-            host.req('/api/host/action', {'action': 'select_topic', 'topic': 'hoahoc'})
-            host.req('/api/host/action', {'action': 'select_level', 'level': 3})
-            s = host.req('/api/state')
-            assert s['phase'] == 'QUESTION' and 'answer' in s['question'], 'MC thấy khóa đáp án ngay khi câu mở'
-            with urllib.request.urlopen(BASE + '/api/state', timeout=5) as r:
-                viewer = json.loads(r.read())
-            assert 'answer' not in viewer['question'], 'Viewer KHÔNG được thấy đáp án trước REVEAL'
+            # Luồng mới: MC mở chuông TRƯỚC, các đội giành quyền, rồi mới chọn chủ đề/mức
+            host.req('/api/host/action', {'action': 'arm'})
+            s_wait = host.req('/api/state')
+            assert s_wait['phase'] == 'BUZZ' and s_wait['question'] is None, 'chuông mở trước khi có câu'
 
-            # SSE: đăng ký trước khi mở chuông, bắt sự kiện PICKED
+            # SSE: đăng ký trước khi đội bấm, bắt sự kiện BOARD (đội giành quyền) và REVEAL
             events = []
             stop = threading.Event()
 
@@ -97,13 +95,11 @@ def main():
             t.start()
             time.sleep(.5)
 
-            host.req('/api/host/action', {'action': 'arm'})
-            time.sleep(.2)
-            # 4 điện thoại bấm gần như đồng thời — đúng 1 đội thắng
+            # 4 điện thoại bấm gần như đồng thời — đúng 1 đội giành quyền chọn
             results = {}
             def buzz(i):
                 try:
-                    phones[i].req('/api/team/action', {'action': 'buzz', 'round': 1})
+                    phones[i].req('/api/team/action', {'action': 'buzz', 'round': 0})
                     results[i] = True
                 except Exception as e:
                     results[i] = str(e)
@@ -111,21 +107,33 @@ def main():
             [th.start() for th in threads]
             [th.join() for th in threads]
             s = host.req('/api/state')
-            assert s['phase'] == 'PICKED' and s['winner'] is not None
-            assert s['buzz_queue'][0] == s['winner']
-            print(f"  4 đội bấm đồng thời → thắng: Đội {s['winner']}, hàng chờ: {s['buzz_queue']}")
+            assert s['phase'] == 'BOARD' and s['winner'] is not None, 'đội bấm đầu tiên giành quyền ở bảng chủ đề'
+            assert s['buzz_queue'] == [s['winner']]
+            print(f"  4 đội bấm đồng thời → Đội {s['winner']} giành quyền chọn chủ đề")
+
+            # MC chọn chủ đề + mức GIÚP đội thắng quyền → câu chiếu, đồng hồ chạy ngay
+            host.req('/api/host/action', {'action': 'select_topic', 'topic': 'hoahoc'})
+            host.req('/api/host/action', {'action': 'select_level', 'level': 3})
+            s = host.req('/api/state')
+            assert s['phase'] == 'QUESTION' and 'answer' in s['question'], 'MC thấy khóa đáp án ngay khi câu mở'
+            assert s['winner'] is not None, 'đội thắng chuông giữ quyền trả lời'
+            assert s['deadline'] is not None, 'đồng hồ chạy ngay khi câu chiếu'
+            with urllib.request.urlopen(BASE + '/api/state', timeout=5) as r:
+                viewer = json.loads(r.read())
+            assert 'answer' not in viewer['question'], 'Viewer KHÔNG được thấy đáp án trước REVEAL'
 
             host.req('/api/host/action', {'action': 'judge', 'verdict': 'correct'})
             s = host.req('/api/state')
             assert s['phase'] == 'REVEAL' and s['verdict'] == 'correct' and s['awarded'] == 30
             stop.set()
             time.sleep(.5)
-            picked = [e for e in events if e.get('phase') == 'PICKED']
+            board_ev = [e for e in events if e.get('phase') == 'BOARD']
             revealed = [e for e in events if e.get('phase') == 'REVEAL']
-            assert picked and revealed, 'SSE phải đẩy PICKED và REVEAL'
+            assert board_ev and revealed, 'SSE phải đẩy BOARD (giành quyền) và REVEAL'
             assert 'answer' in revealed[0]['question'], 'REVEAL phải kèm đáp án qua SSE'
-            assert 'answer' not in picked[0]['question'], 'PICKED KHÔNG được lộ đáp án'
-            print(f'  SSE: nhận {len(events)} snapshot, PICKED ẩn đáp án ✓, REVEAL có đáp án ✓')
+            assert board_ev[0].get('winner') is not None, 'BOARD phải kèm đội giành quyền'
+            assert not board_ev[0].get('question'), 'BOARD chưa có câu hỏi lẫn đáp án'
+            print(f'  SSE: nhận {len(events)} snapshot, BOARD có đội giành quyền ✓, REVEAL có đáp án ✓')
 
             # export qua opener có cookie:
             with host.opener.open(BASE + '/api/host/export', timeout=10) as r:

@@ -8,20 +8,21 @@
 2. Mở `/screen` trên máy chiếu, bấm **Toàn màn hình** (nút góc phải hoặc phím `K`).
 3. Mở `/host` trên điện thoại/laptop của MC, nhập **mã MC** (HOST_PIN đã cấu hình).
 4. Gọi 4 bạn đại diện quét **4 mã QR** trên màn chiếu. Xem cột "đã vào" sáng đủ 4 đội.
-5. Thử nhanh: chọn 1 chủ đề → chọn mức → **Mở chuông** → cho 1 đội bấm thử → chấm Đúng → Hiện đáp án. Ổn thì bấm **"Đặt lại trận"** (góc phải trên) để trận thật sạch.
+5. Thử nhanh: **Mở chuông** → cho 1 đội bấm giành quyền → chọn chủ đề giúp đội đó → chọn mức → câu chiếu → chấm Đúng → CHỐT lượt. Ổn thì bấm **"Đặt lại trận"** (góc phải trên) để trận thật sạch.
 6. (Khuyến nghị) Bấm **"Xuất state"** trước giờ chơi để có file dự phòng trắng.
 
-## Điều khiển từng câu
+## Điều khiển từng lượt (luồng mới: giành quyền TRƯỚC, chọn chủ đề SAU)
 
-- **Chọn chủ đề** (bảng 5 ô) → **chọn mức** (bậc thang 10→40 điểm) → câu chiếu ngay.
-- Đọc câu cho lớp, rồi bấm **"MỞ CHUÔNG"** — đồng hồ mức chạy từ đây (15/20/30/40s).
-- Đội bấm nhanh nhất hiện to trên màn hình; các đội bấm sau xếp hàng thứ tự phản ứng.
+- Bấm **"MỞ CHUÔNG"** — các đội giành nhau bấm trên điện thoại (màn chiếu hiện "CHUÔNG ĐÃ MỞ!").
+- Đội bấm nhanh nhất (server ghi nhận đầu tiên) giành quyền **chọn chủ đề** — màn chiếu hiện to tên đội; bạn bấm giúp ở panel "Chọn chủ đề".
+- Tiếp theo **chọn mức độ** (10→40 điểm). Chọn xong câu chiếu ngay và **đồng hồ chạy liền** (15/20/30/40s) — đội phải trả lời trong thời gian đó.
 - Nghe đội trả lời **miệng** → bấm **ĐÚNG** (+điểm) hoặc **SAI**:
-  - *SAI*: đội đó bị khóa với câu này; bấm **"Mở lại chuông cho đội còn lại"** để tiếp tục, hoặc **"Hiện đáp án"** để kết thúc câu.
+  - *SAI*: bấm **"Mở lại chuông (lượt bấm mới)"** — đội khác giành quyền và được chọn chủ đề/mức mới, hoặc **"Hiện đáp án"** để kết thúc lượt.
   - *Đúng*: điểm tự bay vào bảng điểm ở dải dưới màn chiếu.
-- **Đồng hồ**: hết giờ tự hiện đáp án (không ai có điểm). Tạm dừng / tiếp tục / đặt lại đồng hồ đều có nút. Khi đội đã bấm, đồng hồ **đóng băng** phần còn lại để lớp bình tĩnh.
+- **Đồng hồ**: hết giờ tự hiện đáp án (không ai có điểm). Tạm dừng / tiếp tục / đặt lại đồng hồ đều có nút.
 - **Sửa điểm tay**: panel "Điểm số" — ±5/±10 hoặc nhập tổng mới; nhầm thì bấm **"Hoàn tác"** (hoàn tác 1 thao tác điểm gần nhất).
-- **Bỏ câu**: nút "Bỏ câu này" trả câu về bộ bài (hỏi lại được), về màn chọn mức.
+- **Bỏ câu**: nút "Bỏ câu này" trả câu về bộ bài (hỏi lại được), đội vẫn giữ quyền chọn chủ đề/mức khác.
+- Sau mỗi lượt bấm **"CHỐT — SANG LƯỢT MỚI"** rồi tiếp tục bằng **"MỞ CHUÔNG"**.
 
 ## Sự cố thường gặp
 
@@ -31,7 +32,7 @@
 | Một đội vào nhiều điện thoại | Ổn — thiết bị nào bấm trước tính thiết bị đó. |
 | Muốn "đá" thiết bị của đội | `/host` → panel "Các đội" → "Thu hồi & cấp lại QR" (QR đội đó đổi mới). |
 | Service Render restart giữa trận | Điểm có thể mất → **"Nhập state"** file JSON đã xuất trước đó; nếu chưa từng xuất, chịu thua và chơi trận mới (điểm về 0 là công bằng nhất). |
-| Bấm nhầm "Đặt lại trận" | Có hộp xác nhận; đã xác nhận thì điểm về 0 — cẩn thận, không có hoàn tác cho lệnh này. |
+| Bấm nhầm "Đặt lại trận" | Bấm 1 lần là reset tất luôn (điểm về 0, về sảnh chờ) — cẩn thận, không có hoàn tác cho lệnh này. |
 | Mất Wi-Fi lớp | Trò chơi không chơi được khi mất mạng — dùng hotspot điện thoại là phương án dự phòng. |
 
 ## Quy tắc chấm nhanh

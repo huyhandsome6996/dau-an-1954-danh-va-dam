@@ -1,12 +1,14 @@
 """Đường lên đỉnh 12/2 — engine game lớp học, server-authoritative.
 
 Durable SQLite transactions serialize mọi lệnh: yêu cầu hợp lệ đầu tiên mà
-server COMMIT được là đội giành quyền trả lời (fairness theo thứ tự nhận).
+server COMMIT được là đội giành quyền (fairness theo thứ tự nhận).
 
-Pha: LOBBY → BOARD (chủ đề) → LEVEL (mức) → QUESTION (câu chiếu, chuông đóng)
-→ ARMED (chuông mở, đồng hồ chạy) → PICKED (đội bấm nhanh nhất) → REVEAL
-→ LEVEL/BOARD → … → PODIUM. MC chấm Đúng/Sai; sai có thể trừ điểm (cài đặt)
-và mở lại chuông cho đội còn lại (đội sai bị khóa với câu đó).
+Luồng mỗi lượt (theo chủ dự án): LOBBY → WAIT (chờ MC ra lệnh) → MC MỞ CHUÔNG
+→ BUZZ (các đội giành nhau bấm trên điện thoại) → đội thắng quyền → BOARD
+(đội thắng được CHỌN CHỦ ĐỀ — MC bấm giúp) → LEVEL (chọn mức) → QUESTION
+(câu chiếu, đồng hồ chạy ngay cho đội trả lời) → REVEAL → WAIT → … → PODIUM.
+MC chấm Đúng/Sai; sai có thể trừ điểm (cài đặt), mở lại chuông (lượt bấm mới,
+đội mới giành quyền chọn) hoặc hiện đáp án.
 """
 import hashlib
 import json
@@ -19,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEAM_IDS = (1, 2, 3, 4)
-PHASES = ('LOBBY', 'BOARD', 'LEVEL', 'QUESTION', 'ARMED', 'PICKED', 'REVEAL', 'PODIUM')
+PHASES = ('LOBBY', 'WAIT', 'BUZZ', 'BOARD', 'LEVEL', 'QUESTION', 'REVEAL', 'PODIUM')
 
 
 class RuleError(Exception):
@@ -140,14 +142,16 @@ class Engine:
         with self.tx() as c:
             s = self.get(c)
             if s['phase'] != 'LOBBY': raise RuleError('Trận đã bắt đầu rồi.')
-            s.update(phase='BOARD', deck=self._shuffle_deck(), round=0)
+            s.update(phase='WAIT', deck=self._shuffle_deck(), round=0)
             s['played_topics'] = []
             self.audit(c, s, None, 'START'); self.save(c, s)
 
     def select_topic(self, topic):
+        # Đội thắng quyền bấm chuông được chọn chủ đề (MC bấm giúp trên /host).
         with self.tx() as c:
             s = self.get(c)
-            if s['phase'] != 'BOARD': raise RuleError('Chỉ chọn chủ đề ở bảng chủ đề.')
+            if s['phase'] != 'BOARD': raise RuleError('Chỉ chọn chủ đề sau khi có đội giành quyền.')
+            if not s.get('winner'): raise RuleError('Chưa có đội nào giành quyền chọn.')
             if topic not in self.topics: raise RuleError('Chủ đề không tồn tại.')
             rem = self._remaining(s)
             if rem.get(topic, {}).get('total', 0) == 0: raise RuleError('Chủ đề này đã hết câu hỏi.')
@@ -155,6 +159,8 @@ class Engine:
             self.audit(c, s, None, 'TOPIC', topic); self.save(c, s)
 
     def select_level(self, level):
+        # Chọn mức xong → câu chiếu ngay, đồng hồ mức chạy ngay cho đội trả lời
+        # (chuông đã xong TRƯỚC khi ra câu — luồng mới).
         with self.tx() as c:
             s = self.get(c)
             if s['phase'] != 'LEVEL': raise RuleError('Chưa ở bước chọn mức độ.')
@@ -163,83 +169,74 @@ class Engine:
             if not pool: raise RuleError('Mức này đã hết câu hỏi trong chủ đề này.')
             qid = pool.pop(0)
             if s['topic'] not in s['played_topics']: s['played_topics'].append(s['topic'])
+            now = self.clock()
             s.update(phase='QUESTION', level=level, question=qid, round=s['round'] + 1,
-                     winner=None, buzz_queue=[], locked=[], verdict=None, awarded=None,
-                     wrong_shown=False, deadline=None, paused=False, remaining_ms=None,
-                     frozen_ms=None, opened_at=self.clock(), early={}, press_locks={})
+                     verdict=None, awarded=None, wrong_shown=False,
+                     deadline=now + int(self.levels[level]['timer']) * 1000,
+                     paused=False, remaining_ms=None, frozen_ms=None,
+                     opened_at=now, early={}, press_locks={})
             self.audit(c, s, None, 'DRAW', f'{qid} L{level}'); self.save(c, s)
 
     def arm(self, expected_round=None):
-        # Mở chuông: đồng hồ mức chạy từ đây. Đội bấm sớm trước đó có thể bị khóa
-        # ngắn nếu MC bật cài đặt (mặc định tắt).
+        # MC ra hiệu lệnh: MỞ CHUÔNG — các đội giành nhau bấm trên điện thoại.
+        # Đồng hồ mức KHÔNG chạy ở pha này (câu chưa rút); chỉ mở từ WAIT.
         with self.tx() as c:
             s = self.get(c)
-            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc câu cũ.')
-            if s['phase'] != 'QUESTION': raise RuleError('Chuông chỉ mở được khi câu hỏi đang chiếu.')
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc lượt cũ.')
+            if s['phase'] != 'WAIT': raise RuleError('Chỉ mở chuông khi đang chờ mở lượt.')
             now = self.clock()
             locks = {}
             window = int(s['settings'].get('early_press_lock_ms') or 0)
             if window > 0:
                 for team, ms in (s.get('early') or {}).items():
                     if now - ms < 3000: locks[str(team)] = now + window
-            s.update(phase='ARMED', deadline=now + int(self.levels[s['level']]['timer']) * 1000,
-                     paused=False, frozen_ms=None, press_locks=locks)
+            s.update(phase='BUZZ', deadline=None, paused=False, frozen_ms=None,
+                     remaining_ms=None, winner=None, buzz_queue=[], press_locks=locks)
             self.audit(c, s, None, 'ARM'); self.save(c, s)
 
     def disarm(self):
-        # Đóng chuông khẩn (ví dụ bấm nhầm): câu vẫn giữ, có thể mở lại.
+        # Đóng chuông khi chưa ai bấm (bấm nhầm/không đội nào giành được).
         with self.tx() as c:
             s = self.get(c)
-            if s['phase'] != 'ARMED': raise RuleError('Chuông không đang mở.')
-            s.update(phase='QUESTION', deadline=None, paused=False, frozen_ms=None, remaining_ms=None,
-                     winner=None, buzz_queue=[])
+            if s['phase'] != 'BUZZ': raise RuleError('Chuông không đang mở.')
+            s.update(phase='WAIT', winner=None, buzz_queue=[])
             self.audit(c, s, None, 'DISARM'); self.save(c, s)
 
     def buzz(self, team, expected_round=None):
         # Nghiệp vụ bấm chuông từ điện thoại.
-        # - QUESTION: bấm sớm → ghi nhận nhưng bỏ qua (không trừ điểm).
-        # - ARMED: đội đầu tiên COMMIT thành công giành quyền; đồng hồ đóng băng.
-        # - PICKED: các đội khác bấm tiếp → ghi thứ tự phản ứng.
+        # - BUZZ: đội đầu tiên COMMIT thành công GIÀNH QUYỀN → chọn chủ đề.
+        # - Các pha khác: bấm sớm/lạc → ghi nhận nhưng bỏ qua (không trừ điểm).
         with self.tx() as c:
             s = self.get(c)
-            if expected_round is not None and expected_round != s['round']: raise RuleError('Yêu cầu thuộc câu cũ.')
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Yêu cầu thuộc lượt cũ.')
             if team not in TEAM_IDS: raise RuleError('Đội không hợp lệ.')
-            if team in (s.get('locked') or []): raise RuleError('Đội bạn đang bị khóa với câu này.')
             if str(team) in (s.get('press_locks') or {}) and self.clock() < s['press_locks'][str(team)]:
                 raise RuleError('Bấm quá sớm — chờ một nhịp rồi thử lại.')
-            if s['phase'] == 'QUESTION':
-                s.setdefault('early', {})[str(team)] = self.clock()
-                self.audit(c, s, team, 'EARLY_IGNORED'); self.save(c, s)
-                return
-            if s['phase'] == 'ARMED':
-                frozen = None
-                if s['deadline']: frozen = max(0, s['deadline'] - self.clock())
-                s.update(phase='PICKED', winner=team, deadline=None, frozen_ms=frozen,
-                         buzz_queue=[team], wrong_shown=False)
+            if s['phase'] == 'BUZZ':
+                s.update(phase='BOARD', winner=team, buzz_queue=[team],
+                         topic=None, level=None, question=None, deadline=None,
+                         paused=False, remaining_ms=None, frozen_ms=None, wrong_shown=False)
                 self.audit(c, s, team, 'BUZZ_WIN'); self.save(c, s)
                 return
-            if s['phase'] == 'PICKED':
-                q = s.get('buzz_queue') or []
-                if team not in q:
-                    q.append(team)
-                    self.audit(c, s, team, 'BUZZ_LATE')
-                    self.save(c, s)
-                return
-            raise RuleError('Chuông chưa mở hoặc câu đã kết thúc.')
+            s.setdefault('early', {})[str(team)] = self.clock()
+            self.audit(c, s, team, 'EARLY_IGNORED'); self.save(c, s)
 
     def judge(self, verdict, expected_round=None):
-        # Chấm Đúng/Sai. Đúng → cộng điểm mức và hiện đáp án.
-        # Sai → KHÔNG tự hiện đáp án: giữ PICKED, đội sai bị khóa, MC chọn
-        # "mở lại chuông cho đội còn lại" hoặc "hiện đáp án".
+        # Chấm Đúng/Sai khi câu đang chiếu (đội thắng quyền đang trả lời).
+        # Đúng → cộng điểm mức, sang REVEAL.
+        # Sai → KHÔNG tự hiện đáp án: giữ QUESTION, MC chọn "mở lại chuông"
+        # (lượt bấm mới, đội mới giành quyền chọn) hoặc "hiện đáp án".
         with self.tx() as c:
             s = self.get(c)
-            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc câu cũ.')
-            if s['phase'] != 'PICKED': raise RuleError('Chưa có đội giành quyền để chấm.')
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc lượt cũ.')
+            if s['phase'] != 'QUESTION': raise RuleError('Chưa có câu hỏi nào đang chiếu để chấm.')
+            if not s.get('winner'): raise RuleError('Chưa có đội nào giành quyền trả lời.')
             if verdict == 'correct':
                 pts = self._level_points(s['level'])
                 self._add(c, s['winner'], pts)
                 c.execute('UPDATE teams SET correct=correct+1 WHERE id=?', (s['winner'],))
-                s.update(verdict='correct', awarded=pts, phase='REVEAL', wrong_shown=False)
+                s.update(verdict='correct', awarded=pts, phase='REVEAL', wrong_shown=False,
+                         deadline=None, paused=False, remaining_ms=None, frozen_ms=None)
                 s['last_score'] = {'kind': 'judge', 'team': s['winner'], 'delta': pts,
                                    'label': f'+{pts} {self._team_name(c, s["winner"])} (đúng)'}
                 self.audit(c, s, s['winner'], 'JUDGE_CORRECT', pts)
@@ -251,41 +248,37 @@ class Engine:
                                        'label': f'−{ded} {self._team_name(c, s["winner"])} (sai)'}
                 s['verdict'] = 'wrong'
                 s['wrong_shown'] = True
-                if s['winner'] not in s['locked']: s['locked'].append(s['winner'])
                 self.audit(c, s, s['winner'], 'JUDGE_WRONG', ded)
             else:
                 raise RuleError('Chỉ chấm Đúng hoặc Sai.')
             self.save(c, s)
 
     def reveal(self, expected_round=None):
+        # MC chủ động hiện đáp án (kể cả khi chưa chấm).
         with self.tx() as c:
             s = self.get(c)
-            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc câu cũ.')
-            if s['phase'] not in ('PICKED',): raise RuleError('Chỉ hiện đáp án sau khi có đội bấm chuông.')
-            s.update(phase='REVEAL', deadline=None, paused=False, frozen_ms=None)
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc lượt cũ.')
+            if s['phase'] != 'QUESTION': raise RuleError('Chỉ hiện đáp án khi câu hỏi đang chiếu.')
+            s.update(phase='REVEAL', deadline=None, paused=False, frozen_ms=None, remaining_ms=None)
             self.audit(c, s, None, 'REVEAL'); self.save(c, s)
 
     def rearm(self, expected_round=None):
-        # Mở lại chuông cho các đội còn lại (sau khi đội trước trả lời sai).
+        # Mở lại chuông sau khi đội trả lời sai: lượt bấm MỚI, đội thắng quyền
+        # mới sẽ chọn chủ đề/mức khác (câu cũ vẫn nằm trong bộ đã rút).
         with self.tx() as c:
             s = self.get(c)
-            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc câu cũ.')
-            if s['phase'] not in ('PICKED', 'ARMED'): raise RuleError('Không có chuông nào để mở lại.')
-            now = self.clock()
-            deadline = None if s['paused'] else (now + (s.get('frozen_ms') or int(self.levels[s['level']]['timer']) * 1000))
-            s.update(phase='ARMED', winner=None, buzz_queue=[], wrong_shown=False, verdict=None,
-                     deadline=deadline, frozen_ms=None, paused=False)
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc lượt cũ.')
+            if s['phase'] != 'QUESTION': raise RuleError('Chỉ mở lại chuông khi câu đang chiếu.')
+            s.update(phase='BUZZ', winner=None, buzz_queue=[], wrong_shown=False, verdict=None,
+                     awarded=None, topic=None, level=None, question=None,
+                     deadline=None, frozen_ms=None, paused=False, remaining_ms=None)
             self.audit(c, s, None, 'REARM'); self.save(c, s)
-
-    def clear_press(self, expected_round=None):
-        # Xóa hàng chờ / gỡ đội đang giữ quyền mà không chấm — chuông mở lại như mới.
-        return self.rearm(expected_round)
 
     def pause(self, expected_round=None):
         with self.tx() as c:
             s = self.get(c)
-            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc câu cũ.')
-            if s['phase'] != 'ARMED' or not s['deadline']: raise RuleError('Đồng hồ chưa chạy.')
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc lượt cũ.')
+            if s['phase'] != 'QUESTION' or not s['deadline']: raise RuleError('Đồng hồ chưa chạy.')
             now = self.clock(); remaining = s['deadline'] - now
             if remaining <= 0: remaining = 0
             s.update(paused=True, remaining_ms=remaining, deadline=None, frozen_ms=remaining)
@@ -294,8 +287,8 @@ class Engine:
     def resume(self, expected_round=None):
         with self.tx() as c:
             s = self.get(c)
-            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc câu cũ.')
-            if s['phase'] != 'ARMED' or not s['paused']: raise RuleError('Không có đồng hồ đang tạm dừng.')
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc lượt cũ.')
+            if s['phase'] != 'QUESTION' or not s['paused']: raise RuleError('Không có đồng hồ đang tạm dừng.')
             now = self.clock()
             s.update(paused=False, deadline=now + (s.get('remaining_ms') or 0), remaining_ms=None)
             self.audit(c, s, None, 'RESUME'); self.save(c, s)
@@ -303,40 +296,35 @@ class Engine:
     def reset_timer(self, expected_round=None):
         with self.tx() as c:
             s = self.get(c)
-            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc câu cũ.')
-            if s['phase'] != 'ARMED': raise RuleError('Chỉ đặt lại đồng hồ khi chuông đang mở.')
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc lượt cũ.')
+            if s['phase'] != 'QUESTION': raise RuleError('Chỉ đặt lại đồng hồ khi câu đang chiếu.')
             s.update(deadline=self.clock() + int(self.levels[s['level']]['timer']) * 1000,
                      paused=False, remaining_ms=None, frozen_ms=None)
             self.audit(c, s, None, 'RESET_TIMER'); self.save(c, s)
 
     def skip(self, expected_round=None):
-        # Bỏ câu (trước khi mở chuông): trả câu về đầu bộ để hỏi lại sau.
+        # Bỏ câu đang chiếu: trả câu về đầu bộ, đội vẫn giữ quyền chọn
+        # (quay lại bảng chủ đề để chọn chủ đề/mức khác).
         with self.tx() as c:
             s = self.get(c)
-            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc câu cũ.')
-            if s['phase'] != 'QUESTION': raise RuleError('Chỉ bỏ được câu trước khi mở chuông.')
+            if expected_round is not None and expected_round != s['round']: raise RuleError('Lệnh thuộc lượt cũ.')
+            if s['phase'] != 'QUESTION': raise RuleError('Chỉ bỏ được câu khi câu đang chiếu.')
             if s['question']:
                 s['deck'].setdefault(s['topic'], {}).setdefault(str(s['level']), []).insert(0, s['question'])
-            s.update(phase='LEVEL', question=None, level=None, round=max(0, s['round'] - 1))
+            s.update(phase='BOARD', question=None, level=None, round=max(0, s['round'] - 1),
+                     verdict=None, awarded=None, wrong_shown=False,
+                     deadline=None, paused=False, remaining_ms=None, frozen_ms=None)
             self.audit(c, s, None, 'SKIP'); self.save(c, s)
 
     def next(self):
+        # Chốt lượt: về trạng thái chờ MC mở chuông cho lượt mới.
         with self.tx() as c:
             s = self.get(c)
-            if s['phase'] not in ('REVEAL', 'PICKED', 'QUESTION', 'ARMED'): raise RuleError('Câu hiện tại chưa kết thúc.')
-            s.update(phase='LEVEL', question=None, level=None, winner=None, buzz_queue=[],
+            if s['phase'] != 'REVEAL': raise RuleError('Chỉ chốt lượt sau khi hiện đáp án.')
+            s.update(phase='WAIT', question=None, level=None, topic=None, winner=None, buzz_queue=[],
                      locked=[], verdict=None, awarded=None, deadline=None, paused=False,
                      remaining_ms=None, frozen_ms=None, wrong_shown=False)
             self.audit(c, s, None, 'NEXT'); self.save(c, s)
-
-    def board(self):
-        with self.tx() as c:
-            s = self.get(c)
-            if s['phase'] == 'LOBBY': raise RuleError('Trận chưa bắt đầu.')
-            s.update(phase='BOARD', topic=None, question=None, level=None, winner=None,
-                     buzz_queue=[], locked=[], verdict=None, awarded=None, deadline=None,
-                     paused=False, remaining_ms=None, frozen_ms=None, wrong_shown=False)
-            self.audit(c, s, None, 'BOARD'); self.save(c, s)
 
     def finish(self):
         with self.tx() as c:
@@ -473,7 +461,7 @@ class Engine:
     def tick(self):
         with self.tx() as c:
             s = self.get(c)
-            if s['phase'] != 'ARMED' or not s['deadline'] or self.clock() < s['deadline']:
+            if s['phase'] != 'QUESTION' or not s['deadline'] or self.clock() < s['deadline']:
                 return
             s.update(phase='REVEAL', verdict='timeout', deadline=None, paused=False, frozen_ms=None)
             self.audit(c, s, None, 'TIMEOUT'); self.save(c, s)
@@ -500,7 +488,7 @@ class Engine:
                                remaining_total=r.get('total', 0)))
         levels = [dict(l) for l in self.config['levels']]
         q = None
-        if s['question'] and s['phase'] in ('QUESTION', 'ARMED', 'PICKED', 'REVEAL'):
+        if s['question'] and s['phase'] in ('QUESTION', 'REVEAL'):
             b = self.bank[s['question']]
             keys = ['id', 'topic', 'level', 'type', 'question']
             if b.get('options'): keys.append('options')

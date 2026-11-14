@@ -4,6 +4,23 @@ Nhật ký làm việc tự động qua đêm cho trò chơi lớp 12/2. Mọi q
 
 ---
 
+## 14/11/2026 — Đổi luồng chơi theo yêu cầu chủ dự án: giành quyền TRƯỚC, chọn chủ đề SAU
+
+Chủ dự án yêu cầu đảo trình tự mỗi lượt. Luồng mới (engine + 3 client + tests):
+
+1. MC bấm **MỞ CHUÔNG** trên `/host` (pha WAIT → BUZZ).
+2. Các đội giành nhau bấm trên điện thoại (màn điện thoại giữ nguyên 1 nút chuông).
+3. Đội bấm nhanh nhất (server `BEGIN IMMEDIATE` commit đầu tiên) giành quyền — pha **BOARD**: MC bấm **chọn chủ đề giúp** đội đó.
+4. Tiếp theo **chọn mức** (pha LEVEL) → câu chiếu ngay (pha QUESTION), **đồng hồ mức chạy liền** cho đội trả lời.
+
+- Engine: pha mới `LOBBY → WAIT → BUZZ → BOARD → LEVEL → QUESTION → REVEAL → PODIUM`; bỏ ARMED/PICKED và hành vi "hàng chờ phản ứng"/"đóng băng đồng hồ"/"khóa đội sai với câu". Bỏ action `board`, `clear_press`. `rearm` = mở lại chuông sau khi sai (lượt bấm mới, đội mới giành quyền chọn chủ đề/mức mới). `skip` trả câu về bộ, đội giữ quyền chọn. `next` chỉ từ REVEAL → WAIT. `tick` hết giờ ở QUESTION → REVEAL (timeout).
+- Giao diện: màn chiếu thêm màn "Sẵn sàng…" (WAIT) và "CHUÔNG ĐÃ MỞ!" (BUZZ); BOARD/LEVEL hiện băng rôn đội giành quyền; host panel tách panel MỞ CHUÔNG / ĐÓNG CHUÔNG, gộp chấm Đúng/Sai vào panel câu đang chiếu; điện thoại đổi thông điệp theo pha nhưng vẫn 1 nút.
+- Bảo mật giữ nguyên: đáp án chỉ REVEAL/host thấy; SSE công khai không lộ đáp án (BOARD không kèm câu hỏi).
+- Tests viết lại theo luồng mới: 33 pytest pass + smoke server thật pass + validator câu hỏi pass.
+- Kèm theo: sửa nút "Đặt lại trận" (trước đây luôn bị chặn "Thiếu xác nhận" do frontend gửi thiếu `confirm:'RESET'`) → bấm 1 lần reset tất; cache-busting `?v=` cho JS/CSS; khôi phục phím `K`/nút toàn màn hình.
+
+---
+
 ## 0. Kết quả khảo sát repo (viết trước khi thay đổi bất cứ gì)
 
 ### Kiến trúc hiện có (branch `main`, commit cuối `2cc8909`)
