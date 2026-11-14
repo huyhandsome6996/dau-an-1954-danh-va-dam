@@ -137,7 +137,7 @@ def main():
                     winner=s['winner']
                     winning_name=next(t['name'] for t in s['teams'] if t['id']==winner)
                     screen.wait_for_function('(name)=>document.querySelector(".ws-name")?.textContent.includes(name)',
-                                             winning_name,timeout=7000)
+                                             arg=winning_name,timeout=7000)
                     assert winning_name in screen.locator('.winner-strip').inner_text()
                     assert 'Chọn' in screen.locator('.topic-board').inner_text()
 
@@ -164,7 +164,7 @@ def main():
                     s=action(host,'judge',verdict='correct',round=2)
                     assert s['phase']=='REVEAL' and s['awarded']==10,s
                     screen.wait_for_selector('.expl',timeout=7000)
-                    screen.wait_for_function('(n)=>[...document.querySelectorAll(".strip-card")].some(e=>e.getAttribute("data-strip")==String(n)&&e.textContent.includes("10"))',challenger[3])
+                    screen.wait_for_function('(n)=>[...document.querySelectorAll(".strip-card")].some(e=>e.getAttribute("data-strip")==String(n)&&e.textContent.includes("10"))',arg=challenger[3])
 
                     # Reload phone and verify its session remains bound to team.
                     ctx,page,cookie,team_id=challenger
@@ -193,7 +193,7 @@ def main():
                         }""")
                     report.update(winner=winner,challenger=challenger[3],console_errors=errors,
                                   four_phone_sessions=True,topic_replayed=True,final_phase=s['phase'])
-                    Path('/tmp/ui-live-qa-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+                    (ROOT / 'docs/ui-after/live-qa-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
                     print(json.dumps(report,ensure_ascii=False,indent=2))
                     assert not errors,errors
                     assert report['projector']['long_tasks_over_100ms']==0,'projector long tasks'
