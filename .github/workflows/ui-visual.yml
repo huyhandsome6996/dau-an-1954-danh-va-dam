@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag pre-ui-upgrade 799e24530cb4068b0a94cc5e696c9ce7bea2d0cb
+          git rev-parse -q --verify refs/tags/pre-ui-upgrade >/dev/null || git tag pre-ui-upgrade 799e24530cb4068b0a94cc5e696c9ce7bea2d0cb
           git push origin refs/tags/pre-ui-upgrade
           git add docs/ui-before docs/ui-after
           if ! git diff --cached --quiet; then
