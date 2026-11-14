@@ -2,22 +2,22 @@
   "projector": {
     "long_tasks_over_100ms": 0,
     "max_long_task_ms": 0,
-    "layout_shift_score": 0.00351727800231634,
+    "layout_shift_score": 0.0039803225066926745,
     "nonfont_resource_bytes": 184052,
     "resources": 24
   },
   "host": {
     "long_tasks_over_100ms": 0,
     "max_long_task_ms": 0,
-    "layout_shift_score": 0.6310562698328506,
-    "nonfont_resource_bytes": 152026,
+    "layout_shift_score": 0.6765177249317283,
+    "nonfont_resource_bytes": 152336,
     "resources": 35
   },
   "phone": {
     "long_tasks_over_100ms": 0,
     "max_long_task_ms": 0,
     "layout_shift_score": 0,
-    "nonfont_resource_bytes": 119862,
+    "nonfont_resource_bytes": 119886,
     "resources": 18
   },
   "winner": 1,
