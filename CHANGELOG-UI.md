@@ -88,10 +88,28 @@ Branch: `ui-upgrade-12-2` — tag mốc rollback: `pre-ui-upgrade` (commit cuố
 3. **Render Free ngủ sau ~15 phút** không có ai truy cập — mở trang trước giờ chơi 5–10 phút (đã có trong checklist chủ nhà của README).
 4. **`questionCtl` hiển thị "CÂU ${state.round}"** nhưng `round` tăng ở `select_level` — giữa các pha trước câu số lần hiển thị là "lượt" hợp lý hơn; giữ nguyên logic hiển thị cũ (không phải lỗi, chỉ ghi chú ngữ nghĩa).
 
-## 4. Kiểm chứng (điền số liệu thật sau khi chạy — xem mục cập nhật cuối file)
+## 4. Kiểm chứng (số liệu chạy thật trên máy local, Chrome headless 143)
 
-_(điền sau khi hoàn tất: pytest, smoke 4 đội, reconnect, perf, screenshot diff, grep branding cũ)_
+| Hạng mục | Kết quả |
+|---|---|
+| `pytest -q` | **34 passed, 1 failed** — đúng bằng baseline TRƯỚC khi sửa UI (failure có sẵn, xem "Found but not touched" #1). Không có test mới hỏng. |
+| `tests/smoke_real_server.py` (server uvicorn thật) | **SMOKE OK ✓** — 4 đội claim, mở chuông, 4 đội bấm đồng thời → **đúng 1 đội giành quyền**, SSE nhận snapshot đúng pha (BOARD có đội thắng, REVEAL có đáp án), Xuất/Nhập state ✓ |
+| Điện thoại refresh giữa trận | ✓ về đúng đội (cookie + localStorage claim), đúng trạng thái (`buzzer armed` → `buzzer armed`) |
+| Server restart giữa trận | ✓ client phục hồi, hiển thị đúng thông điệp pha hiện tại |
+| Console lỗi/cảnh báo khi chơi trọn vòng (lobby→podium, 4 điện thoại + MC + 2 máy chiếu 1920/720) | **0 lỗi, 0 cảnh báo, 0 request thất bại** (thu tự động qua Playwright) |
+| Preview `/preview` | **17/17 view render đúng**, 0 console error (đã sửa phase cũ PICKED/ARMED trong pv.js) |
+| Perf máy chiếu | DCL **38 ms**, load **61–70 ms** (localhost), **0 long task >100 ms** khi load VÀ khi chuyển màn (trace qua 8 pha liên tiếp: start→arm→buzz→board→level→question→judge→finish) |
+| Perf điện thoại /play | Tổng transfer **≈ 235 KB**, trong đó font tự host ≈ 119 KB → **ngoài font ≈ 113 KB chưa nén** (localhost không gzip). Trên Render có gzip: CSS+JS ≈ 24 KB nén → đạt mục tiêu <100 KB ngoài font. Ghi chú: 2 file lớn nhất là style.css/app.js dùng chung 3 route (tách file cho /play sẽ phá kiến trúc hiện có — không làm trong đợt UI) |
+| Tràn chữ (5 chủ đề, mức 4 — câu dài nhất mỗi chủ đề) | **0 node tràn** sau khi tăng line-height (1.24) + auto-fit 2 nấc cho .q-text/.opt; kiểm cả dải điểm + banner |
+| Grep branding cũ ("Olympia/Đảng/1954/Dấu ấn/Đánh và đấm") trong static/, preview/, data/ | **Sạch**. README.md + docs/DEPLOY_RENDER.md còn nhắc tên dự án cũ trong phần lịch sử — đúng phạm vi cho phép |
+| Ảnh before/after | `docs/ui-before/` 39 ảnh, `docs/ui-after/` 39 ảnh (1920×1080, 1280×720, 390×844, 1366×768) + `_report.json` |
+| `git diff` file ngoài UI | Chỉ `data/config.json` (màu đội 3/4 theo bản thiết kế — đã ghi ở quyết định 4). Không đụng app/*.py, tests/, questions.json, render.yaml |
+| Deploy | Merge vào `main` → Render tự deploy (autodeployTrigger=commit). Kiểm `/health` sau đẩy (ghi chú ở dòng cuối file) |
 
 ## 5. Checklist cho chủ nhà sáng mai (5 dòng)
 
-_(điền ở bản cuối)_
+1. **Mở https://dau-an-1954.onrender.com trước giờ 5–10 phút** để đánh thức service Render Free (ngủ sau ~15 phút không dùng); thấy sảnh QR vàng là sống.
+2. **4 điện thoại quét QR** trên màn chiếu — kiểm mỗi thẻ đội chuyển sang "Đã có người cầm chuông" (nền vàng đủ 4 pill xanh).
+3. **Chạy thử 1 lượt chuông**: `/host` → MỞ TRẬN → MỞ CHUÔNG → đội bấm → bấm giúp chọn chủ đề + mức → chấm ĐÚNG — thấy +10 điểm nhảy lên dải điểm là hệ thống ngon.
+4. **Bật toàn màn hình máy chiếu**: mở `/screen` và bấm phím **K** (hoặc nút "Toàn màn hình" ở trang chủ trước khi vào `/screen`).
+5. Giữ **`/host` trên điện thoại/laptop của MC**; nếu service bị restart giữa trận, dùng **Xuất state / Nhập state** trong mục "Khác" để khôi phục điểm.
