@@ -23,22 +23,23 @@
 @font-face{font-family:'Lora';font-style:italic;font-weight:600;font-display:swap;src:url('static/fonts/lora-600-italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 </style>
 <style>/* ============================================================
-   ĐƯỜNG LÊN ĐỈNH 12/2 — Design system "sticker"
-   Bảng màu phẳng bão hòa, viền dày 3px, đổ bóng lệch không blur,
-   Bo tròn 16–36px, xoay nhẹ. Ink navy #14213D trên mọi nền.
+   ĐƯỜNG LÊN ĐỈNH 12/2 — Design system "sticker" (bản thiết kế 2026-11-14)
+   Stage cố định 1920×1080 cho máy chiếu (scale vừa viewport bằng --s).
+   Nền theo pha: body[data-phase]; theme chủ đề: body[data-topic].
+   Luật motion: chỉ animate transform/opacity; bóng lệch cứng không blur.
    ============================================================ */
 :root{
   --ink:#14213D;
   --ink-soft:#3A4763;
   --paper:#FFF9EF;
   --white:#FFFFFF;
-  --pink:#FF5D8F;--yellow:#FFD23F;--blue:#2563EB;--green:#52E3A4;
+  --navy:#14213D;--pink:#FF5D8F;--yellow:#FFD23F;--blue:#2563EB;--green:#52E3A4;
   --purple:#7C3AED;--orange:#FF8A3D;--cyan:#22D3EE;--lime:#A3E635;--red:#E5383B;
   --muted:#6B7590;
   --line:var(--ink);
   --border:3px solid var(--ink);
-  --shadow:6px 6px 0 var(--ink);
-  --shadow-sm:4px 4px 0 var(--ink);
+  --shadow:9px 9px 0 var(--ink);
+  --shadow-sm:5px 5px 0 var(--ink);
   --r-lg:28px;--r-md:20px;--r-sm:14px;
   --ease:cubic-bezier(.16,1,.3,1);
   --head:'Bricolage Grotesque','Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
@@ -53,12 +54,13 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;color:var(--ink);background:var(--topic-bg);
+  margin:0;color:var(--ph-ink,var(--topic-ink,var(--ink)));
+  background:var(--ph-bg,var(--topic-bg));
   font-family:var(--body);font-size:16px;line-height:1.5;
-  min-height:100dvh;transition:background-color .6s var(--ease);
+  min-height:100dvh;transition:background-color .6s var(--ease),color .6s var(--ease);
   overscroll-behavior:none;
 }
-h1,h2,h3,h4{font-family:var(--head);font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1,h2,h3,h4,.disp{font-family:var(--head);font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em}
 button,a,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 button:disabled{cursor:not-allowed}
@@ -72,12 +74,20 @@ img,svg{max-width:100%}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-/* ---------- Header mỏng ---------- */
+/* ---------- Nền theo PHA (máy chiếu + mọi trang) ---------- */
+body[data-phase="LOBBY"]{--ph-bg:#FFD23F;--ph-ink:#14213D}
+body[data-phase="WAIT"],body[data-phase="BUZZ"]{--ph-bg:#14213D;--ph-ink:#FFF6D8}
+body[data-phase="BOARD"]{--ph-bg:#FF5D8F;--ph-ink:#14213D}
+body[data-phase="LEVEL"]{--ph-bg:linear-gradient(#22D3EE,#A5F3FC 70%,#ECFEFF);--ph-ink:#14213D}
+body[data-phase="PODIUM"]{--ph-bg:#7C3AED;--ph-ink:#FFFFFF}
+
+/* ---------- Header mỏng (trang chủ + MC; ẩn ở /screen) ---------- */
 header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,2.5vw,28px);min-height:56px}
+body.route-screen header.top{display:none}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:800;font-size:clamp(16px,1.8vw,22px);letter-spacing:.01em;text-decoration:none;color:var(--ink)}
 .brand .flag{width:38px;height:38px;flex:none;display:grid;place-items:center;background:var(--yellow);border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-4deg);font-family:var(--mono);font-weight:700;font-size:11px;line-height:1}
 .top-right{display:flex;align-items:center;gap:14px}
-.connection{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;background:var(--topic-panel);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink)}
+.connection{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;background:var(--topic-panel);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
 .connection .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
 .connection.on .dot{background:#22C55E;animation:blink 2s infinite}
 .connection.off{color:var(--red)}
@@ -99,390 +109,468 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .btn.big{padding:18px 30px;font-size:clamp(17px,1.7vw,22px)}
 .btn.danger{background:var(--red);color:#fff}
 .btn.good{background:var(--green)}
+.btn.no{background:var(--pink);color:#fff}
 .btn.info{background:var(--cyan)}
 .btn.purple{background:var(--purple);color:#fff}
 .btn.ghost{background:var(--topic-panel)}
 .btn svg{width:1.15em;height:1.15em;flex:none}
 .card{background:var(--topic-panel);border:3px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(16px,2vw,28px)}
-.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.05em;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;background:var(--topic-panel);box-shadow:3px 3px 0 var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.05em;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;background:var(--topic-panel);box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
 .chip b{font-size:14px}
 .ico{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
 
 /* ---------- Toast ---------- */
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120%);z-index:99;background:var(--ink);color:#fff;font-weight:700;padding:12px 22px;border-radius:14px;border:3px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:min(92vw,560px);transition:transform .35s var(--ease)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 48px));z-index:99;background:var(--ink);color:#fff;font-weight:700;padding:12px 22px;border-radius:14px;border:3px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:min(92vw,560px);transition:transform .35s var(--ease)}
 .toast.show{transform:translate(-50%,0)}
 
-/* ---------- Khung máy chiếu: full màn hình, không cuộn ---------- */
+/* ============================================================
+   KHUNG MÁY CHIẾU — stage 1920×1080 scale vừa viewport (--s do JS set)
+   ============================================================ */
 .proj{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
-.proj main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2vh,26px) clamp(16px,3vw,44px);position:relative;z-index:2}
-/* Màn có banner đội thắng (BOARD/LEVEL) nội dung cao: căn lên đỉnh + cuộn được,
-   tránh banner tràn lên đè mất header của trang. */
-.proj main:has(.pick-view){justify-content:flex-start;overflow-y:auto}
+.stage{
+  width:1920px;height:1080px;flex:none;
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%) scale(var(--s,1));
+  display:flex;flex-direction:column;color:var(--ph-ink,var(--ink));
+}
+.stage .scr{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;padding:30px 64px 6px;z-index:2}
+/* Landing (/) giữ layout responsive */
+.proj.landing main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2vh,26px) clamp(16px,3vw,44px);position:relative;z-index:2}
 .deco{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;transition:opacity .6s var(--ease)}
 .deco svg{position:absolute}
+.deco .motif{opacity:.9;animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-22px) rotate(2deg)}}
 
-/* --- Bảng điểm dải dưới (luôn hiện) --- */
-.score-strip{
-  z-index:5;display:flex;align-items:stretch;gap:10px;justify-content:center;
-  padding:10px clamp(12px,2vw,26px) clamp(12px,2vh,18px);flex:none;
-}
+/* ---------- Dải điểm dưới cùng (trong stage) ---------- */
+.score-strip{flex:none;z-index:5;display:grid;grid-template-columns:repeat(4,1fr) 56px;gap:22px;align-items:center;padding:10px 64px 26px}
 .score-strip .strip-card{
-  display:flex;align-items:center;gap:10px;background:var(--topic-panel);
-  border:3px solid var(--ink);border-radius:16px;box-shadow:var(--shadow-sm);
-  padding:8px 16px 8px 10px;min-width:0;transition:transform .3s var(--ease),background-color .3s;
-  font-family:var(--head);
+  display:flex;align-items:center;gap:16px;background:#fff;color:var(--ink);
+  border:4px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--shadow,#14213D);
+  padding:0;min-width:0;height:118px;overflow:hidden;position:relative;
+  transition:transform .4s var(--ease),opacity .4s,box-shadow .4s;
 }
-.score-strip .strip-card .rank{font-family:var(--mono);font-weight:700;font-size:12px;width:34px;height:34px;flex:none;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--yellow)}
-.score-strip .strip-card .nm{font-weight:800;font-size:clamp(13px,1.25vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9vw}
-.score-strip .strip-card .pt{font-weight:800;font-size:clamp(16px,1.6vw,22px);margin-left:auto}
-.score-strip .strip-card.lead{background:var(--yellow);transform:rotate(-1deg) scale(1.04)}
-.score-strip .strip-card .medal{font-family:var(--mono);font-size:10px;color:var(--ink-soft)}
-.score-strip .expand{align-self:center;flex:none;border:3px solid var(--ink);border-radius:12px;background:var(--topic-panel);box-shadow:var(--shadow-sm);padding:10px 12px;display:grid;place-items:center}
+.score-strip .strip-card .tag{
+  align-self:stretch;width:86px;flex:none;display:grid;place-items:center;
+  font-family:var(--head);font-weight:800;font-size:46px;
+  background:var(--tc,#FFD23F);color:var(--tink,#14213D);border-right:4px solid var(--ink);
+}
+.score-strip .strip-card .nm{font-family:var(--head);font-weight:700;font-size:26px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.score-strip .strip-card .crown{position:absolute;right:12px;top:-2px;color:#B45309;width:34px;height:34px;display:none}
+.score-strip .strip-card .crown svg{width:100%;height:100%}
+.score-strip .strip-card.lead{box-shadow:inset 0 0 0 5px var(--yellow),6px 6px 0 var(--ink)}
+.score-strip .strip-card.lead .crown{display:block}
+.score-strip .strip-card.win{transform:translateY(-12px) scale(1.03)}
+.score-strip .strip-card.dim{opacity:.55}
+.score-strip .strip-card .pt{margin-left:auto;font-family:var(--head);font-weight:800;font-size:62px;line-height:1;padding-right:26px}
+.score-strip .expand{align-self:center;flex:none;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:var(--shadow-sm);padding:10px 12px;display:grid;place-items:center;color:var(--ink)}
 .score-strip .expand svg{width:18px;height:18px}
 .bigboard{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(20,33,61,.55);backdrop-filter:blur(3px)}
 .bigboard .panel{max-width:min(92vw,900px);max-height:88vh;overflow:auto}
-
-/* --- Lobby: 4 thẻ đội + QR --- */
-.lobby-head{text-align:center;margin-bottom:clamp(12px,2.4vh,26px)}
-.lobby-head h1{font-size:clamp(30px,4.6vw,64px)}
-.lobby-head h1 .accent{color:var(--topic-accent);text-shadow:2px 2px 0 var(--ink)}
-.lobby-head p{font-size:clamp(14px,1.5vw,20px);margin:10px auto 0;max-width:70ch;font-weight:500}
-.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.8vw,24px);align-items:stretch}
-.team-card{
-  background:var(--topic-panel);border:3px solid var(--ink);border-radius:var(--r-lg);
-  box-shadow:var(--shadow);padding:clamp(10px,1.4vw,20px);display:flex;flex-direction:column;align-items:center;gap:8px;
-  text-align:center;position:relative;transition:transform .3s var(--ease);
-}
-.team-card:nth-child(odd){transform:rotate(-1.2deg)}
-.team-card:nth-child(even){transform:rotate(1.1deg)}
-.team-card::before{content:"";position:absolute;inset:6px;border-radius:calc(var(--r-lg) - 8px);background:var(--tc);opacity:.16;pointer-events:none}
-.team-card h3{font-size:clamp(16px,1.7vw,24px);position:relative}
-.team-card .qr{width:clamp(110px,11vw,160px);height:clamp(110px,11vw,160px);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px;display:grid;place-items:center}
-.team-card .qr svg,.team-card .qr img{width:100%;height:100%}
-.team-card .joined{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:700;font-size:clamp(11px,1vw,13px);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;background:var(--tc);position:relative}
-.team-card .joined.off{background:#EDF0F7;color:var(--muted)}
-.team-card .hint{font-size:12px;color:var(--muted);position:relative}
-@media (max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}}
-
-/* --- Bảng chủ đề --- */
-.pick-view{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,22px);width:100%}
-.pick-view .lobby-head h1{font-size:clamp(26px,3.6vw,54px)}
-.pick-view .lobby-head p{font-size:clamp(13px,1.4vw,18px)}
-.pick-view .topic-tile{min-height:clamp(110px,19vh,170px)}
-.pick-view .stairs{height:min(34vh,300px)}
-.topic-board{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3vh,30px)}
-.topic-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,22px);width:100%}
-.topic-tile{
-  border:3px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--shadow);
-  background:var(--tt);color:var(--tt-ink,#fff);padding:clamp(14px,2vw,26px) clamp(12px,1.4vw,20px);
-  min-height:clamp(140px,24vh,220px);display:flex;flex-direction:column;gap:10px;align-items:flex-start;
-  text-align:left;transition:transform .25s var(--ease),box-shadow .25s var(--ease),opacity .4s;position:relative;overflow:hidden;
-}
-.topic-tile:nth-child(1){transform:rotate(-1.4deg)}
-.topic-tile:nth-child(2){transform:rotate(.8deg)}
-.topic-tile:nth-child(3){transform:rotate(-.6deg)}
-.topic-tile:nth-child(4){transform:rotate(1.3deg)}
-.topic-tile:nth-child(5){transform:rotate(-1deg)}
-.topic-tile .t-ico{width:clamp(40px,4vw,58px);height:clamp(40px,4vw,58px);border:3px solid currentColor;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.85);color:var(--tt-ink,#fff)}
-.topic-tile .t-ico svg{width:60%;height:60%}
-.topic-tile h3{font-size:clamp(16px,1.75vw,26px)}
-.topic-tile small{font-family:var(--mono);font-weight:700;font-size:clamp(10px,.9vw,12px);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.topic-tile .remain{margin-top:auto;font-family:var(--mono);font-size:clamp(11px,1vw,13px);font-weight:700;border:2px solid currentColor;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.25)}
-/* Chủ đề đã chơi: giữ nguyên màu sắc — vẫn chọn lại được; chỉ dải chữ "ĐÃ CHƠI" nhỏ ở góc để phân biệt. */
-.topic-tile.played::after{content:"ĐÃ CHƠI";position:absolute;top:12px;right:-34px;transform:rotate(35deg);background:var(--ink);color:#fff;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.1em;padding:5px 40px}
-@media (max-width:900px){.topic-grid{grid-template-columns:repeat(2,1fr)}.topic-tile:last-child{grid-column:1/-1}}
-
-/* --- Chọn mức: bậc thang lên đỉnh --- */
-.stairs{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,1.6vw,22px);height:min(52vh,430px)}
-.stair{
-  border:3px solid var(--ink);border-radius:var(--r-md) var(--r-md) 0 0;box-shadow:var(--shadow);
-  width:clamp(140px,16vw,230px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  gap:6px;padding:14px 12px;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease);
-  text-align:center;position:relative;
-}
-.stair .lv{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.1em;background:var(--ink);color:#fff;border-radius:8px;padding:3px 10px}
-.stair h3{font-size:clamp(15px,1.5vw,22px)}
-.stair .pts{font-family:var(--head);font-weight:800;font-size:clamp(22px,2.6vw,38px)}
-.stair .sec{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-soft)}
-.stair .remain{font-family:var(--mono);font-size:11px;font-weight:700;opacity:.75}
-.stair:nth-child(1){height:44%;background:var(--lime)}
-.stair:nth-child(2){height:58%;background:var(--cyan)}
-.stair:nth-child(3){height:72%;background:var(--orange)}
-.stair:nth-child(4){height:86%;background:var(--pink)}
-.peak-flag{align-self:flex-end;margin-left:-6px;margin-bottom:2px;display:flex;flex-direction:column;align-items:center}
-.peak-flag .peak{width:clamp(90px,9vw,150px)}
-.peak-label{font-family:var(--head);font-weight:800;font-size:clamp(12px,1.2vw,16px);background:var(--yellow);border:3px solid var(--ink);border-radius:10px;padding:4px 12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
-
-/* --- Màn câu hỏi --- */
-.q-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:clamp(10px,2vh,20px);flex-wrap:wrap}
-.q-head .left,.q-head .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.level-badge{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:16px;background:var(--topic-accent);box-shadow:var(--shadow-sm);padding:8px 18px;font-family:var(--head);font-weight:800;font-size:clamp(14px,1.4vw,20px)}
-.level-badge .n{font-family:var(--mono);font-weight:700;width:34px;height:34px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;background:#fff;font-size:15px}
-.topic-badge{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:16px;background:var(--topic-panel);box-shadow:var(--shadow-sm);padding:8px 16px;font-family:var(--head);font-weight:800;font-size:clamp(13px,1.3vw,18px)}
-.topic-badge svg{width:1.2em;height:1.2em}
-.timer{
-  --pct:1;
-  width:clamp(58px,6vw,84px);height:clamp(58px,6vw,84px);border-radius:50%;
-  background:conic-gradient(var(--timer-c,#22C55E) calc(var(--pct)*360deg),#E7EAF2 0);
-  border:3px solid var(--ink);box-shadow:var(--shadow-sm);display:grid;place-items:center;flex:none;position:relative;
-}
-.timer::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--topic-panel)}
-.timer b{position:relative;font-family:var(--mono);font-size:clamp(18px,2vw,28px);font-weight:700}
-.timer.urgent{--timer-c:var(--red);animation:shake .5s infinite}
-@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
-.timer.paused{--timer-c:var(--yellow)}
-.q-text{
-  font-family:var(--head);font-weight:800;font-size:clamp(24px,3.4vw,52px);line-height:1.16;letter-spacing:-.01em;
-  max-width:24ch;margin:0 auto clamp(14px,2.6vh,26px);text-align:center;
-  animation:rise .6s var(--ease) both;
-}
-.q-text .cursor::after{content:"▌";margin-left:6px;animation:blink 1s steps(1) infinite;color:var(--topic-accent)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,20px);max-width:1100px;margin:0 auto;width:100%}
-.opt{
-  display:flex;align-items:center;gap:16px;text-align:left;background:var(--topic-panel);
-  border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--shadow-sm);
-  padding:clamp(10px,1.6vh,18px) clamp(12px,1.4vw,22px);min-height:clamp(56px,9vh,86px);
-  font-family:var(--head);font-weight:800;font-size:clamp(15px,1.7vw,24px);line-height:1.25;
-  transition:transform .2s var(--ease),background-color .4s,color .2s;
-}
-.opt .letter{
-  width:clamp(38px,3.4vw,52px);height:clamp(38px,3.4vw,52px);flex:none;display:grid;place-items:center;
-  border:3px solid var(--ink);border-radius:12px;background:var(--yellow);font-size:clamp(16px,1.8vw,26px);font-weight:800;
-}
-.opt:not(:disabled):hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
-.opt.good{background:var(--green);animation:pop .5s var(--ease)}
-.opt.good .letter{background:#16A34A;color:#fff}
-.opt.bad{background:var(--red);color:#fff;opacity:.85}
-.opt.bad .letter{background:var(--ink);color:#fff}
-.opt.dim{opacity:.4}
-@media (max-width:760px){.opts{grid-template-columns:1fr}}
-.short-hint{font-family:var(--mono);font-weight:700;font-size:clamp(12px,1.2vw,16px);text-align:center;color:var(--ink-soft)}
-
-/* --- Đội vừa giành quyền: băng rôn to, rõ, màu đội --- */
-.flood{position:fixed;inset:0;z-index:0;background:var(--win-color);opacity:.16;transition:background-color .6s var(--ease)}
-.winner-strip{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2vh,12px);background:var(--tc);color:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink);padding:clamp(14px,2.6vh,30px) clamp(22px,4vw,54px);animation:pop .5s var(--ease) both;max-width:min(92vw,900px)}
-.winner-strip .ws-ico{width:clamp(32px,3.6vw,50px);height:clamp(32px,3.6vw,50px);display:grid;place-items:center;background:rgba(255,255,255,.24);border-radius:14px}
-.winner-strip .ws-ico svg{width:68%;height:68%}
-.winner-strip .ws-name{font-family:var(--head);font-weight:800;font-size:clamp(34px,6vw,76px);line-height:1.04;text-shadow:3px 3px 0 rgba(0,0,0,.22);text-align:center}
-.winner-strip .ws-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;letter-spacing:.18em;font-size:clamp(12px,1.3vw,17px);text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:7px 20px}
-.winner-strip .ws-tag svg{width:16px;height:16px}
-.winner-strip .ws-sub{font-weight:700;font-size:clamp(13px,1.5vw,19px);color:rgba(255,255,255,.94);text-align:center;margin:0}
-.queue-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.queue-chip{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:999px;background:var(--topic-panel);box-shadow:var(--shadow-sm);padding:7px 16px;font-family:var(--head);font-weight:800;font-size:clamp(12px,1.2vw,16px)}
-.queue-chip .n{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:12px;background:var(--yellow)}
-.queue-chip.winner{background:var(--win-color);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.25)}
-.queue-chip.winner .n{background:#fff;color:var(--ink)}
-.queue-chip.dim{opacity:.45}
-
-/* --- Reveal đáp án --- */
-.reveal-wrap{max-width:1000px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)}
-.reveal-key{
-  display:inline-flex;align-items:center;gap:14px;align-self:center;background:var(--green);
-  border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px 26px;
-  font-family:var(--head);font-weight:800;font-size:clamp(18px,2.4vw,34px);animation:pop .55s var(--ease) both;
-}
-.reveal-key .k{width:52px;height:52px;flex:none;border:3px solid var(--ink);border-radius:14px;background:#fff;display:grid;place-items:center;font-size:26px}
-.reveal-explain{background:var(--topic-panel);border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:clamp(12px,2vh,20px) clamp(16px,2vw,28px);font-size:clamp(14px,1.6vw,20px);font-weight:500;animation:rise .6s .15s var(--ease) both}
-.fly-points{position:fixed;z-index:60;font-family:var(--head);font-weight:800;font-size:clamp(24px,3vw,44px);color:var(--ink);background:var(--yellow);border:3px solid var(--ink);border-radius:14px;padding:6px 18px;box-shadow:var(--shadow-sm);pointer-events:none;animation:flyto 1.2s var(--ease) both}
-@keyframes flyto{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1}100%{transform:translate(-50%,-50%) translateY(-30vh) scale(.9);opacity:0}}
-
-/* --- Bảng xếp hạng / bục vinh danh --- */
 .rank-list{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px);width:100%}
-.rank-row{
-  display:flex;align-items:center;gap:14px;background:var(--topic-panel);border:3px solid var(--ink);
-  border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:clamp(8px,1.4vh,14px) clamp(12px,1.6vw,22px);
-  animation:rise .6s var(--ease) both;
-}
+.rank-row{display:flex;align-items:center;gap:14px;background:var(--topic-panel);border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:clamp(8px,1.4vh,14px) clamp(12px,1.6vw,22px);animation:rise .6s var(--ease) both;color:var(--ink)}
 .rank-row .pos{font-family:var(--mono);font-weight:700;font-size:clamp(16px,1.8vw,24px);width:56px;flex:none}
 .rank-row .nm{font-family:var(--head);font-weight:800;font-size:clamp(15px,1.8vw,24px);width:clamp(90px,14vw,220px);flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rank-row .bar-wrap{flex:1;height:clamp(20px,3.4vh,30px);border:2px solid var(--ink);border-radius:999px;background:#EDF0F7;overflow:hidden}
 .rank-row .bar{height:100%;border-radius:999px;background:var(--tc);transition:width .9s var(--ease)}
 .rank-row .pt{font-family:var(--head);font-weight:800;font-size:clamp(17px,2vw,28px);width:70px;text-align:right;flex:none}
 .rank-row:first-child{background:var(--yellow);transform:rotate(-.6deg)}
-.podium{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,26px);height:min(46vh,400px);margin-top:clamp(8px,2vh,18px)}
-.podium .step{
-  width:clamp(150px,17vw,250px);border:3px solid var(--ink);border-bottom:none;border-radius:var(--r-md) var(--r-md) 0 0;
-  box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;
-  padding:14px 10px;animation:rise .7s var(--ease) both;position:relative;
+
+/* ============================================================
+   MÀN 1 — SẢNH QR (vàng)
+   ============================================================ */
+.lobby{display:flex;flex-direction:column;height:100%;min-height:0}
+.lobby .ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:10px;flex:none}
+.lobby h1{font-size:clamp(72px,9.2vh,108px);line-height:1.12;letter-spacing:-.025em;white-space:nowrap}
+.lobby h1 .chip122{display:inline-block;font-style:normal;background:var(--blue);color:#fff;padding:0 .14em;border-radius:.16em;transform:rotate(-2.5deg);box-shadow:7px 7px 0 var(--ink)}
+.lobby .tag2{font-family:var(--body);font-weight:600;font-size:38px;margin:14px 0 0;opacity:.85}
+.lobby .tip{display:flex;align-items:center;gap:16px;font-family:var(--body);font-weight:600;font-size:31px;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:999px;padding:16px 32px;box-shadow:7px 7px 0 var(--ink);margin-bottom:10px;transform:rotate(1.5deg);flex:none}
+.lobby .tip svg{width:1.2em;height:1.2em}
+.lobby .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:auto;padding-bottom:8px}
+.team-card{
+  background:#fff;border:4px solid var(--ink);border-radius:30px;box-shadow:var(--shadow);
+  padding:0 0 20px;display:flex;flex-direction:column;align-items:center;gap:10px;
+  text-align:center;position:relative;overflow:hidden;transform:rotate(var(--r,0deg));
 }
-.podium .step .medal{font-size:clamp(30px,3.4vw,48px)}
-.podium .step .nm{font-family:var(--head);font-weight:800;font-size:clamp(15px,1.7vw,24px);text-align:center}
-.podium .step .pt{font-family:var(--mono);font-weight:700;font-size:clamp(16px,1.9vw,26px)}
-.podium .p2{height:62%;background:var(--cyan);animation-delay:.15s}
-.podium .p1{height:82%;background:var(--yellow)}
-.podium .p3{height:48%;background:var(--orange);animation-delay:.3s}
-.podium .step .crown{position:absolute;top:-46px;font-size:44px}
+.team-card:nth-child(1){--r:-1.6deg}.team-card:nth-child(2){--r:1.2deg}
+.team-card:nth-child(3){--r:-1deg}.team-card:nth-child(4){--r:1.8deg}
+.team-card .t-head{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 24px;border-bottom:4px solid var(--ink);background:var(--tc,#FFD23F);color:var(--tink,#14213D);font-family:var(--head);font-weight:800;font-size:40px}
+.team-card .t-head small{font-family:var(--body);font-weight:600;font-size:21px;opacity:.85}
+.team-card .qr{width:272px;height:272px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px;display:grid;place-items:center;margin-top:16px}
+.team-card .qr svg,.team-card .qr img{width:100%;height:100%}
+.team-card .url{font-family:var(--mono);font-weight:500;font-size:19px;opacity:.7;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 16px}
+.team-card .joined{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:23px;border-radius:999px;padding:7px 20px;background:var(--green);color:#052E16}
+.team-card .joined .dot{width:13px;height:13px;border-radius:50%;background:currentColor;flex:none}
+.team-card .joined.off{background:#E5E7EB;color:#4B5563}
+.team-card .joined.off .dot{animation:blink 1.2s infinite}
+.team-card .hint{font-size:12px;color:var(--muted)}
+
+/* ---------- Màn chờ & chuông mở (navy) ---------- */
+.center-scr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,26px);text-align:center;min-height:0}
+.center-scr .eyebrow{color:rgba(255,246,216,.85)}
+.center-scr .eyebrow::before{background:var(--yellow)}
+.center-scr h1{font-size:clamp(60px,9vh,120px);color:var(--yellow);text-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.center-scr .big-sub{font-family:var(--body);font-weight:600;font-size:clamp(18px,3vh,30px);color:#F4F7FF;opacity:.92;margin:0;max-width:64ch}
+.big-bell{display:grid;place-items:center;width:clamp(90px,15vh,150px);height:clamp(90px,15vh,150px);border-radius:50%;background:var(--yellow);color:var(--ink);border:5px solid #fff;box-shadow:0 0 0 12px rgba(255,210,63,.18)}
+.big-bell svg{width:58%;height:58%}
+.big-bell.buzzing{animation:pulse 1.1s var(--ease) infinite}
+.center-scr .go{display:inline-block;font-family:var(--head);font-weight:800;font-size:clamp(22px,4.2vh,44px);background:#fff;color:var(--ink);padding:10px 36px;border-radius:22px;transform:rotate(-1.5deg);box-shadow:7px 7px 0 rgba(0,0,0,.4)}
+
+/* ---------- Banner đội giành quyền ---------- */
+.flood{position:absolute;inset:0;z-index:0;background:var(--win-color,#14213D);opacity:.22;transition:background-color .6s var(--ease)}
+.winner-strip{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2vh,12px);background:var(--tc);color:var(--tink,#fff);border:4px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 rgba(0,0,0,.35);padding:clamp(14px,2.4vh,28px) clamp(24px,4vw,56px);animation:pop .5s var(--ease) both;max-width:min(94%,1100px)}
+.winner-strip .ws-ico{width:clamp(32px,3.6vw,50px);height:clamp(32px,3.6vw,50px);display:grid;place-items:center;background:rgba(255,255,255,.24);border-radius:14px}
+.winner-strip .ws-ico svg{width:68%;height:68%}
+.winner-strip .ws-name{font-family:var(--head);font-weight:800;font-size:clamp(34px,6vh,72px);line-height:1.16;text-shadow:3px 3px 0 rgba(0,0,0,.18);text-align:center}
+.winner-strip .ws-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;letter-spacing:.14em;font-size:clamp(12px,1.6vh,17px);text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:7px 20px}
+.winner-strip .ws-tag svg{width:16px;height:16px}
+.winner-strip .ws-sub{font-weight:700;font-size:clamp(13px,1.8vh,19px);color:rgba(255,255,255,.94);text-align:center;margin:0}
+
+/* ============================================================
+   MÀN 2 — BẢNG CHỦ ĐỀ (hồng, lưới 3+2)
+   ============================================================ */
+.topic-board{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,24px);width:100%;flex:1;min-height:0;justify-content:center}
+.lobby-head{text-align:center;margin-bottom:clamp(10px,2vh,22px)}
+.lobby-head h1{font-size:clamp(30px,4.6vw,88px)}
+.lobby-head h1 em{font-style:normal;background:var(--yellow);color:#14213D;padding:0 .16em;border-radius:.16em;box-shadow:5px 5px 0 var(--ink)}
+.lobby-head p{font-size:clamp(14px,1.5vw,24px);margin:10px auto 0;max-width:70ch;font-weight:500}
+.topic-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(14px,1.6vw,30px);width:100%}
+.topic-tile{
+  grid-column:span 2;border:4px solid var(--ink);border-radius:32px;box-shadow:10px 10px 0 var(--ink);
+  background:var(--tt);color:var(--tt-ink,#fff);padding:clamp(16px,1.6vw,30px) clamp(16px,1.8vw,34px);
+  min-height:clamp(140px,23vh,240px);display:flex;flex-direction:column;gap:10px;align-items:flex-start;
+  text-align:left;transition:transform .25s var(--ease),opacity .4s;position:relative;overflow:hidden;
+  transform:rotate(var(--r,0deg));
+}
+.topic-tile:nth-child(4){grid-column:2 / span 2}
+.topic-tile:nth-child(5){grid-column:4 / span 2}
+.topic-tile:nth-child(odd){--r:-1.2deg}.topic-tile:nth-child(even){--r:1deg}
+.topic-tile .t-ico{width:clamp(44px,4.2vw,64px);height:clamp(44px,4.2vw,64px);border:3px solid currentColor;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--tt-ink,#14213D)}
+.topic-tile .t-ico svg{width:60%;height:60%}
+.topic-tile h3{font-size:clamp(18px,2vw,34px);line-height:1.08}
+.topic-tile small{font-family:var(--mono);font-weight:700;font-size:clamp(10px,1vw,14px);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.topic-tile .remain{margin-top:auto;font-family:var(--mono);font-size:clamp(11px,1vw,14px);font-weight:700;border:2px solid currentColor;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.25)}
+.topic-tile .big-ic{position:absolute;right:-24px;top:-16px;width:clamp(120px,11vw,210px);height:clamp(120px,11vw,210px);opacity:.13;pointer-events:none}
+.topic-tile .big-ic svg{width:100%;height:100%;stroke-width:1.4}
+.topic-tile.played::after{content:"ĐÃ CHƠI";position:absolute;top:14px;right:-36px;transform:rotate(35deg);background:var(--ink);color:#fff;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.1em;padding:5px 42px}
+.topic-tile.exhausted{opacity:.52;filter:grayscale(.8)}
+@media (max-width:900px){.topic-grid{grid-template-columns:repeat(2,1fr)}.topic-tile{grid-column:auto}.topic-tile:nth-child(4),.topic-tile:nth-child(5){grid-column:auto}}
+@media (max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ============================================================
+   MÀN 3 — CHỌN MỨC (trời + núi, bậc thang cao dần)
+   ============================================================ */
+.lv-scr{justify-content:flex-start;gap:clamp(8px,1.6vh,18px)}
+.lv-scr .lv-head{display:flex;align-items:center;gap:14px;justify-content:center;flex:none}
+.lv-scr .lv-title{font-size:clamp(48px,8vh,92px);letter-spacing:-.02em;text-align:center}
+.lv-scr .lv-title em{font-style:normal;color:#fff;background:#14213D;padding:0 .18em;border-radius:.16em}
+.lvwrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.lv-scr .mount{position:absolute;left:0;right:0;bottom:0;height:76%;opacity:.35;pointer-events:none}
+.stairs{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,1.6vw,28px);min-height:0}
+.stair{
+  border:4px solid var(--ink);border-radius:30px 30px 0 0;box-shadow:9px 0 0 var(--ink);
+  width:clamp(150px,17vw,300px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  gap:6px;padding:20px 24px;color:var(--ink);text-align:left;position:relative;
+  background:var(--sc,var(--lime));transform-origin:bottom;animation:grow .8s var(--ease) both;
+}
+.stair:nth-child(1){height:min(44%,380px);animation-delay:.1s}
+.stair:nth-child(2){height:min(56%,480px);animation-delay:.22s}
+.stair:nth-child(3){height:min(68%,580px);animation-delay:.34s}
+.stair:nth-child(4){height:min(80%,680px);animation-delay:.46s}
+.stair .n{font-family:var(--head);font-weight:800;font-size:clamp(56px,9vh,110px);line-height:.9}
+.stair h3{font-size:clamp(18px,2.6vh,32px);line-height:1.05}
+.stair .pts{font-family:var(--body);font-weight:700;font-size:clamp(15px,2.2vh,26px);background:var(--ink);color:#fff;border-radius:999px;padding:5px 18px;align-self:flex-start;margin-top:6px}
+.stair .sec{font-family:var(--mono);font-size:clamp(11px,1.6vh,15px);font-weight:700;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px}
+.stair .sec svg{width:1.1em;height:1.1em}
+.stair .remain{font-family:var(--mono);font-size:clamp(10px,1.5vh,14px);font-weight:700;opacity:.75}
+.stair .flag{position:absolute;right:18px;top:-52px;width:clamp(56px,8vh,84px);height:clamp(56px,8vh,84px);border-radius:50%;background:var(--yellow);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:grid;place-items:center;color:var(--ink)}
+.stair .flag svg{width:56%;height:56%}
+
+/* ============================================================
+   MÀN 4/5 — CÂU HỎI & ĐÁP ÁN (theme theo chủ đề)
+   ============================================================ */
+.qa-scr{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,22px);position:relative;z-index:2}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;flex-wrap:wrap}
+.q-head .left,.q-head .right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.brand-pill{display:inline-flex;align-items:center;gap:12px;font-family:var(--head);font-weight:800;font-size:clamp(16px,2.2vh,30px);letter-spacing:-.01em;background:var(--card,#fff);color:var(--cardink,var(--ink));border:3px solid var(--ink);border-radius:999px;padding:8px 22px 8px 10px;box-shadow:6px 6px 0 var(--shadow,#14213D);white-space:nowrap}
+.brand-pill .lg{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:.55em;background:var(--acc,var(--yellow));color:var(--accink,#14213D);border:3px solid var(--ink);font-size:1em}
+.brand-pill .lg svg{width:1.2em;height:1.2em}
+.brand-pill b{color:var(--acc,var(--blue))}
+.topic-badge{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:16px;background:var(--topic-panel);box-shadow:var(--shadow-sm);padding:8px 16px;font-family:var(--head);font-weight:800;font-size:clamp(13px,1.8vh,20px);color:var(--topic-ink,var(--ink))}
+.topic-badge svg{width:1.2em;height:1.2em}
+.level-badge{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:16px;background:var(--topic-accent);box-shadow:var(--shadow-sm);padding:8px 18px;font-family:var(--head);font-weight:800;font-size:clamp(13px,1.8vh,20px);color:var(--ink)}
+.level-badge .n{font-family:var(--mono);font-weight:700;width:34px;height:34px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;background:#fff;font-size:15px}
+.owner-chip{background:var(--tc,#FFD23F);color:var(--tink,#fff);font-weight:800;font-size:clamp(12px,1.7vh,17px)}
+.timer{
+  --pct:1;
+  width:clamp(58px,10vh,104px);height:clamp(58px,10vh,104px);border-radius:50%;
+  background:conic-gradient(var(--timer-c,#22C55E) calc(var(--pct)*360deg),#E7EAF2 0);
+  border:3px solid var(--ink);box-shadow:var(--shadow-sm);display:grid;place-items:center;flex:none;position:relative;
+}
+.timer::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card,#fff)}
+.timer b{position:relative;font-family:var(--mono);font-size:clamp(18px,3.4vh,40px);font-weight:700;color:var(--cardink,var(--ink))}
+.timer.urgent{--timer-c:var(--red);animation:shake .5s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.timer.paused{--timer-c:var(--yellow)}
+.qa-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,26px)}
+.qcard{
+  background:var(--card,#fff);color:var(--cardink,var(--ink));border:4px solid var(--ink);border-radius:30px;
+  box-shadow:var(--shadow);padding:clamp(20px,3.4vh,44px) clamp(24px,3vw,54px);
+  display:flex;align-items:center;gap:clamp(18px,2vw,40px);min-height:clamp(140px,30vh,320px);position:relative;
+}
+.qcard .qno{flex:none;width:clamp(64px,11vh,120px);height:clamp(64px,11vh,120px);border-radius:24px;display:grid;place-items:center;background:var(--acc,var(--yellow));color:var(--accink,#14213D);border:4px solid var(--ink);font-family:var(--head);font-weight:800;font-size:clamp(34px,6.5vh,66px)}
+.qcard .doc-tab{display:none;position:absolute;left:clamp(24px,3vw,54px);top:0;transform:translateY(-100%);background:var(--acc,var(--yellow));color:var(--accink,#14213D);font-family:var(--mono);font-weight:700;font-size:clamp(12px,1.8vh,21px);letter-spacing:.08em;padding:7px 22px;border:4px solid var(--ink);border-bottom:none;border-radius:16px 16px 0 0;white-space:nowrap}
+.q-text{
+  font-family:var(--head);font-weight:800;font-size:clamp(24px,5.6vh,64px);line-height:1.24;letter-spacing:-.01em;
+  margin:0;text-align:left;min-width:0;overflow:hidden;color:var(--cardink,var(--ink));
+  animation:rise .6s var(--ease) both;
+}
+.q-text.q-fit1{font-size:clamp(22px,4.6vh,52px);line-height:1.3}
+.q-text.q-fit2{font-size:clamp(20px,3.8vh,44px);line-height:1.32}
+.q-text .cursor::after{content:"▌";margin-left:6px;animation:blink 1s steps(1) infinite;color:var(--topic-accent)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vh,26px);width:100%}
+.opt{
+  display:flex;align-items:center;gap:clamp(12px,1.4vw,26px);text-align:left;background:var(--card,#fff);color:var(--cardink,var(--ink));
+  border:4px solid var(--ink);border-radius:26px;box-shadow:var(--shadow-sm);
+  padding:clamp(10px,1.8vh,22px) clamp(14px,1.6vw,32px);min-height:clamp(52px,11vh,112px);
+  font-family:var(--head);font-weight:800;font-size:clamp(15px,3.2vh,40px);line-height:1.18;min-width:0;overflow:hidden;
+  transition:transform .2s var(--ease),background-color .4s,color .2s,opacity .4s;
+}
+.opt .letter{
+  width:clamp(36px,7vh,76px);height:clamp(36px,7vh,76px);flex:none;display:grid;place-items:center;
+  border:3px solid var(--ink);border-radius:50%;background:var(--acc,var(--yellow));color:var(--accink,#14213D);font-size:clamp(16px,3.6vh,44px);font-weight:800;
+}
+.opt>span:not(.letter):not(.ck){min-width:0;overflow:hidden}
+.opt .ck{margin-left:auto;flex:none;width:clamp(22px,4.4vh,52px);height:clamp(22px,4.4vh,52px);display:none}
+.opt.good{background:var(--green);color:#052E16;border-color:#052E16;box-shadow:var(--shadow-sm);animation:pop .5s var(--ease)}
+.opt.good .letter{background:#052E16;color:var(--green);border-color:#052E16}
+.opt.good .ck{display:block}
+.opt.dim{opacity:.4}
+.opt.o-fit1{font-size:clamp(14px,2.6vh,32px)}
+.opt.o-fit2{font-size:clamp(13px,2.1vh,26px)}
+@media (max-width:760px){.opts{grid-template-columns:1fr}}
+.short-hint{font-family:var(--mono);font-weight:700;font-size:clamp(12px,2vh,20px);text-align:center;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;gap:10px}
+.short-hint svg{width:1.3em;height:1.3em}
+.expl{
+  display:flex;align-items:center;gap:clamp(14px,1.6vw,28px);padding:clamp(10px,1.8vh,22px) clamp(16px,2vw,36px);
+  background:var(--card,#fff);color:var(--cardink,var(--ink));border:4px solid var(--ink);border-radius:26px;box-shadow:var(--shadow-sm);
+  font-family:var(--body);font-weight:600;font-size:clamp(14px,2.6vh,32px);line-height:1.3;animation:pop .55s var(--ease) both;min-height:0;
+}
+.expl .plus{flex:none;font-family:var(--head);font-weight:800;font-size:clamp(20px,4.6vh,56px);color:#052E16;background:var(--green);border:4px solid #052E16;border-radius:18px;padding:2px 22px;white-space:nowrap}
+.expl b{white-space:nowrap}
+.reveal-key{
+  display:inline-flex;align-items:center;gap:14px;align-self:center;background:var(--green);color:#052E16;
+  border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px 26px;
+  font-family:var(--head);font-weight:800;font-size:clamp(18px,2.8vh,36px);animation:pop .55s var(--ease) both;
+}
+.reveal-key .k{width:52px;height:52px;flex:none;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:26px}
+.reveal-explain{background:var(--topic-panel);border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:clamp(12px,2vh,20px) clamp(16px,2vw,28px);font-size:clamp(14px,1.9vh,22px);font-weight:500;animation:rise .6s .15s var(--ease) both;color:var(--ink)}
+.reveal-wrap{max-width:1100px;margin:0 auto;width:100%;text-align:center;display:flex;flex-direction:column;gap:clamp(10px,2vh,18px);flex:1;justify-content:center;min-height:0}
+.reveal-wrap .eyebrow{justify-content:center}
+.fly-points{position:fixed;z-index:60;font-family:var(--head);font-weight:800;font-size:clamp(24px,3vw,44px);color:var(--ink);background:var(--yellow);border:3px solid var(--ink);border-radius:14px;padding:6px 18px;box-shadow:var(--shadow-sm);pointer-events:none;animation:flyto 1.2s var(--ease) both}
+@keyframes flyto{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1}100%{transform:translate(-50%,-50%) translateY(-30vh) scale(.9);opacity:0}}
+
+/* ============================================================
+   MÀN 6 — BỤC VINH DANH (tím, cột 2-1-3-4)
+   ============================================================ */
+.pod-scr{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(8px,1.6vh,16px)}
+.pod-scr h1{font-size:clamp(44px,9vh,104px);letter-spacing:-.02em;line-height:1.05}
+.pod-scr h1 em{font-style:normal;background:var(--yellow);color:#14213D;padding:0 .16em;border-radius:.16em}
+.pod-scr .pod-sub{font-family:var(--body);font-weight:600;font-size:clamp(14px,2.2vh,24px);opacity:.9;margin:0}
+.pod{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,30px);align-items:end;margin-top:6px}
+.pod .pc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-height:0}
+.pod .pc .cr{height:clamp(44px,9vh,92px);display:grid;place-items:center;color:var(--yellow)}
+.pod .pc .cr svg{width:clamp(40px,8vh,80px);height:clamp(40px,8vh,80px);filter:drop-shadow(0 5px 0 rgba(0,0,0,.35))}
+.pod .pc .who{text-align:center;margin-bottom:clamp(6px,1.2vh,14px)}
+.pod .pc .who b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(18px,4vh,48px);line-height:1.18;color:#fff}
+.pod .pc .blk{
+  width:100%;border:4px solid var(--ink);border-radius:30px 30px 0 0;box-shadow:9px 0 0 var(--ink);
+  display:flex;flex-direction:column;align-items:center;padding-top:clamp(10px,1.8vh,22px);
+  color:var(--blk-ink,#14213D);transform-origin:bottom;animation:grow 1s var(--ease) both;
+}
+.pod .pc .blk .sc{font-family:var(--head);font-weight:800;font-size:clamp(36px,9.5vh,112px);line-height:1}
+.pod .pc .blk .rk{font-family:var(--mono);font-weight:700;font-size:clamp(11px,2vh,24px);letter-spacing:.1em;margin-top:6px;padding-bottom:14px}
+.pod .pc:nth-child(1) .blk{height:min(58%,420px);animation-delay:.2s}
+.pod .pc:nth-child(2) .blk{height:min(76%,560px);animation-delay:.05s}
+.pod .pc:nth-child(3) .blk{height:min(44%,320px);animation-delay:.35s}
+.pod .pc:nth-child(4) .blk{height:min(33%,240px);animation-delay:.5s}
 
 /* ============================================================
    ĐIỆN THOẠI (/play) — chỉ 1 nút chuông khổng lồ
    ============================================================ */
 .phone-root{
   position:fixed;inset:0;display:flex;flex-direction:column;
-  background:#FFF9EF;
-  background:color-mix(in srgb, var(--tc) 16%, #FFF9EF);
-  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  background:#EDEFF6;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
   touch-action:manipulation;overscroll-behavior:none;overflow:hidden;
   transition:background-color .4s var(--ease);
 }
 body.pv-nohead>header.top{display:none}
 body.pv-nohead .deco{display:none}
-.phone-head{
-  flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:12px 16px 8px;font-family:var(--head);
-}
-.phone-head .tn{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
-.phone-head .tn .sw{width:14px;height:14px;border-radius:5px;border:2px solid var(--ink);background:var(--tc)}
-.phone-head .conn{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:5px}
+/* nền theo trạng thái */
+.phone-root.waiting{background:#E8EAF1}
+.phone-root.armed{background:var(--tc)}
+.phone-root.winner{background:#52E3A4}
+.phone-root.late{background:#CBD5E1}
+.phone-root.locked{background:#FCA5A5}
+.phone-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;font-family:var(--head);color:var(--ph-ink,var(--ink))}
+.phone-head .tn{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px}
+.phone-head .tn .sw{width:16px;height:16px;border-radius:6px;border:2px solid var(--ink);background:var(--tc)}
+.phone-head .conn{font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.72);color:#065F46;border-radius:999px;padding:4px 10px}
 .phone-head .conn .dot{width:8px;height:8px;border-radius:50%;background:#22C55E}
-.phone-head .conn.off{color:var(--red)}
+.phone-head .conn.off{color:#B91C1C}
 .phone-head .conn.off .dot{background:var(--red)}
 .buzzer-zone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px 20px calc(20px + env(safe-area-inset-bottom))}
 .buzzer{
   --bs:var(--tc);
-  width:min(78vw,78vw,320px);aspect-ratio:1;border-radius:50%;
-  border:5px solid var(--ink);background:var(--bs);color:var(--ink);
-  box-shadow:0 10px 0 var(--ink),0 16px 30px rgba(20,33,61,.28);
+  width:min(76vw,320px);aspect-ratio:1;border-radius:50%;
+  border:6px solid var(--ink);background:var(--bs);color:var(--bt,var(--ink));
+  box-shadow:0 10px 0 var(--ink);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   font-family:var(--head);font-weight:800;position:relative;
-  transition:transform .12s var(--ease),box-shadow .12s var(--ease),background-color .3s,filter .3s;
+  transition:transform .09s var(--ease),box-shadow .09s var(--ease),background-color .3s;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 .buzzer .bell-ico{width:clamp(44px,12vw,64px);height:clamp(44px,12vw,64px)}
 .buzzer .main{font-size:clamp(34px,11vw,52px);letter-spacing:.02em}
-.buzzer .sub{font-family:var(--mono);font-weight:700;font-size:clamp(11px,3.2vw,14px);letter-spacing:.1em;opacity:.75}
-.buzzer.pressed{transform:translateY(8px);box-shadow:0 2px 0 var(--ink),0 6px 14px rgba(20,33,61,.25)}
-.buzzer.armed{background:var(--bs);animation:pulse 1.15s var(--ease) infinite}
-.buzzer.waiting{background:#D9DEE9;color:var(--muted);filter:grayscale(.35)}
-.buzzer.winner{background:#22C55E;color:#fff}
-.buzzer.late{background:#C6CBD9;color:#5A6379;filter:grayscale(.5)}
-.buzzer.locked{background:#9AA1B5;color:#EDF0F7}
-.buzzer.locked::after{content:"🔒";position:absolute;top:-10px;right:-6px;font-size:26px}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.045)}100%{transform:scale(1)}}
-.buzzer-msg{font-family:var(--head);font-weight:800;font-size:clamp(16px,4.6vw,22px);text-align:center;max-width:30ch;line-height:1.3;min-height:2.6em}
-.phone-foot{flex:none;text-align:center;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);padding:0 16px calc(12px + env(safe-area-inset-bottom))}
+.buzzer .sub{font-family:var(--body);font-weight:700;font-size:clamp(11px,3.2vw,14px);letter-spacing:.1em;opacity:.75}
+.buzzer.pressed{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}
+.buzzer.armed{background:#FFD23F;color:#14213D;animation:pulse-ring 1.1s var(--ease) infinite}
+@keyframes pulse-ring{0%{box-shadow:0 10px 0 var(--ink),0 0 0 0 rgba(20,33,61,.45)}100%{box-shadow:0 10px 0 var(--ink),0 0 0 44px rgba(20,33,61,0)}}
+.buzzer.waiting{background:#CBD5E1;color:#64748B;box-shadow:0 10px 0 #94A3B8;border-color:#94A3B8;cursor:not-allowed}
+.buzzer.winner{background:#fff;color:#065F46}
+.buzzer.late{background:#E2E8F0;color:#64748B;opacity:.75;box-shadow:0 10px 0 #94A3B8;border-color:#94A3B8}
+.buzzer.locked{background:#FEE2E2;color:#991B1B;border-color:#7F1D1D;box-shadow:0 10px 0 #7F1D1D;cursor:not-allowed}
+.buzzer.locked::after{content:"";position:absolute;top:-8px;right:-4px;width:34px;height:34px;border-radius:50%;background:#7F1D1D;color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:60%}
+.buzzer-msg{font-family:var(--head);font-weight:800;font-size:clamp(16px,4.6vw,22px);text-align:center;max-width:30ch;line-height:1.3;min-height:2.6em;color:var(--ph-ink,var(--ink))}
+.phone-foot{flex:none;text-align:center;font-family:var(--body);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--ph-ink,var(--ink));opacity:.7;padding:0 16px calc(12px + env(safe-area-inset-bottom))}
 
 /* ============================================================
-   ADMIN (/host)
+   ADMIN (/host) — thẻ sticker đánh số
    ============================================================ */
-.admin-wrap{max-width:1180px;margin:0 auto;padding:10px clamp(12px,2vw,28px) 60px;display:flex;flex-direction:column;gap:18px}
-.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.admin-head h1{font-size:clamp(20px,2.4vw,30px)}
-.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start}
+.admin-wrap{max-width:1280px;margin:0 auto;padding:10px clamp(12px,2vw,28px) 60px;display:flex;flex-direction:column;gap:18px}
+.admin-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-head h1{font-size:clamp(20px,2.4vw,30px);display:flex;align-items:center;gap:10px}
+.admin-status{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;font-size:clamp(12px,1.2vw,16px);flex-wrap:wrap;margin-left:6px}
+.admin-status b{color:var(--yellow)}
+.admin-status .dot{width:12px;height:12px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px;align-items:start}
 .panel{background:var(--topic-panel);border:3px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(14px,1.8vw,24px);display:flex;flex-direction:column;gap:12px}
 .panel>h3{font-size:clamp(16px,1.6vw,21px);display:flex;align-items:center;gap:10px}
-.panel>h3 .tag{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:var(--yellow)}
+.panel>h3 .sn{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:var(--blue);color:#fff;font-size:20px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.panel>h3 .tag{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:var(--yellow);color:var(--ink);white-space:nowrap}
 .ctl-row{display:flex;flex-wrap:wrap;gap:10px}
-.stage-mini{
-  border:3px solid var(--ink);border-radius:var(--r-md);overflow:hidden;background:#EDF0F7;
-  aspect-ratio:16/9;position:relative;box-shadow:var(--shadow-sm);
-}
+.stage-mini{border:3px solid var(--ink);border-radius:var(--r-md);overflow:hidden;background:#EDF0F7;aspect-ratio:16/9;position:relative;box-shadow:var(--shadow-sm)}
 .stage-mini iframe{width:100%;height:100%;border:0;pointer-events:none}
-.stage-mini .cap{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:10px;font-weight:700;background:var(--ink);color:#fff;border-radius:8px;padding:3px 10px;letter-spacing:.08em}
+.stage-mini .cap{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:10px;font-weight:700;background:var(--ink);color:#fff;border-radius:8px;padding:3px 10px;letter-spacing:.08em;z-index:2}
 .judge-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .judge-row .btn{font-size:clamp(18px,2vw,24px);padding:18px 10px}
 .queue-panel ol{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.queue-panel li{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;background:#fff}
-.queue-panel li .n{width:26px;height:26px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700}
+.queue-panel li{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;background:#fff;color:var(--ink)}
+.queue-panel li .n{width:26px;height:26px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink)}
+.queue-panel li.none{opacity:.5}
+.queue-panel li .sw{width:16px;height:16px;border-radius:5px;border:2px solid var(--ink);background:var(--tc);flex:none}
 .score-admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.score-admin .sa-card{border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.score-admin .sa-card{border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff;color:var(--ink)}
 .sa-card .sa-head{display:flex;align-items:center;gap:8px}
 .sa-card .sa-head .sw{width:18px;height:18px;border-radius:6px;border:2px solid var(--ink);background:var(--tc)}
 .sa-card .sa-head b{font-size:15px}
 .sa-card .sa-head strong{margin-left:auto;font-size:22px;font-family:var(--head)}
 .sa-card .adj{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.sa-card .adj button{border:2px solid var(--ink);border-radius:10px;padding:8px 0;font-family:var(--mono);font-weight:700;background:#F2F4FA;box-shadow:2px 2px 0 var(--ink);font-size:13px}
+.sa-card .adj button{border:2px solid var(--ink);border-radius:10px;padding:8px 0;font-family:var(--mono);font-weight:700;background:#F2F4FA;box-shadow:2px 2px 0 var(--ink);font-size:13px;color:var(--ink)}
 .sa-card .adj button:active{transform:translate(2px,2px);box-shadow:none}
 .sa-card .adj button.minus{background:var(--pink)}
 .sa-card .adj button.plus{background:var(--lime)}
 .sa-card .setrow{display:flex;gap:6px}
-.sa-card input{border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-family:var(--mono);font-weight:700;min-width:0;flex:1;background:#fff}
+.sa-card input{border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-family:var(--mono);font-weight:700;min-width:0;flex:1;background:#fff;color:var(--ink)}
 .sa-card .setrow .btn{padding:8px 14px;font-size:13px}
-.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
 .setting-row b{font-size:14px}
 .switch{position:relative;width:52px;height:28px;flex:none;border:2px solid var(--ink);border-radius:999px;background:#C9CFDF;transition:background-color .25s}
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:left .25s var(--ease)}
 .switch.on{background:var(--green)}
 .switch.on::after{left:26px}
 .switch input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.num-in{width:84px;border:2px solid var(--ink);border-radius:10px;padding:6px 8px;font-family:var(--mono);font-weight:700}
-.key-view{border:3px dashed var(--ink);border-radius:var(--r-md);padding:12px 16px;background:var(--yellow);display:flex;flex-direction:column;gap:4px}
+.num-in{width:84px;border:2px solid var(--ink);border-radius:10px;padding:6px 8px;font-family:var(--mono);font-weight:700;background:#fff;color:var(--ink)}
+.key-view{border:3px dashed var(--ink);border-radius:var(--r-md);padding:12px 16px;background:var(--yellow);color:var(--ink);display:flex;flex-direction:column;gap:4px}
 .key-view .k-ans{font-family:var(--head);font-weight:800;font-size:clamp(16px,1.7vw,22px)}
 .key-view .k-ex{font-size:13.5px;color:var(--ink-soft)}
-.cred-table{width:100%;border-collapse:collapse;font-size:13px}
-.cred-table th,.cred-table td{border:2px solid var(--ink);padding:7px 10px;text-align:left}
-.cred-table th{background:var(--yellow);font-family:var(--mono);font-size:11px;letter-spacing:.06em}
-.cred-table code{font-family:var(--mono);font-weight:700}
 .login-box{max-width:430px;margin:8vh auto}
 .login-box form{display:flex;flex-direction:column;gap:12px}
 .login-box label{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em}
-.login-box input{border:3px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:600;background:#fff;box-shadow:var(--shadow-sm)}
-.qr-inline{width:130px;height:130px;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px}
+.login-box input{border:3px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:600;background:#fff;box-shadow:var(--shadow-sm);color:var(--ink)}
 
 /* ============================================================
-   THEME ĐỘNG THEO CHỦ ĐỀ (data-topic trên <body>)
+   THEME ĐỘNG THEO CHỦ ĐỀ (body[data-topic] — chỉ QUESTION/REVEAL)
    ============================================================ */
-body[data-topic="vietnam"]{--topic-bg:#C1121F;--topic-accent:var(--yellow);--topic-panel:#FFF6E3;--topic-ink:var(--ink)}
-body[data-topic="vietnam"] .q-text,body[data-topic="vietnam"] .eyebrow{color:#FFF6E3}
-body[data-topic="vietnam"] .deco{opacity:1}
-body[data-topic="hoahoc"]{--topic-bg:#0F766E;--topic-accent:var(--lime);--topic-panel:#F0FDFA;--topic-ink:var(--ink)}
-body[data-topic="hoahoc"] .q-text,body[data-topic="hoahoc"] .eyebrow{color:#F0FDFA}
-body[data-topic="tinhoc"]{--topic-bg:#0B1622;--topic-accent:#4ADE80;--topic-panel:#F4FBF7;--topic-ink:var(--ink)}
-body[data-topic="tinhoc"] .q-text,body[data-topic="tinhoc"] .eyebrow{color:#4ADE80}
+body[data-topic="vietnam"]{--topic-bg:#B91C1C;--topic-accent:#FFD23F;--topic-panel:#FFF4D6;--topic-ink:#3B0A0A;--card:#FFF4D6;--cardink:#3B0A0A;--acc:#FFD23F;--accink:#3B0A0A;--shadow:#3B0A0A}
+body[data-topic="vietnam"] .eyebrow{color:#FFF4D6}
+body[data-topic="vietnam"] .eyebrow::before{border-color:#FFF4D6}
+body[data-topic="vietnam"] .qcard{border-style:double;border-width:12px}
+body[data-topic="hoahoc"]{--topic-bg:#0F766E;--topic-accent:#A3E635;--topic-panel:#F0FDFA;--topic-ink:#042F2E;--card:#F0FDFA;--cardink:#042F2E;--acc:#A3E635;--accink:#042F2E;--shadow:#042F2E}
+body[data-topic="hoahoc"] .eyebrow{color:#F0FDFA}
+body[data-topic="hoahoc"] .eyebrow::before{border-color:#F0FDFA}
+body[data-topic="hoahoc"] .qno{width:clamp(72px,12.5vh,140px);height:clamp(80px,14vh,158px);border-radius:12px;padding:6px 10px;font-size:clamp(40px,7.5vh,84px);display:grid;grid-template-rows:auto 1fr;align-items:center;justify-items:center}
+body[data-topic="hoahoc"] .qno::before{content:"CẤP";font-family:var(--body);font-weight:700;font-size:clamp(11px,1.8vh,18px);align-self:start}
+body[data-topic="tinhoc"]{--topic-bg:#0B1220;--topic-accent:#22FF88;--topic-panel:#0F1B2E;--topic-ink:#D1FAE5;--card:#0F1B2E;--cardink:#D1FAE5;--acc:#22FF88;--accink:#04210F;--shadow:#0E7490}
+body[data-topic="tinhoc"] .eyebrow{color:#D1FAE5}
+body[data-topic="tinhoc"] .eyebrow::before{border-color:#22FF88}
 body[data-topic="tinhoc"] h1,body[data-topic="tinhoc"] h2,body[data-topic="tinhoc"] h3{font-family:var(--mono);letter-spacing:-.02em}
-body[data-topic="nguvan"]{--topic-bg:#F3EAD8;--topic-accent:#E34234;--topic-panel:#FFFBF2;--topic-ink:var(--ink)}
-body[data-topic="nguvan"] .q-text{font-family:var(--serif);font-style:italic;font-weight:600}
-body[data-topic="kinhphap"]{--topic-bg:#1E3A8A;--topic-accent:var(--yellow);--topic-panel:#F8FAFF;--topic-ink:var(--ink)}
-body[data-topic="kinhphap"] .q-text,body[data-topic="kinhphap"] .eyebrow{color:#F8FAFF}
-body{color:var(--topic-ink)}
-body[data-topic="vietnam"] .score-strip .strip-card,body[data-topic="tinhoc"] .score-strip .strip-card,body[data-topic="kinhphap"] .score-strip .strip-card{color:var(--ink)}
-/* Nền pattern theo chủ đề (CSS thuần + data-URI SVG nhẹ) */
+body[data-topic="tinhoc"] .qcard{padding-top:clamp(48px,9vh,96px)}
+body[data-topic="tinhoc"] .qcard::before{content:"● ● ●   cau_hoi.py";position:absolute;left:0;right:0;top:0;height:clamp(36px,6.5vh,64px);display:flex;align-items:center;padding:0 22px;font-family:var(--mono);font-weight:500;font-size:clamp(12px,2vh,22px);color:#22D3EE;border-bottom:3px solid var(--ink);background:rgba(34,255,136,.07);border-radius:26px 26px 0 0;letter-spacing:.1em}
+body[data-topic="tinhoc"] .q-text{font-family:var(--mono);font-weight:700}
+body[data-topic="tinhoc"] .q-text::before{content:"> ";color:#22FF88}
+body[data-topic="tinhoc"] .opt{font-family:var(--mono);font-weight:700;font-size:clamp(14px,2.6vh,32px)}
+body[data-topic="nguvan"]{--topic-bg:#F3E7CC;--topic-accent:#C2402B;--topic-panel:#FFFBF0;--topic-ink:#2B1A12;--card:#FFFBF0;--cardink:#2B1A12;--acc:#C2402B;--accink:#fff;--shadow:#2B1A12}
+body[data-topic="nguvan"] .eyebrow{color:#2B1A12}
+body[data-topic="nguvan"] .q-text{font-family:var(--serif);font-style:italic;font-weight:600;background:linear-gradient(transparent 86%,rgba(194,64,43,.4) 86% 93%,transparent 93%) 0 0/100% 1.18em}
+body[data-topic="kinhphap"]{--topic-bg:#14306B;--topic-accent:#FFC83D;--topic-panel:#F8FAFC;--topic-ink:#0B1B40;--card:#F8FAFC;--cardink:#0B1B40;--acc:#FFC83D;--accink:#0B1B40;--shadow:#0B1B40}
+body[data-topic="kinhphap"] .eyebrow{color:#F8FAFC}
+body[data-topic="kinhphap"] .eyebrow::before{border-color:#FFC83D}
+body[data-topic="kinhphap"] .qcard{margin-top:clamp(20px,4vh,44px)}
+body[data-topic="kinhphap"] .qcard .doc-tab{display:inline-block}
+body{color:var(--topic-ink,var(--ph-ink,var(--ink)))}
+/* Nền pattern theo chủ đề — TĨNH (không animation, đúng luật perf) */
 .deco::before{content:"";position:absolute;inset:0;background-repeat:repeat;background-size:340px 340px;opacity:.55}
 body[data-topic="vietnam"] .deco::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cg fill='none' stroke='%23FFD23F' stroke-opacity='.22'%3E%3Ccircle cx='170' cy='170' r='150'/%3E%3Ccircle cx='170' cy='170' r='118'/%3E%3Ccircle cx='170' cy='170' r='86'/%3E%3Ccircle cx='170' cy='170' r='54'/%3E%3C/g%3E%3Cg fill='%23FFD23F' fill-opacity='.28'%3E%3Ccircle cx='170' cy='170' r='10'/%3E%3C/g%3E%3C/svg%3E")}
-body[data-topic="hoahoc"] .deco::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cg fill='none' stroke='%23A3E635' stroke-opacity='.3' stroke-width='2'%3E%3Cpath d='M170 90l60 35v70l-60 35-60-35v-70z'/%3E%3Ccircle cx='170' cy='160' r='14'/%3E%3Cpath d='M60 250l40 23v46l-40 23-40-23v-46z'/%3E%3Cpath d='M280 250l40 23v46l-40 23-40-23v-46z'/%3E%3C/g%3E%3C/svg%3E");background-size:300px 300px;animation:drift 26s linear infinite}
-body[data-topic="tinhoc"] .deco::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' font-family='monospace' font-size='14'%3E%3Ctext x='8' y='24' fill='%234ADE80' fill-opacity='.14'%3E1011 0010%3C/text%3E%3Ctext x='8' y='52' fill='%234ADE80' fill-opacity='.1'%3E0110 1101%3C/text%3E%3Ctext x='8' y='80' fill='%234ADE80' fill-opacity='.14'%3E1101 0110%3C/text%3E%3Ctext x='8' y='108' fill='%234ADE80' fill-opacity='.1'%3E0010 1011%3C/text%3E%3Ctext x='8' y='136' fill='%234ADE80' fill-opacity='.12'%3E1110 0100%3C/text%3E%3Ctext x='8' y='164' fill='%234ADE80' fill-opacity='.1'%3E0100 1110%3C/text%3E%3Ctext x='8' y='192' fill='%234ADE80' fill-opacity='.13'%3E1001 0001%3C/text%3E%3Ctext x='8' y='220' fill='%234ADE80' fill-opacity='.1'%3E0110 1010%3C/text%3E%3C/svg%3E");background-size:200px 200px;animation:rain 18s linear infinite}
+body[data-topic="hoahoc"] .deco::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='none' stroke='%23A3E635' stroke-opacity='.3' stroke-width='2'%3E%3Cpath d='M170 90l60 35v70l-60 35-60-35v-70z'/%3E%3Ccircle cx='170' cy='160' r='14'/%3E%3Cpath d='M60 250l40 23v46l-40 23-40-23v-46z'/%3E%3Cpath d='M280 250l40 23v46l-40 23-40-23v-46z'/%3E%3C/g%3E%3C/svg%3E");background-size:300px 300px}
+body[data-topic="tinhoc"] .deco::before{background-image:linear-gradient(rgba(34,255,136,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(34,255,136,.06) 1px,transparent 1px);background-size:54px 54px}
 body[data-topic="nguvan"] .deco::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");background-size:300px 300px}
-body[data-topic="kinhphap"] .deco::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cg fill='none' stroke='%23FFD23F' stroke-opacity='.2' stroke-width='2'%3E%3Ccircle cx='80' cy='80' r='36'/%3E%3Cpath d='M170 40v70M170 110l-40 90h80z'/%3E%3Ccircle cx='270' cy='90' r='30'/%3E%3Cpath d='M234 250h72M240 280h60M250 310h40'/%3E%3C/g%3E%3C/svg%3E")}
-@keyframes drift{to{background-position:300px 300px}}
-@keyframes rain{to{background-position:0 200px}}
-.deco .motif{opacity:.9;transition:opacity .6s var(--ease)}
-.brush-underline{position:relative;display:inline-block}
-.brush-underline::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.02em;height:.16em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9c30-6 60-7 98-5 38 2 68 1 98-3' fill='none' stroke='%23E34234' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+body[data-topic="kinhphap"] .deco::before{background-image:repeating-linear-gradient(135deg,rgba(255,200,61,.08) 0 26px,transparent 26px 52px)}
 
 /* ============================================================
-   Animation chung
+   Animation chung (chỉ transform/opacity)
    ============================================================ */
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pop{0%{opacity:0;transform:scale(.55) rotate(-3deg)}70%{transform:scale(1.06) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.045)}100%{transform:scale(1)}}
 .reveal-word{display:inline-block;animation:rise .55s var(--ease) both}
-.words .reveal-word{margin-right:.24em}
 .strip-flash{animation:stripflash 1s var(--ease)}
-@keyframes stripflash{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes stripflash{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
 .preview-tag{position:fixed;left:12px;bottom:12px;z-index:100;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;border-radius:8px;padding:5px 12px;opacity:.9}
 
-/* Màn hình nhỏ (admin dùng điện thoại) */
-@media (max-width:640px){
-  .score-strip{flex-wrap:wrap;gap:6px}
-  .score-strip .strip-card{padding:5px 10px}
-  .score-strip .strip-card .nm{max-width:26vw}
-  header.top{padding:8px 12px}
-}
+/* Màn BOARD/LEVEL: banner đội thắng gọn + nội dung bên dưới */
+.pick-view{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,18px);width:100%;flex:1;min-height:0;justify-content:flex-start}
+.pick-view .winner-strip{width:min(100%,1400px);display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:2px 18px;padding:14px 28px;box-shadow:8px 8px 0 rgba(0,0,0,.3);animation:none}
+.pick-view .winner-strip .ws-ico{grid-row:1/3;width:56px;height:56px}
+.pick-view .winner-strip .ws-name{font-size:clamp(28px,5.4vh,64px);text-align:left;justify-self:start}
+.pick-view .winner-strip .ws-tag{justify-self:end;font-size:clamp(11px,1.8vh,15px);padding:6px 16px;white-space:nowrap}
+.pick-view .winner-strip .ws-sub{grid-column:2/4;text-align:left;font-size:clamp(13px,2.2vh,22px)}
+.pick-view .topic-board,.pick-view .topic-board.lv-scr{flex:1;min-height:0;width:100%}
+.pick-view .lobby-head h1{font-size:clamp(34px,5.6vh,64px)}
+.pick-view .lobby-head p{font-size:clamp(13px,2vh,22px)}
+.pick-view .topic-tile{min-height:clamp(110px,20vh,205px)}
+.pick-view .stair:nth-child(1){height:min(42%,330px)}
+.pick-view .stair:nth-child(2){height:min(52%,410px)}
+.pick-view .stair:nth-child(3){height:min(62%,490px)}
+.pick-view .stair:nth-child(4){height:min(72%,570px)}
+.pick-view .stair .n{font-size:clamp(44px,7.5vh,88px)}
+.pick-view .lv-scr .lv-title{font-size:clamp(36px,6.5vh,72px)}
 
-/* Team winner and all five subject cards remain on-screen at 720p. */
-.pick-view{gap:clamp(6px,1.1vh,12px)}
-.pick-view .winner-strip{width:min(100%,1100px);max-width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:2px 14px;padding:9px 18px;border-radius:18px;box-shadow:6px 6px 0 var(--ink);animation:none}
-.pick-view .winner-strip .ws-ico{grid-row:1/3;width:44px;height:44px}
-.pick-view .winner-strip .ws-name{font-size:clamp(24px,3vw,42px);text-align:left}
-.pick-view .winner-strip .ws-tag{font-size:clamp(10px,1vw,13px);letter-spacing:.07em;padding:6px 12px;white-space:nowrap}
-.pick-view .winner-strip .ws-sub{grid-column:2/4;text-align:left;font-size:clamp(11px,1.1vw,15px)}
-.pick-view .lobby-head h1{font-size:clamp(26px,3.2vw,46px)}
-.pick-view .topic-board{width:100%;gap:clamp(6px,1.1vh,12px)}
-.pick-view .topic-grid{gap:clamp(9px,1.2vw,16px)}
-.pick-view .topic-tile{min-height:clamp(110px,17vh,160px);padding:clamp(12px,1.3vw,18px)}
-.pick-view .stairs{height:min(32vh,270px)}
-.topic-tile.played:not(.exhausted){opacity:1;filter:none}
-.topic-tile.exhausted{opacity:.52;filter:grayscale(.8)}
-.owner-chip{background:var(--tc,#FFD23F);color:#fff;font-weight:800;font-size:clamp(12px,1.1vw,16px)}
-@media(max-width:700px){.pick-view .winner-strip{grid-template-columns:40px minmax(0,1fr)}.pick-view .winner-strip .ws-tag{grid-column:2;justify-self:start;white-space:normal}.pick-view .winner-strip .ws-sub{grid-column:1/-1}.pick-view .winner-strip .ws-name{font-size:clamp(20px,6vw,34px)}}
+/* Màn hình nhỏ */
+@media (max-width:640px){
+  header.top{padding:8px 12px}
+  .admin-status{margin-left:0}
+}
 </style>
 <style>/* Preview-only overrides: khung điện thoại, switcher, nhãn bản thiết kế */
 .pv-bar{position:fixed;left:0;top:0;bottom:0;z-index:200;width:210px;overflow:auto;background:#14213D;color:#fff;padding:14px 12px 24px;font-family:'JetBrains Mono',monospace;border-right:3px solid #000}
@@ -563,6 +651,15 @@ function words(text,cls){const parts=String(text).split(' ');return parts.map((w
 const TOPIC_ICON={'vietnam':'flag','hoahoc':'flask','tinhoc':'cpu','nguvan':'feather','kinhphap':'scale'};
 function topicIcon(t){return TOPIC_ICON[t?.id||t]||'sparkles'}
 function topicObj(id){return (state?.topics||[]).find(t=>t.id===id)||null}
+/* Màu chữ dễ đọc trên nền màu đội/chủ đề (luminance sRGB tuyến tính) */
+function inkFor(hex){const m=/^#([0-9a-fA-F]{6})$/.exec(String(hex||'').trim());if(!m)return '#14213D';const v=parseInt(m[1],16);const f=c=>{c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)};const L=.2126*f((v>>16)&255)+.7152*f((v>>8)&255)+.0722*f(v&255);return L>=.2?'#14213D':'#FFFFFF'}
+/* Nhãn thương hiệu cho header các màn chơi (máy chiếu) */
+const brandPill=()=>`<span class="brand-pill"><span class="lg">${ico('mountain')}</span>ĐƯỜNG LÊN ĐỈNH <b>12/2</b></span>`
+/* Stage 1920×1080 scale vừa khung .proj (chỉ /screen) */
+function fitStage(){const pr=document.querySelector('.proj');if(!pr)return;const st=pr.querySelector('.stage');if(!st)return;const r=pr.getBoundingClientRect();const s=Math.min(r.width/1920,r.height/1080);st.style.setProperty('--s',s)}
+addEventListener('resize',fitStage);
+/* Chữ tự co vừa thẻ (câu hỏi dài / lựa chọn dài) — không cắt chữ */
+function fitQText(){document.querySelectorAll('.q-text').forEach(el=>{el.classList.remove('q-fit1','q-fit2');let n=0;while(el.scrollHeight>el.clientHeight+2&&n<2){n++;el.classList.add(n===1?'q-fit1':'q-fit2')}});document.querySelectorAll('.opt').forEach(el=>{el.classList.remove('o-fit1','o-fit2');let n=0;while(el.scrollHeight>el.clientHeight+2&&n<2){n++;el.classList.add(n===1?'o-fit1':'o-fit2')}})}
 
 /* ---------- phép lệnh MC (xếp hàng để không gửi chồng) ---------- */
 let actQ=Promise.resolve();
@@ -579,37 +676,40 @@ function scheduleRender(){if(rafQ)return;rafQ=true;requestAnimationFrame(()=>{ra
 /* ============================================================
    MÁY CHIẾU /screen
    ============================================================ */
-function scoreStrip(){if(!state.teams.length)return '';return `<div class="score-strip" role="status" aria-label="Bảng điểm">${state.teams.map((t,i)=>`<div class="strip-card ${i===0&&t.score>0?'lead':''}" style="--tc:${t.color}" data-strip="${t.id}"><span class="rank">${t.rank}</span><span class="nm">${esc(t.name)}</span>${i===0&&t.score>0?`<span class="medal">${ico('crown')}</span>`:''}<strong class="pt">${t.score}</strong></div>`).join('')}<button class="expand" data-expand="1" aria-label="Xem bảng điểm đầy đủ">${ico('expand')}</button></div>`}
+function scoreStrip(){if(!state.teams.length)return '';const winId=['QUESTION','REVEAL','BOARD','LEVEL'].includes(state.phase)?state.winner:null;return `<div class="score-strip" role="status" aria-label="Bảng điểm">${state.teams.map((t,i)=>`<div class="strip-card ${i===0&&t.score>0?'lead':''} ${winId===t.id?'win':winId!=null?'dim':''}" style="--tc:${t.color};--tink:${inkFor(t.color)}" data-strip="${t.id}"><span class="tag">${t.id}</span><span class="nm">${esc(t.name)}</span>${i===0&&t.score>0?`<span class="crown">${ico('crown')}</span>`:''}<strong class="pt">${t.score}</strong></div>`).join('')}<button class="expand" data-expand="1" aria-label="Xem bảng điểm đầy đủ">${ico('expand')}</button></div>`}
 function bigboard(){return `<div class="bigboard" data-close-bb="1"><div class="panel"><h3 style="margin-bottom:10px">${ico('trophy')} Bảng xếp hạng</h3><div class="rank-list">${state.teams.map(t=>rankRow(t)).join('')}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Chạm vào bất kỳ đâu để đóng.</p></div></div>`}
 function rankRow(t){const max=Math.max(1,...state.teams.map(x=>x.score));return `<div class="rank-row" style="--tc:${t.color}"><span class="pos">#${t.rank}</span><span class="nm">${esc(t.name)}</span><div class="bar-wrap"><div class="bar" style="width:${Math.round(t.score/max*100)}%"></div></div><span class="pt">${t.score}</span></div>`}
 function qHead(){const q=state.question,lv=(state.levels||[]).find(l=>l.level===q?.level),tp=topicObj(q?.topic);const rem=pctRemaining();const w=state.teams.find(t=>t.id===state.winner)||{};
- return `<div class="q-head"><div class="left"><span class="topic-badge">${ico(topicIcon(tp))} ${esc(tp?.name||'')}</span><span class="level-badge"><span class="n">${q?.level||''}</span> ${esc(lv?.name||'')} · <b>${lv?.points??''}đ</b></span></div><div class="right">${timerHtml(rem)}<span class="chip owner-chip" style="--tc:${w.color||'#FFD23F'}">${ico('bell')} ${esc(w.name||'Đội')} ${state.phase==='QUESTION'?'ĐANG TRẢ LỜI':'ĐÃ TRẢ LỜI'}</span></div></div>`}
+ return `<div class="q-head"><div class="left">${brandPill()}<span class="topic-badge">${ico(topicIcon(tp))} ${esc(tp?.name||'')}</span><span class="level-badge"><span class="n">${q?.level||''}</span> ${esc(lv?.name||'')} · <b>${lv?.points??''}đ</b></span></div><div class="right">${timerHtml(rem)}<span class="chip owner-chip" style="--tc:${w.color||'#FFD23F'};--tink:${inkFor(w.color||'#FFD23F')}">${ico('bell')} ${esc(w.name||'Đội')} ${state.phase==='QUESTION'?'ĐANG TRẢ LỜI':'ĐÃ TRẢ LỜI'}</span></div></div>`}
 function timerHtml(rem){if(rem==null)return '';const total=((state.levels||[]).find(l=>l.level===state.level)?.timer||15)*1000;const pct=Math.max(0,Math.min(1,rem/total));return `<div class="timer ${rem<=5000&&!state.paused?'urgent':''} ${state.paused?'paused':''}" style="--pct:${pct}" data-timer-rem="${rem}"><b data-timer-num>${Math.ceil(rem/1000)}</b></div>`}
 function pctRemaining(){if(!state.deadline&&!state.frozen_ms)return null;if(state.paused||state.frozen_ms)return state.frozen_ms??state.remaining_ms??0;return Math.max(0,state.deadline-(Date.now()+offset))}
-function optionsGrid(q,mark){if(!q.options)return `<p class="short-hint">✏️ ĐỘI TRẢ LỜI MIỆNG — MC CHẤM ĐÚNG / SAI</p>`;const showKey=state.phase==='REVEAL';return `<div class="opts">${Object.entries(q.options).map(([k,v])=>{let cls='';if(showKey){if(q.answer===k)cls='good';else cls='dim'}return `<div class="opt ${cls}"><span class="letter">${k}</span><span>${esc(v)}</span></div>`}).join('')}</div>`}
-function questionView(){const q=state.question;return `<div>${qHead()}<p class="q-text ${state.topics?.find(t=>t.id===q.topic)?.id==='tinhoc'?'':''}">${esc(q.question)}${topicObj(q.topic)?.id==='tinhoc'?'<span class="cursor"></span>':''}</p>${optionsGrid(q)}</div>`}
-function winnerBanner(sub){const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="flood" style="--win-color:${w.color}"></div><div class="winner-strip" role="status" aria-live="polite" style="--tc:${w.color||'#FFD23F'}"><span class="ws-ico">${ico('trophy')}</span><span class="ws-name">${esc(w.name||'…')}</span><span class="ws-tag">${ico('bell')} VỪA GIÀNH QUYỀN TRẢ LỜI</span>${sub?`<span class="ws-sub">${sub}</span>`:''}</div>`}
-function waitView(){return `<div class="lobby-head" style="margin:0"><p class="eyebrow" style="justify-content:center">LƯỢT ${(state.round||0)+1}</p><h1>${words('Sẵn sàng…')}</h1><p class="muted" style="font-weight:600">MC sắp mở chuông — đội bấm nhanh nhất sẽ giành quyền chọn chủ đề!</p></div>`}
-function buzzOpenView(){return `<div class="lobby-head" style="margin:0"><p class="eyebrow" style="justify-content:center">LƯỢT ${(state.round||0)+1}</p><h1>${words('CHUÔNG ĐÃ MỞ!')}</h1><p class="muted" style="font-weight:600">Đội bấm nhanh nhất trên điện thoại sẽ giành quyền chọn chủ đề — bấm ngay!</p></div>`}
-function revealView(){const q=state.question;const v=state.verdict;const head=v==='correct'?`${words('CHÍNH XÁC!')} +${state.awarded??''}đ`:v==='wrong'?`${words('CHƯA ĐÚNG')}`:`${words('HẾT GIỜ')}`;
- const ansText=q.options?q.options[q.answer]:q.answer;const tp=topicObj(q.topic);
- return `<div class="reveal-wrap"><p class="eyebrow" style="justify-content:center">${head}</p><div class="reveal-key"><span class="k">${q.options?q.answer:'✎'}</span><span>${esc(ansText)}</span></div>${q.options?optionsGrid(q):''}<div class="reveal-explain">${ico('sparkles')} ${esc(q.explanation||'')}</div></div>`}
-function stairsView(){const tp=topicObj(state.topic);const rem=state.remaining?.[state.topic]||{};return `<div class="topic-board" style="gap:clamp(8px,2vh,18px)"><div style="display:flex;align-items:center;gap:12px"><span class="topic-badge">${ico(topicIcon(tp))} ${esc(tp?.name||'')}</span><span class="chip">CHỌN MỨC ĐỘ</span></div><div class="stairs">${(state.levels||[]).map(l=>{const n=rem[l.level]??0;return `<div class="stair"><span class="lv">MỨC ${l.level}</span><h3>${esc(l.name)}</h3><span class="pts">+${l.points}</span><span class="sec">${ico('timer')} ${l.timer}s</span><span class="remain">${n?`${n} câu còn lại`:'Hết câu'}</span></div>`}).join('')}<div class="peak-flag">${ico('mountain')}<span class="peak-label">ĐỈNH 12/2</span></div></div></div>`}
-function topicBoard(){return `<div class="topic-board"><div class="lobby-head" style="margin:0"><h1>Chọn chủ đề</h1><p>Đội vừa giành quyền được chọn chủ đề. <b>Chủ đề đã chơi vẫn chọn lại được</b> khi còn câu hỏi!</p></div><div class="topic-grid">${(state.topics||[]).map(t=>`<div class="topic-tile ${t.played?'played':''} ${t.remaining_total?'':'exhausted'}" style="--tt:${t.color};--tt-ink:${t.ink||'#fff'}"><span class="t-ico">${ico(topicIcon(t))}</span><h3>${esc(t.name)}</h3><small>${t.remaining_total} câu còn lại</small><span class="remain">${!t.remaining_total?'HẾT CÂU':t.played?'CHỌN LẠI ĐƯỢC':'CHƯA CHƠI'}</span></div>`).join('')}</div></div>`}
-function lobby(){return `<div><div class="lobby-head"><h1>${words('ĐƯỜNG LÊN ĐỈNH 12/2')}</h1><p>${words('Lớp 12/2 – Bứt tốc về đích')}</p><p class="muted" style="font-weight:600">Quét mã QR của đội mình để cầm chuông. Mỗi đội một mã — điện thoại nào quét mã đội nào sẽ cầm chuông cho đội đó.</p></div><div class="team-grid">${(state.teams||[]).map(t=>{const inv=joinLinks.find(i=>i.id===t.id);return `<article class="team-card" style="--tc:${t.color}"><h3>${esc(t.name)}</h3><div class="qr">${inv?`<img src="/api/qr/${t.id}.svg" alt="QR vào đội ${esc(t.name)}">`:`<span class="muted" style="font-size:11px;padding:8px">Đang nạp mã QR…</span>`}</div><span class="joined ${t.connected?'':'off'}">${t.connected?'✓ ĐÃ CÓ NGƯỜI CẦM CHUÔNG':'CHƯA CÓ AI'}</span><span class="hint">Vào muộn? Quét lại là vào được ngay.</span></article>`}).join('')}</div></div>`}
-function podiumView(){const [a,b,c]=state.teams;const step=(t,cls,medal,crownIco)=>t?`<div class="step ${cls}" style="--tc:${t.color}">${crownIco?`<span class="crown">${crownIco}</span>`:''}<span class="medal">${medal}</span><span class="nm">${esc(t.name)}</span><span class="pt">${t.score}đ</span></div>`:'';return `<div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="lobby-head" style="margin:0"><h1>${words('BỤC VINH DANH 12/2')}</h1></div><div class="podium">${step(state.teams[1],'p2','🥈')}${step(state.teams[0],'p1','🥇',ico('crown'))}${step(state.teams[2],'p3','🥉')}</div><div class="rank-list" style="max-width:700px">${state.teams.slice(3).map(t=>rankRow(t)).join('')}</div><p class="muted mono" style="font-size:13px">Cảm ơn các đội — chúc lớp 12/2 bứt tốc về đích!</p></div>`}
+function optionsGrid(q,mark){if(!q.options)return `<p class="short-hint">${ico('users')} ĐỘI TRẢ LỜI MIỆNG — MC CHẤM ĐÚNG / SAI</p>`;const showKey=state.phase==='REVEAL';return `<div class="opts">${Object.entries(q.options).map(([k,v])=>{let cls='';if(showKey){if(q.answer===k)cls='good';else cls='dim'}return `<div class="opt ${cls}"><span class="letter">${k}</span><span>${esc(v)}</span>${cls==='good'?`<span class="ck">${ico('check')}</span>`:''}</div>`}).join('')}</div>`}
+function qCardHtml(q,tp){return `<div class="qcard rise"><span class="qno">${state.round||''}</span>${tp?.id==='kinhphap'?`<span class="doc-tab">CÂU ${state.round||''} · ${esc((tp?.name||'').toUpperCase())}</span>`:''}<p class="q-text">${esc(q.question)}${tp?.id==='tinhoc'?'<span class="cursor"></span>':''}</p></div>`}
+function questionView(){const q=state.question;const tp=topicObj(q.topic);return `<div class="qa-scr">${qHead()}<div class="qa-main">${qCardHtml(q,tp)}${optionsGrid(q)}</div></div>`}
+function winnerBanner(sub){const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="flood" style="--win-color:${w.color}"></div><div class="winner-strip" role="status" aria-live="polite" style="--tc:${w.color||'#FFD23F'};--tink:${inkFor(w.color)}"><span class="ws-ico">${ico('trophy')}</span><span class="ws-name">${esc(w.name||'…')}</span><span class="ws-tag">${ico('bell')} GIÀNH QUYỀN TRẢ LỜI!</span>${sub?`<span class="ws-sub">${sub}</span>`:''}</div>`}
+function waitView(){return `<div class="center-scr"><p class="eyebrow" style="justify-content:center">LƯỢT ${(state.round||0)+1}</p><h1 class="disp">${words('Sẵn sàng…')}</h1><p class="big-sub">MC sắp mở chuông — đội bấm nhanh nhất sẽ giành quyền chọn chủ đề!</p><span class="big-bell">${ico('bell')}</span></div>`}
+function buzzOpenView(){return `<div class="center-scr"><p class="eyebrow" style="justify-content:center">LƯỢT ${(state.round||0)+1}</p><h1 class="disp">${words('CHUÔNG ĐÃ MỞ!')}</h1><span class="go">BẤM NGAY TRÊN ĐIỆN THOẠI!</span><span class="big-bell buzzing">${ico('bell')}</span><p class="big-sub">Đội bấm nhanh nhất giành quyền chọn chủ đề</p></div>`}
+function revealView(){const q=state.question;const v=state.verdict;const tp=topicObj(q.topic);const w=state.teams.find(t=>t.id===state.winner)||{};
+ const head=v==='correct'?`${words('CHÍNH XÁC!')} +${state.awarded??''}đ`:v==='wrong'?`${words('CHƯA ĐÚNG')}`:`${words('HẾT GIỜ')}`;
+ const ansText=q.options?q.options[q.answer]:q.answer;
+ const badge=v==='correct'?`+${state.awarded??lvPoints(q.level)}`:(q.options?esc(String(q.answer)):'');
+ return `<div class="qa-scr">${qHead()}<div class="qa-main"><p class="eyebrow" style="justify-content:center">${head}</p>${qCardHtml(q,tp)}${q.options?optionsGrid(q):`<div class="reveal-key"><span class="k">✎</span><span>${esc(ansText)}</span></div>`}${q.explanation?`<div class="expl">${badge?`<span class="plus">${badge}</span>`:''}<span>${esc(q.explanation)}${w.name?` <b>→ ${esc(w.name)}</b>`:''}</span></div>`:''}</div></div>`}
+function stairsView(){const tp=topicObj(state.topic);const rem=state.remaining?.[state.topic]||{};const SC=['#FFD23F','#FF8A3D','#FF5D8F','#C4B5FD'];return `<div class="topic-board lv-scr"><div class="lv-head"><span class="topic-badge" style="background:${tp?.color||'#FFD23F'};color:${tp?.ink||'#14213D'}">${ico(topicIcon(tp))} ${esc(tp?.name||'')}</span><span class="chip">CHỌN MỨC ĐỘ</span></div><h1 class="disp lv-title">Leo lên <em>đỉnh 12/2</em></h1><div class="lvwrap"><svg class="mount" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400 L180 120 L300 250 L520 40 L720 230 L860 130 L1000 400Z" fill="#0E7490"/></svg><div class="stairs">${(state.levels||[]).map((l,j)=>{const n=rem[l.level]??0;return `<div class="stair" style="--sc:${SC[j]||'#A3E635'}"><span class="n">${l.level}</span><h3>${esc(l.name)}</h3><span class="pts">+${l.points} điểm</span><span class="sec">${ico('timer')} ${l.timer}s</span><span class="remain">${n?`${n} câu còn lại`:'Hết câu'}</span>${j===3?`<span class="flag">${ico('flag')}</span>`:''}</div>`}).join('')}</div></div></div>`}
+function topicBoard(){return `<div class="topic-board"><div class="lobby-head"><h1 class="disp">Chọn <em>chủ đề</em> nào?</h1><p>Đội vừa giành quyền được chọn chủ đề. <b>Chủ đề đã chơi vẫn chọn lại được</b> khi còn câu hỏi!</p></div><div class="topic-grid">${(state.topics||[]).map(t=>`<div class="topic-tile ${t.played?'played':''} ${t.remaining_total?'':'exhausted'}" style="--tt:${t.color};--tt-ink:${t.ink||'#fff'}"><span class="big-ic">${ico(topicIcon(t))}</span><span class="t-ico">${ico(topicIcon(t))}</span><h3>${esc(t.name)}</h3><small>${t.remaining_total} câu còn lại</small><span class="remain">${!t.remaining_total?'HẾT CÂU':t.played?'CHỌN LẠI ĐƯỢC':'CHƯA CHƠI'}</span></div>`).join('')}</div></div>`}
+function lobby(){const host=location.host;return `<div class="lobby"><div class="ttl"><div class="ttl-main"><h1 class="disp">ĐƯỜNG LÊN ĐỈNH <em class="chip122">12/2</em></h1><p class="tag2">Lớp 12/2 – Bứt tốc về đích</p></div><div class="tip">${ico('wifi')}<span>Quét mã QR của đội mình bằng điện thoại</span></div></div><div class="team-grid">${(state.teams||[]).map(t=>{const inv=joinLinks.find(i=>i.id===t.id);return `<article class="team-card" style="--tc:${t.color};--tink:${inkFor(t.color)}"><div class="t-head"><span>${esc(t.name)}</span></div><div class="qr">${inv?`<img src="/api/qr/${t.id}.svg" alt="QR vào đội ${esc(t.name)}">`:`<span class="muted" style="font-size:11px;padding:8px">Đang nạp mã QR…</span>`}</div><span class="url">${esc(host)}/play</span><span class="joined ${t.connected?'':'off'}"><i class="dot"></i>${t.connected?'Đã có người cầm chuông':'Đang chờ…'}</span></article>`}).join('')}</div></div>`}
+function podiumView(){const ord=[1,0,2,3];return `<div class="pod-scr"><h1 class="disp">Bảng <em>xếp hạng</em></h1><p class="pod-sub">Bục vinh danh chung cuộc — chúc lớp 12/2 bứt tốc về đích!</p><div class="pod">${ord.map(idx=>{const t=state.teams[idx];if(!t)return '';const r=idx;return `<div class="pc"><span class="cr">${r===0?ico('crown'):''}</span><div class="who"><b>${esc(t.name)}</b></div><div class="blk" style="background:${t.color};--blk-ink:${inkFor(t.color)}"><span class="sc">${t.score}</span><span class="rk">HẠNG ${r+1}</span></div></div>`}).join('')}</div></div>`}
 function screenView(){let body='';switch(state.phase){
  case 'LOBBY':body=lobby();break;
  case 'WAIT':body=waitView();break;
  case 'BUZZ':body=buzzOpenView();break;
- case 'BOARD':body=`<div class="pick-view">${winnerBanner('MC đang bấm giúp đội này chọn chủ đề…')}${topicBoard()}</div>`;break;
+ case 'BOARD':case 'PICKED':body=`<div class="pick-view">${winnerBanner('MC đang bấm giúp đội này chọn chủ đề…')}${topicBoard()}</div>`;break;
  case 'LEVEL':body=`<div class="pick-view">${winnerBanner('MC đang bấm giúp đội này chọn mức độ…')}${stairsView()}</div>`;break;
  case 'QUESTION':body=questionView();break;
  case 'REVEAL':body=revealView();break;
  case 'PODIUM':body=podiumView();break;
- default:body=`<p>Đang chuẩn bị…</p>`}
+ default:body=`<div class="center-scr"><h1 class="disp">Đang chuẩn bị…</h1></div>`}
  const big=window.__bb?'<div class="bigboard" data-close-bb="1"><div class="panel"><h3 style="margin-bottom:10px">'+ico('trophy')+' Bảng xếp hạng</h3><div class="rank-list">'+state.teams.map(t=>rankRow(t)).join('')+'</div><p class="muted" style="font-size:13px;margin:8px 0 0">Chạm để đóng.</p></div></div>':'';
- return `<div class="proj"><main>${body}</main>${scoreStrip()}</div>${big}`}
+ return `<div class="proj"><div class="stage"><div class="scr">${body}</div>${scoreStrip()}</div></div>${big}`}
 
 /* ============================================================
    ĐIỆN THOẠI /play — CHỈ 1 NÚT CHUÔNG
@@ -618,11 +718,12 @@ function phoneState(){const mine=state.winner===who.team;
  if(state.phase==='BUZZ')return{cls:'armed',main:'BẤM!',sub:'NHANH TAY LÊN',msg:'Chuông đã mở — đội bấm nhanh nhất được chọn chủ đề!'};
  if(mine&&(state.phase==='BOARD'||state.phase==='LEVEL'))return{cls:'winner',main:'ĐỘI MÌNH CHỌN!',sub:'MC ĐANG BẦU GIÚP',msg:'Giành quyền rồi! MC sẽ chọn chủ đề và mức giúp đội mình.'};
  if(mine&&state.phase==='QUESTION')return{cls:'winner',main:'TRẢ LỜI NGAY!',sub:'ĐỒNG HỒ ĐANG CHẠY',msg:'Câu hỏi đã chiếu — trả lời to, rõ nhé!'};
- if(state.phase==='QUESTION'||state.phase==='REVEAL')return{cls:'waiting',main:'ĐỘI KHÁC TRẢ LỜI',sub:'CHỜ LƯỢT SAU',msg:'Đội khác đang trả lời. Lượt sau nhanh tay hơn nhé!'};
+ if(state.phase==='BOARD'||state.phase==='LEVEL')return{cls:'late',main:'ĐỘI KHÁCH CHỌN',sub:'CHỜ LƯỢT SAU',msg:'Đội khác vừa giành quyền — lượt sau nhanh tay hơn nhé!'};
+ if(state.phase==='QUESTION'||state.phase==='REVEAL')return{cls:'late',main:'ĐỘI KHÁC TRẢ LỜI',sub:'CHỜ LƯỢT SAU',msg:'Đội khác đang trả lời. Lượt sau nhanh tay hơn nhé!'};
  return{cls:'waiting',main:'CHỜ MC',sub:'CHƯA MỞ CHUÔNG',msg:'Chờ MC mở chuông rồi bấm giành quyền nhé…'}
 }
 function phoneView(){if(who.role!=='team')return loginBox(false);const me=state.teams.find(t=>t.id===who.team)||{name:'Đội?',color:'#FFD23F',score:0};const st=phoneState();
- return `<div class="phone-root" style="--tc:${me.color}">
+ return `<div class="phone-root ${st.cls}" style="--tc:${me.color};--tink:${inkFor(me.color)}">
   <div class="phone-head"><span class="tn"><span class="sw"></span>${esc(me.name)}</span><span class="conn ${connected?'':'off'}"><span class="dot"></span>${connected?'ĐÃ KẾT NỐI':'ĐANG KẾT NỐI…'}</span></div>
   <div class="buzzer-zone"><button class="buzzer ${st.cls} ${pending?'pressed':''}" ${st.cls==='armed'&&connected&&!pending?'data-buzz="1"':''} aria-label="Nút bấm chuông của ${esc(me.name)}">
    <svg class="bell-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS.bell}</svg>
@@ -636,40 +737,38 @@ function loginBox(host){return `<div class="login-box card"><p class="eyebrow">$
    ============================================================ */
 function revealCtl(){const q=state.question;if(state.phase!=='REVEAL'||!q)return '';const v=state.verdict;
  const key=`<div class="key-view"><span class="k-ans">${ico('eye')} ĐÁP ÁN: ${q.options?`${q.answer} — ${esc(q.options[q.answer])}`:esc(q.answer)}</span><span class="k-ex">${esc(q.explanation||'')}</span></div>`;
- return `<div class="panel"><h3>${ico('check')} Đã chốt ${v==='correct'?`· +${state.awarded??''}đ`:''}</h3>${key}<div class="ctl-row"><button class="btn big" data-host="next">${ico('play')} CHỐT — SANG LƯỢT MỚI</button><button class="btn purple" data-host="finish">${ico('trophy')} Kết thúc — bục vinh danh</button></div><p class="muted" style="font-size:12.5px;margin:0">Sang lượt mới xong, bấm MỞ CHUÔNG để các đội giành quyền tiếp.</p></div>`}
+ return `<div class="panel"><h3><span class="sn">3</span>Đã chốt ${v==='correct'?`· +${state.awarded??''}đ`:''}</h3>${key}<div class="ctl-row"><button class="btn big good" data-host="next">${ico('play')} CHỐT — SANG LƯỢT MỚI</button><button class="btn purple" data-host="finish">${ico('trophy')} Kết thúc — bục vinh danh</button></div><p class="muted" style="font-size:12.5px;margin:0">Sang lượt mới xong, bấm MỞ CHUÔNG để các đội giành quyền tiếp.</p></div>`}
 function lvPoints(level){return (state.levels||[]).find(l=>l.level===level)?.points??0}
 function questionCtl(){const q=state.question;if(state.phase!=='QUESTION'||!q)return '';
  const key=`<div class="key-view"><span class="k-ans">${ico('eye')} ĐÁP ÁN (chỉ MC thấy): ${q.options?`${q.answer} — ${esc(q.options[q.answer])}`:esc(q.answer)}</span><span class="k-ex">${esc(q.explanation||'')}</span></div>`;
  const w=state.teams.find(t=>t.id===state.winner)||{};
- return `<div class="panel"><h3>${ico('bell')} Câu đang chiếu <span class="tag">CÂU ${state.round} · ${esc(w.name||'')} TRẢ LỜI</span></h3><p style="font-weight:700;font-size:16px;margin:0">${esc(q.question)}</p>${key}<div class="judge-row"><button class="btn good" data-judge="correct">${ico('check')} ĐÚNG +${lvPoints(q.level)}đ</button><button class="btn danger" data-judge="wrong">${ico('x')} SAI ${state.settings?.deduct_on_wrong?`−${state.settings.deduct_points}đ`:''}</button></div><div class="ctl-row"><button class="btn ghost" data-host="${state.paused?'resume':'pause'}">${state.paused?ico('play')+' Tiếp tục giờ':ico('pause')+' Tạm dừng giờ'}</button><button class="btn ghost" data-host="reset_timer">${ico('timer')} Đặt lại đồng hồ</button><button class="btn ghost" data-host="skip">${ico('rotate')} Bỏ câu này</button><button class="btn ghost" data-host="reveal">${ico('eye')} Hiện đáp án</button>${state.wrong_shown&&state.settings?.rearm_after_wrong!==false?`<button class="btn ghost" data-host="rearm">${ico('bell')} Mở lại chuông (lượt bấm mới)</button>`:''}</div><p class="muted" style="font-size:12.5px;margin:0">Nghe ${esc(w.name||'đội')} trả lời miệng rồi bấm Đúng/Sai. Sai: mở lại chuông (đội khác giành quyền, chọn chủ đề mới) hoặc hiện đáp án.</p></div>`}
-function levelCtl(){if(state.phase!=='LEVEL')return '';const rem=state.remaining?.[state.topic]||{};const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="panel"><h3>${ico('mountain')} Chọn mức độ <span class="tag">${esc(topicObj(state.topic)?.name||'')} · ${esc(w.name||'')} CHỌN</span></h3><div class="ctl-row">${(state.levels||[]).map(l=>`<button class="btn ghost" data-level="${l.level}" ${(rem[l.level]??0)?'':'disabled'}>${esc(l.name)} · +${l.points}đ · ${l.timer}s ${(rem[l.level]??0)?`(${rem[l.level]})`:'(hết)'}</button>`).join('')}</div><p class="muted" style="font-size:12.5px;margin:0">Chọn mức xong câu hỏi chiếu ngay và đồng hồ chạy — đội phải trả lời trong thời gian đó.</p></div>`}
-function boardCtl(){if(state.phase!=='BOARD')return '';const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="panel"><h3>${ico('sliders')} Chọn chủ đề <span class="tag">${esc(w.name||'')} CHỌN</span></h3><div class="ctl-row">${(state.topics||[]).map(t=>`<button class="btn ghost" data-topic="${t.id}" ${t.remaining_total?'':'disabled'}>${ico(topicIcon(t))} ${esc(t.name)} · còn ${t.remaining_total}${t.played?' · chọn lại được':''}</button>`).join('')}</div><p class="muted" style="font-size:12.5px;margin:0">Bạn bấm giúp đội này. Chủ đề ĐÃ CHƠI vẫn chọn lại được bình thường — chỉ hết chọn khi hết câu (còn 0).</p></div>`}
-function buzzerCtl(){const queue=state.buzz_queue||[];const w=state.teams.find(t=>t.id===state.winner);
- const status=state.phase==='BUZZ'?'Chuông đang mở — các đội đang giành nhau bấm trên điện thoại.':state.phase==='WAIT'?'Chờ MC bấm MỞ CHUÔNG để bắt đầu lượt.':w?`${esc(w.name)} đang giữ quyền lượt này.`:'Chưa có lượt nào.';
- const qHtml=queue.length?`<ol>${queue.map((id,i)=>{const t=state.teams.find(x=>x.id===id);return `<li style="--tc:${t?.color}"><span class="n">${i+1}</span> ${esc(t?.name||'')} ${i===0?'<span class="chip" style="margin-left:auto">GIÀNH QUYỀN</span>':''}</li>`}).join('')}</ol>`:`<p class="muted" style="margin:0">${status}</p>`;
- return `<div class="panel queue-panel"><h3>${ico('bell')} Chuông & lượt chơi <span class="tag">${state.phase}</span></h3>${qHtml}<div class="ctl-row"><button class="btn ghost" data-host="disarm" ${state.phase==='BUZZ'?'':'disabled'}>${ico('lock')} Đóng chuông (chưa ai bấm)</button></div></div>`}
-function scoreCtl(){return `<div class="panel"><h3>${ico('sliders')} Điểm số <span class="tag">SỬA TAY</span></h3><div class="score-admin">${state.teams.map(t=>`<div class="sa-card" style="--tc:${t.color}"><div class="sa-head"><span class="sw"></span><b>${esc(t.name)}</b><strong>${t.score}</strong></div><div class="adj"><button class="minus" data-adj="${t.id}" data-d="-10">−10</button><button class="minus" data-adj="${t.id}" data-d="-5">−5</button><button class="plus" data-adj="${t.id}" data-d="5">+5</button><button class="plus" data-adj="${t.id}" data-d="10">+10</button></div><div class="setrow"><input data-fk="score-${t.id}" inputmode="numeric" placeholder="Tổng mới" value="${scoreDraft[t.id]??''}" aria-label="Tổng điểm ${esc(t.name)}"><button class="btn ghost" data-set="${t.id}">Lưu</button></div></div>`).join('')}</div><div class="ctl-row"><button class="btn ghost" data-host="undo" ${state.last_score?'':'disabled'}>${ico('undo')} Hoàn tác: ${state.last_score?esc(state.last_score.label||'thao tác gần nhất'):''}</button></div></div>`}
+ return `<div class="panel"><h3><span class="sn">4</span>Câu đang chiếu <span class="tag">CÂU ${state.round} · ${esc(w.name||'')} TRẢ LỜI</span></h3><p style="font-weight:700;font-size:16px;margin:0">${esc(q.question)}</p>${key}<div class="judge-row"><button class="btn good" data-judge="correct">${ico('check')} ĐÚNG +${lvPoints(q.level)}đ</button><button class="btn no" data-judge="wrong">${ico('x')} SAI ${state.settings?.deduct_on_wrong?`−${state.settings.deduct_points}đ`:''}</button></div><div class="ctl-row"><button class="btn ghost" data-host="${state.paused?'resume':'pause'}">${state.paused?ico('play')+' Tiếp tục giờ':ico('pause')+' Tạm dừng giờ'}</button><button class="btn ghost" data-host="reset_timer">${ico('timer')} Đặt lại đồng hồ</button><button class="btn ghost" data-host="skip">${ico('rotate')} Bỏ câu này</button><button class="btn ghost" data-host="reveal">${ico('eye')} Hiện đáp án</button>${state.wrong_shown&&state.settings?.rearm_after_wrong!==false?`<button class="btn ghost" data-host="rearm">${ico('bell')} Mở lại chuông (lượt bấm mới)</button>`:''}</div><p class="muted" style="font-size:12.5px;margin:0">Nghe ${esc(w.name||'đội')} trả lời miệng rồi bấm Đúng/Sai. Sai: mở lại chuông (đội khác giành quyền, chọn chủ đề mới) hoặc hiện đáp án.</p></div>`}
+function levelCtl(){if(state.phase!=='LEVEL')return '';const rem=state.remaining?.[state.topic]||{};const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="panel"><h3><span class="sn">3</span>Chọn mức độ <span class="tag">${esc(topicObj(state.topic)?.name||'')} · ${esc(w.name||'')} CHỌN</span></h3><div class="ctl-row">${(state.levels||[]).map(l=>`<button class="btn ghost" data-level="${l.level}" ${(rem[l.level]??0)?'':'disabled'}>${esc(l.name)} · +${l.points}đ · ${l.timer}s ${(rem[l.level]??0)?`(${rem[l.level]})`:'(hết)'}</button>`).join('')}</div><p class="muted" style="font-size:12.5px;margin:0">Chọn mức xong câu hỏi chiếu ngay và đồng hồ chạy — đội phải trả lời trong thời gian đó.</p></div>`}
+function boardCtl(){if(state.phase!=='BOARD')return '';const w=state.teams.find(t=>t.id===state.winner)||{};return `<div class="panel"><h3><span class="sn">2</span>Chọn chủ đề <span class="tag">${esc(w.name||'')} CHỌN</span></h3><div class="ctl-row">${(state.topics||[]).map(t=>`<button class="btn ghost" data-topic="${t.id}" ${t.remaining_total?'':'disabled'}>${ico(topicIcon(t))} ${esc(t.name)} · còn ${t.remaining_total}${t.played?' · chọn lại được':''}</button>`).join('')}</div><p class="muted" style="font-size:12.5px;margin:0">Bạn bấm giúp đội này. Chủ đề ĐÃ CHƠI vẫn chọn lại được bình thường — chỉ hết chọn khi hết câu (còn 0).</p></div>`}
+function scoreCtl(){return `<div class="panel"><h3><span class="sn">5</span>Điểm số <span class="tag">SỬA TAY</span></h3><div class="score-admin">${state.teams.map(t=>`<div class="sa-card" style="--tc:${t.color}"><div class="sa-head"><span class="sw"></span><b>${esc(t.name)}</b><strong>${t.score}</strong></div><div class="adj"><button class="minus" data-adj="${t.id}" data-d="-10">−10</button><button class="minus" data-adj="${t.id}" data-d="-5">−5</button><button class="plus" data-adj="${t.id}" data-d="5">+5</button><button class="plus" data-adj="${t.id}" data-d="10">+10</button></div><div class="setrow"><input data-fk="score-${t.id}" inputmode="numeric" placeholder="Tổng mới" value="${scoreDraft[t.id]??''}" aria-label="Tổng điểm ${esc(t.name)}"><button class="btn ghost" data-set="${t.id}">Lưu</button></div></div>`).join('')}</div><div class="ctl-row"><button class="btn ghost" data-host="undo" ${state.last_score?'':'disabled'}>${ico('undo')} Hoàn tác: ${state.last_score?esc(state.last_score.label||'thao tác gần nhất'):''}</button></div></div>`}
 const scoreDraft={},scoreBase={};
-function teamsCtl(){return `<div class="panel"><h3>${ico('users')} Các đội <span class="tag">SỬA TÊN / MÀU</span></h3>${state.teams.map(t=>{const inv=invites.find(i=>i.id===t.id);return `<div class="sa-card" style="--tc:${t.color}"><div class="sa-head"><span class="sw"></span><b>Đội ${t.id}</b><span class="chip">${t.connected?'đã vào':'chưa vào'}</span></div><div class="setrow"><input data-fk="name-${t.id}" value="${esc(t.name)}" maxlength="24" aria-label="Tên đội ${t.id}" placeholder="Tên đội"><input type="color" value="${t.color}" data-color="${t.id}" aria-label="Màu đội ${t.id}" style="width:44px;height:38px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:2px"><button class="btn ghost" data-rename="${t.id}">Lưu</button></div><div class="ctl-row"><button class="btn ghost" data-release="${t.id}">${ico('rotate')} Thu hồi & cấp lại QR</button></div><small class="muted mono">${inv?`doi${t.id} · mật khẩu: ${esc(inv.password)}`:''}</small></div>`}).join('')}</div>`}
-function settingsCtl(){const s=state.settings||{};return `<div class="panel"><h3>${ico('sliders')} Cài đặt luật <span class="tag">LƯU NGAY</span></h3>
+function teamsCtl(){return `<div class="panel"><h3><span class="sn">7</span>Các đội <span class="tag">SỬA TÊN / MÀU</span></h3>${state.teams.map(t=>{const inv=invites.find(i=>i.id===t.id);return `<div class="sa-card" style="--tc:${t.color}"><div class="sa-head"><span class="sw"></span><b>Đội ${t.id}</b><span class="chip">${t.connected?'đã vào':'chưa vào'}</span></div><div class="setrow"><input data-fk="name-${t.id}" value="${esc(t.name)}" maxlength="24" aria-label="Tên đội ${t.id}" placeholder="Tên đội"><input type="color" value="${t.color}" data-color="${t.id}" aria-label="Màu đội ${t.id}" style="width:44px;height:38px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:2px"><button class="btn ghost" data-rename="${t.id}">Lưu</button></div><div class="ctl-row"><button class="btn ghost" data-release="${t.id}">${ico('rotate')} Thu hồi & cấp lại QR</button></div><small class="muted mono">${inv?`doi${t.id} · mật khẩu: ${esc(inv.password)}`:''}</small></div>`}).join('')}</div>`}
+function settingsCtl(){const s=state.settings||{};return `<div class="panel"><h3><span class="sn">6</span>Cài đặt luật <span class="tag">LƯU NGAY</span></h3>
  <label class="setting-row"><b>Trừ điểm khi trả lời sai</b><span class="switch ${s.deduct_on_wrong?'on':''}"><input type="checkbox" data-setting="deduct_on_wrong" ${s.deduct_on_wrong?'checked':''}></span></label>
  <label class="setting-row"><b>Số điểm trừ khi sai</b><input class="num-in" data-numsetting="deduct_points" value="${s.deduct_points??10}"></label>
  <label class="setting-row"><b>Nút "mở lại chuông" sau khi sai</b><span class="switch ${s.rearm_after_wrong!==false?'on':''}"><input type="checkbox" data-setting="rearm_after_wrong" ${s.rearm_after_wrong!==false?'checked':''}></span></label>
  <label class="setting-row"><b>Khóa 1 giây với đội bấm sớm</b><span class="switch ${s.early_press_lock_ms>0?'on':''}"><input type="checkbox" data-setting="early_press_lock_ms" ${s.early_press_lock_ms>0?'checked':''}></span></label>
  <p class="muted" style="font-size:12px;margin:0">Cài đặt lưu trên máy chủ, giữ nguyên khi tải lại trang.</p></div>`}
 function adminCtl(){const p=state.phase;
- if(p==='LOBBY')return `<div class="panel"><h3>${ico('play')} Bắt đầu <span class="tag">BƯỚC ĐẦU</span></h3><p class="muted" style="margin:0;font-size:13px">Chờ các đội quét QR xong thì mở trận. Mỗi lượt: MC mở chuông → các đội giành nhau bấm → đội thắng quyền chọn chủ đề (bạn bấm giúp) → chọn mức → câu hiện ra, đồng hồ chạy.</p><div class="ctl-row"><button class="btn big" data-host="start">${ico('play')} MỞ TRẬN</button></div></div>`;
- if(p==='WAIT')return `<div class="panel"><h3>${ico('bell')} Lượt ${(state.round||0)+1} <span class="tag">CHỜ LỆNH</span></h3><p class="muted" style="margin:0;font-size:13px">Bấm MỞ CHUÔNG để các đội giành nhau bấm trên điện thoại. Đội bấm nhanh nhất sẽ được chọn chủ đề.</p><div class="ctl-row"><button class="btn big" data-host="arm">${ico('bell')} MỞ CHUÔNG</button></div></div>`;
- if(p==='BUZZ')return `<div class="panel"><h3>${ico('bell')} Chuông đang mở <span class="tag">GIÀNH QUYỀN</span></h3><p class="muted" style="margin:0;font-size:13px">Các đội đang giành nhau bấm. Server ghi nhận đội bấm đầu tiên — ngay khi có đội thắng, bảng chọn chủ đề mở ra ở đây.</p><div class="ctl-row"><button class="btn danger" data-host="disarm">${ico('lock')} ĐÓNG CHUÔNG</button></div></div>`;
+ if(p==='LOBBY')return `<div class="panel"><h3><span class="sn">1</span>Chuông & lượt chơi<em class="tag">BƯỚC ĐẦU</em></h3><p class="muted" style="margin:0;font-size:13px">Chờ các đội quét QR xong thì mở trận. Mỗi lượt: MC mở chuông → đội bấm nhanh nhất giành quyền chọn chủ đề (bạn bấm giúp) → chọn mức → câu hiện ra, đồng hồ chạy.</p><div class="ctl-row"><button class="btn big good" data-host="start">${ico('play')} MỞ TRẬN</button></div></div>`;
+ if(p==='WAIT')return `<div class="panel"><h3><span class="sn">1</span>Chuông & lượt chơi<em class="tag">CHỜ LỆNH</em></h3><p class="muted" style="margin:0;font-size:13px">Lượt ${(state.round||0)+1}. Bấm MỞ CHUÔNG để các đội giành nhau bấm trên điện thoại — đội bấm nhanh nhất được chọn chủ đề.</p><div class="ctl-row"><button class="btn big good" data-host="arm">${ico('bell')} MỞ CHUÔNG</button></div></div>`;
+ if(p==='BUZZ')return `<div class="panel"><h3><span class="sn">1</span>Chuông & lượt chơi<em class="tag">GIÀNH QUYỀN</em></h3><p class="muted" style="margin:0;font-size:13px">Các đội đang giành nhau bấm. Server ghi nhận đội bấm đầu tiên — ngay khi có đội thắng, bảng chọn chủ đề mở ra ở đây.</p><div class="ctl-row"><button class="btn big no" data-host="disarm">${ico('lock')} ĐÓNG CHUÔNG</button></div></div>`;
  return boardCtl()+levelCtl()+questionCtl()+revealCtl()}
 function adminView(){if(who.role!=='host')return loginBox(true);
  const mini=window.PV_MODE?'<div class="stage-mini" style="display:grid;place-items:center;background:#F2F4FA"><span class="muted mono" style="font-size:11px">PREVIEW — mở /preview để xem máy chiếu</span></div>':`<div class="stage-mini"><span class="cap">MÁY CHIẾU ĐANG CHIẾU</span><iframe src="/screen" title="Xem trước máy chiếu"></iframe></div>`;
- return `<div class="admin-wrap"><div class="admin-head"><h1>${ico('sliders')} Bảng điều khiển MC</h1><div class="top-right"><span class="chip">PHASE: ${state.phase}</span><button class="btn ghost" data-export="1">${ico('download')} Xuất state</button><label class="btn ghost" style="cursor:pointer">${ico('upload')} Nhập state<input type="file" accept=".json" data-import="1" style="display:none"></label><button class="btn danger" data-host="reset">${ico('rotate')} Đặt lại trận</button></div></div>
- <div class="admin-grid"><div style="display:flex;flex-direction:column;gap:18px">${adminCtl()}${buzzerCtl()}</div><div style="display:flex;flex-direction:column;gap:18px">${scoreCtl()}${settingsCtl()}${teamsCtl()}</div></div>
+ const conn=state.teams.filter(t=>t.connected).length;const leader=state.teams[0];
+ const phaseLabel={LOBBY:'Sảnh chờ — chờ mở trận',WAIT:'Chờ mở chuông',BUZZ:'Chuông đang mở',BOARD:'Đội thắng chọn chủ đề',LEVEL:'Đang chọn mức độ',QUESTION:'Câu hỏi đang chiếu',REVEAL:'Đã hiện đáp án',PODIUM:'Bục vinh danh'}[state.phase]||state.phase;
+ return `<div class="admin-wrap"><div class="admin-head"><h1>${ico('sliders')} Bảng điều khiển MC</h1><div class="admin-status"><span class="dot"></span>Máy chiếu: <b>${esc(phaseLabel)}</b> · <b>${conn}/4</b> đội đã kết nối${leader?` · Dẫn đầu: <b>${esc(leader.name)} ${leader.score}đ</b>`:''}</div></div>
+ <div class="admin-grid"><div style="display:flex;flex-direction:column;gap:18px">${adminCtl()}${scoreCtl()}${settingsCtl()}<div class="panel"><h3>${ico('sliders')} Khác<em class="tag">DỰ PHÒNG & NGUY HIỂM</em></h3><div class="ctl-row"><button class="btn ghost" data-host="undo" ${state.last_score?'':'disabled'}>${ico('undo')} Hoàn tác</button><button class="btn ghost" data-export="1">${ico('download')} Xuất state</button><label class="btn ghost" style="cursor:pointer">${ico('upload')} Nhập state<input type="file" accept=".json" data-import="1" style="display:none"></label><button class="btn ghost" data-host="finish">${ico('trophy')} Chiếu bục vinh danh</button><button class="btn danger" data-host="reset">${ico('rotate')} Đặt lại toàn bộ game</button></div><p class="muted" style="font-size:12.5px;margin:0">Đặt lại trận: điểm về 0, về sảnh QR — dùng khi muốn chơi lại từ đầu.</p></div></div><div style="display:flex;flex-direction:column;gap:18px">${teamsCtl()}</div></div>
  <div class="panel"><h3>${ico('eye')} Xem trước máy chiếu</h3>${mini}</div></div>`}
 
 /* ---------- landing ---------- */
-function landingView(){return `<div class="proj"><main style="justify-content:center;display:grid;align-content:center;gap:22px;max-width:1100px;margin:0 auto;width:100%">
+function landingView(){return `<div class="proj landing"><main style="justify-content:center;display:grid;align-content:center;gap:22px;max-width:1100px;margin:0 auto;width:100%">
  <p class="eyebrow" style="justify-content:center">Trò chơi lớp học · Lớp 12/2</p>
  <h1 style="font-size:clamp(38px,7vw,88px);text-align:center">${words('ĐƯỜNG LÊN ĐỈNH 12/2')}</h1>
  <p style="text-align:center;font-size:clamp(15px,1.8vw,22px);font-weight:600;max-width:60ch;margin:0 auto">Bốn đội · Năm chủ đề · Bốn mức độ. Quét QR cầm chuông, bấm nhanh giành quyền, trả lời đúng lấy điểm — bứt tốc về đích!</p>
@@ -685,10 +784,13 @@ function landingView(){return `<div class="proj"><main style="justify-content:ce
    Render chính
    ============================================================ */
 function render(){if(!state)return;
- const t=window.PV_TOPIC??(state.question?.topic||state.topic||'');
+ const themed=state.phase==='QUESTION'||state.phase==='REVEAL';
+ const t=window.PV_TOPIC??(themed?(state.question?.topic||state.topic||''):'');
  document.body.dataset.topic=t||'';
+ document.body.dataset.phase=state.phase||'';
  document.body.classList.toggle('pv-nohead',cur()==='/play');
- renderDeco(t);
+ document.body.classList.toggle('route-screen',cur()==='/screen'||cur()==='screen');
+ renderDeco(themed?t:'');
  const r=cur();let html;
  if(r==='/host')html=adminView();
  else if(r==='/play'||(window.PV_MODE&&r==='phone'))html=phoneView();
@@ -704,7 +806,7 @@ function render(){if(!state)return;
    if(oldNode&&newNode&&oldNode.innerHTML!==newNode.innerHTML)oldNode.innerHTML=newNode.innerHTML;
   }
  }else app.innerHTML=html;
- updateTimers();flashScores();
+ fitStage();fitQText();updateTimers();flashScores();
 }
 let drawnDecoTopic=null;
 function renderDeco(topic){
@@ -748,7 +850,8 @@ app.addEventListener('click',async e=>{
 });
 app.addEventListener('input',e=>{const fk=e.target.dataset?.fk;if(!fk)return;if(fk.startsWith('score-'))scoreDraft[fk.slice(6)]=e.target.value;if(fk.startsWith('name-'))return});
 app.addEventListener('focusin',e=>{const fk=e.target.dataset?.fk;if(fk&&fk.startsWith('score-')){const id=fk.slice(6);if(!(id in scoreBase)&&state){scoreBase[id]=state.teams.find(x=>String(x.id)===String(id)).score}}});
-app.addEventListener('change',async e=>{const f=e.target.closest('[data-import]');if(!f||!f.files?.length)return;const text=await f.files[0].text();try{const payload=JSON.parse(text);await api('/api/host/import',payload);toast('Đã nhập state từ file.');await resync();render()}catch(err){toast('File state không hợp lệ: '+err.message)}});
+app.addEventListener('change',async e=>{const ns=e.target.closest?.('[data-numsetting]');if(ns){const n=Math.max(0,Math.min(999,Math.round(Number(ns.value)||0)));if(String(n)!==String(ns.value))ns.value=n;act('/api/host/action',{action:'set_settings',settings:{deduct_points:n}});return}
+ const f=e.target.closest('[data-import]');if(!f||!f.files?.length)return;const text=await f.files[0].text();try{const payload=JSON.parse(text);await api('/api/host/import',payload);toast('Đã nhập state từ file.');await resync();render()}catch(err){toast('File state không hợp lệ: '+err.message)}});
 function rid(){return (crypto.randomUUID?crypto.randomUUID():'r'+Date.now()+Math.random().toString(36).slice(2))}
 function flyPoints(){const q=state.question;const strip=document.querySelector(`[data-strip="${state.winner}"]`);const rect=strip?.getBoundingClientRect();if(!rect)return;const el=document.createElement('div');el.className='fly-points';el.textContent='+'+(state.awarded??lvPoints(q.level));el.style.left=rect.left+rect.width/2+'px';el.style.top=rect.top+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),1300)}
 
@@ -761,6 +864,8 @@ function connect(){if(window.PV_MODE)return;es=new EventSource('/api/events');
  // Rợt mạng: EventSource tự nối lại; poll nhẹ 2s/lần để UI không đứng im chờ reconnect.
  es.onerror=()=>{if(connected){connected=false;setConn(false);render()}clearTimeout(esTimer);esTimer=setTimeout(async()=>{if(connected)return;await resync();render()},2000)}}
 function setConn(on){const el=document.querySelector('#connection');if(!el)return;el.classList.toggle('on',on);el.classList.toggle('off',!on);el.innerHTML=`<span class="dot"></span>${on?'ĐÃ KẾT NỐI':'ĐANG KẾT NỐI…'}`}
+/* Đồng hồ đếm từng giây trên màn chiếu (engine vẫn là trọng tài hết giờ) */
+setInterval(()=>{if(state&&state.phase==='QUESTION'&&!document.hidden)updateTimers()},1000);
 
 /* ---------- toàn màn hình: nút #fullscreen + phím K ---------- */
 function toggleFullscreen(){try{if(document.fullscreenElement){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>toast('Không thoát được chế độ toàn màn hình.'))}else{const p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>toast('Trình duyệt từ chối toàn màn hình — dùng F11 nhé.'))}}catch(e){toast('Trình duyệt không hỗ trợ toàn màn hình — dùng F11 nhé.')}}
@@ -860,15 +965,15 @@ const PV_VIEWS = [
   {g:'MÀN CHIẾU · 5 THEME', id:'q-tinhoc', label:'Câu hỏi — Tin học', run(){ pvQuestion('tinhoc'); }},
   {g:'MÀN CHIẾU · 5 THEME', id:'q-nguvan', label:'Câu hỏi — Ngữ văn', run(){ pvQuestion('nguvan'); }},
   {g:'MÀN CHIẾU · 5 THEME', id:'q-kinhphap', label:'Câu hỏi — Kinh tế & PL', run(){ pvQuestion('kinhphap'); }},
-  {g:'MÀN CHIẾU', id:'buzz', label:'Kết quả chuông', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC='hoahoc'; state=pvBase('PICKED', {topic:'hoahoc', level:3, question:PV_Q.hoahoc, winner:2, buzz_queue:[2,4,3,1]}); }},
-  {g:'MÀN CHIẾU', id:'reveal', label:'Đáp án + giải thích', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC='hoahoc'; state=pvBase('REVEAL', {topic:'hoahoc', level:3, question:PV_Q.hoahoc, winner:2, verdict:'correct', awarded:30, buzz_queue:[2,4,3]}); }},
+  {g:'MÀN CHIẾU', id:'buzz', label:'Kết quả chuông', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC='hoahoc'; state=pvBase('BOARD', {topic:'hoahoc', level:3, question:PV_Q.hoahoc, winner:2, buzz_queue:[2]}); }},
+  {g:'MÀN CHIẾU', id:'reveal', label:'Đáp án + giải thích', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC='hoahoc'; state=pvBase('REVEAL', {topic:'hoahoc', level:3, question:PV_Q.hoahoc, winner:2, verdict:'correct', awarded:30, buzz_queue:[2]}); }},
   {g:'MÀN CHIẾU', id:'podium', label:'Bục vinh danh', run(){ who={role:'viewer',team:null}; ROUTE_OVERRIDE='screen'; window.PV_TOPIC=null; state=pvBase('PODIUM'); }},
   {g:'ĐIỆN THOẠI', id:'p-waiting', label:'Chờ MC mở chuông', run(){ pvPhone(1, pvBase('QUESTION', {topic:'hoahoc', question:PV_Q.hoahoc})); }},
-  {g:'ĐIỆN THOẠI', id:'p-armed', label:'CHUÔNG MỞ — BẤM!', run(){ pvPhone(1, pvBase('ARMED', {topic:'hoahoc', question:PV_Q.hoahoc, deadline:Date.now()+9000})); }},
-  {g:'ĐIỆN THOẠI', id:'p-winner', label:'Đội mình được trả lời', run(){ pvPhone(1, pvBase('PICKED', {topic:'hoahoc', question:PV_Q.hoahoc, winner:1, buzz_queue:[1]})); }},
-  {g:'ĐIỆN THOẠI', id:'p-late', label:'Đội khác nhanh hơn', run(){ pvPhone(3, pvBase('PICKED', {topic:'hoahoc', question:PV_Q.hoahoc, winner:2, buzz_queue:[2,3]})); }},
-  {g:'ĐIỆN THOẠI', id:'p-locked', label:'Bị khóa câu này', run(){ const st = pvBase('PICKED', {topic:'hoahoc', question:PV_Q.hoahoc, winner:1, buzz_queue:[1], locked:[1]}); pvPhone(1, st); }},
-  {g:'MC', id:'admin', label:'Bảng điều khiển', run(){ who={role:'host', team:null}; ROUTE_OVERRIDE='/host'; window.PV_TOPIC='hoahoc'; state=pvBase('PICKED', {topic:'hoahoc', level:3, question:PV_Q.hoahoc, winner:2, buzz_queue:[2,4,3], last_score:null}); invites=[{id:1,name:'Đội 1',username:'doi1',password:'XK42-PQ7Z',connected:true,url:'#'},{id:2,name:'Đội 2',username:'doi2',password:'MN89-AB1C',connected:true,url:'#'},{id:3,name:'Đội 3',username:'doi3',password:'TT55-DE9F',connected:true,url:'#'},{id:4,name:'Đội 4',username:'doi4',password:'GH13-IK2L',connected:false,url:'#'}]; }}
+  {g:'ĐIỆN THOẠI', id:'p-armed', label:'CHUÔNG MỞ — BẤM!', run(){ pvPhone(1, pvBase('BUZZ', {topic:'hoahoc', question:PV_Q.hoahoc, deadline:Date.now()+9000})); }},
+  {g:'ĐIỆN THOẠI', id:'p-winner', label:'Đội mình được trả lời', run(){ pvPhone(1, pvBase('BOARD', {topic:'hoahoc', question:PV_Q.hoahoc, winner:1, buzz_queue:[1]})); }},
+  {g:'ĐIỆN THOẠI', id:'p-late', label:'Đội khác nhanh hơn', run(){ pvPhone(3, pvBase('BOARD', {topic:'hoahoc', question:PV_Q.hoahoc, winner:2, buzz_queue:[2]})); }},
+  {g:'ĐIỆN THOẠI', id:'p-locked', label:'Đội khác đang trả lời', run(){ pvPhone(3, pvBase('QUESTION', {topic:'hoahoc', question:PV_Q.hoahoc, winner:1})); }},
+  {g:'MC', id:'admin', label:'Bảng điều khiển', run(){ who={role:'host', team:null}; ROUTE_OVERRIDE='/host'; window.PV_TOPIC='hoahoc'; state=pvBase('BOARD', {topic:'hoahoc', level:3, question:PV_Q.hoahoc, winner:2, buzz_queue:[2], last_score:null}); invites=[{id:1,name:'Đội 1',username:'doi1',password:'XK42-PQ7Z',connected:true,url:'#'},{id:2,name:'Đội 2',username:'doi2',password:'MN89-AB1C',connected:true,url:'#'},{id:3,name:'Đội 3',username:'doi3',password:'TT55-DE9F',connected:true,url:'#'},{id:4,name:'Đội 4',username:'doi4',password:'GH13-IK2L',connected:false,url:'#'}]; }}
 ];
 
 function pvQuestion(topic) {
