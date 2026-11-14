@@ -23,7 +23,7 @@ def capture(page, selector, target):
     page.locator(selector).first.screenshot(path=str(target), animations='disabled', timeout=15000)
 
 
-def run(preview, outdir):
+def run(preview, outdir, strict=True):
     outdir.mkdir(parents=True, exist_ok=True)
     bank = json.loads((ROOT / 'data/questions.json').read_text(encoding='utf-8'))
     longest = {}
@@ -109,7 +109,7 @@ def run(preview, outdir):
     report = {'preview':preview, 'screenshots':len(list(outdir.glob('*.png'))), 'problems':problems, 'metrics':metrics}
     (outdir / 'qa-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if problems:
+    if problems and strict:
         raise SystemExit(1)
 
 
@@ -117,5 +117,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--preview', default='preview/index.html')
     parser.add_argument('--out', default='docs/ui-after')
+    parser.add_argument('--baseline', action='store_true', help='Document prior failures without failing CI')
     args = parser.parse_args()
-    run(args.preview, ROOT / args.out)
+    run(args.preview, ROOT / args.out, strict=not args.baseline)
