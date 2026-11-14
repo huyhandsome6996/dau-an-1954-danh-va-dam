@@ -10,3 +10,6 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
+      - run: node --check static/app.js
+      - run: python3 tests/smoke_real_server.py
+      - run: python3 scripts/validate-questions.py

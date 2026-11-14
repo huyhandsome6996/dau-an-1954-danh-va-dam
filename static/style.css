@@ -577,3 +577,15 @@ body[data-topic="kinhphap"] .deco::before{background-image:repeating-linear-grad
 .buzzer-msg{max-width:28ch;color:#14213D;font-family:var(--body);font-size:clamp(15px,4.4vw,19px);line-height:1.35}
 .phone-foot{display:none}
 @media(prefers-reduced-motion:reduce){.buzzer.armed{animation:none}}
+
+/* UI UPGRADE / PERFORMANCE. Avoid expensive paint & needless animations. */
+.bigboard{backdrop-filter:none}
+.deco .motif{animation:none}
+.deco::before{animation:none!important}
+body.route-screen[data-topic="nguvan"] .deco::before{background-image:repeating-linear-gradient(0deg,rgba(43,26,18,.045) 0 2px,transparent 2px 7px),radial-gradient(ellipse at 15% 10%,rgba(194,64,43,.12),transparent 50%)}
+.timer.urgent{animation:none}
+.phone-root .phone-head .conn .dot{animation:none}
+.proj .q-text,.proj .disp{line-height:1.2}
+.proj .opts .opt{overflow-wrap:anywhere}
+.proj .qcard{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.deco .motif{animation:none!important}.reveal-word{animation:none!important}}
