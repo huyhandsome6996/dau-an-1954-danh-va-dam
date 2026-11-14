@@ -104,7 +104,7 @@ Branch: `ui-upgrade-12-2` — tag mốc rollback: `pre-ui-upgrade` (commit cuố
 | Grep branding cũ ("Olympia/Đảng/1954/Dấu ấn/Đánh và đấm") trong static/, preview/, data/ | **Sạch**. README.md + docs/DEPLOY_RENDER.md còn nhắc tên dự án cũ trong phần lịch sử — đúng phạm vi cho phép |
 | Ảnh before/after | `docs/ui-before/` 39 ảnh, `docs/ui-after/` 39 ảnh (1920×1080, 1280×720, 390×844, 1366×768) + `_report.json` |
 | `git diff` file ngoài UI | Chỉ `data/config.json` (màu đội 3/4 theo bản thiết kế — đã ghi ở quyết định 4). Không đụng app/*.py, tests/, questions.json, render.yaml |
-| Deploy | Merge vào `main` → Render tự deploy (autodeployTrigger=commit). Kiểm `/health` sau đẩy (ghi chú ở dòng cuối file) |
+| Deploy | `main` đã đẩy (merge commit `4569c04`), tag rollback `pre-ui-upgrade` (=`799e245`) đã lên remote. Render autodeploy (`autoDeployTrigger: commit`) được kích hoạt; **tại thời điểm viết dòng này (≈18 phút sau khi push) deploy vẫn đang build/hàng chờ phía Render** — `/healthz` vẫn trả OK (bản cũ đang phục vụ, có thể chơi bình thường). Không thể xem dashboard Render (không có quyền API). **Cách chủ dự án xác nhận bản mới đã chạy:** mở `https://dau-an-1954.onrender.com/`, xem nguồn trang có `?v=20261114-7` (Ctrl+U) — hoặc thấy sảnh QR vàng mới là bản mới. Nếu sau 30 phút chưa có: vào dashboard Render xem log deploy; mọi thay đổi đều là static/CSS-JS nên không thể lỗi build do deps. Rollback: `git checkout pre-ui-upgrade` build lại, hoặc revert merge. |
 
 ## 5. Checklist cho chủ nhà sáng mai (5 dòng)
 
